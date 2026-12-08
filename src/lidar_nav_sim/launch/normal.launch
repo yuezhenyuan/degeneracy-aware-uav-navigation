@@ -1,0 +1,88 @@
+<launch>
+  <arg name="navigation_cloud" default="/cloud_registered"/>
+  <arg name="navigation_odom" default="/lio/odom"/>
+  <arg name="rviz" default="true"/>
+  <arg name="use_waypoint_height" default="false"/>
+  <arg name="scene" default="normal"/>
+  <arg name="rviz_config" default="$(find lidar_nav_sim)/config/navigation.rviz"/>
+  <arg name="initial_x" default="0.0"/>
+  <arg name="initial_y" default="0.0"/>
+  <arg name="initial_z" default="1.0"/>
+  <arg name="imu_topic" default="/sim/imu"/>
+  <arg name="renderer" default="marsim"/>
+  <arg name="lidar_range" default="15.0"/>
+  <arg name="adaptive_gate" default="false"/>
+  <arg name="imu_init_seconds" default="0.0"/>
+  <arg name="debug_log_dir" default="$(find fast_lio)/Log"/>
+  <arg name="map_size_x" default="30.0"/>
+  <arg name="ground_height" default="-1.05"/>
+  <arg name="virtual_ceil_height" default="3.5"/>
+  <arg name="waypoint_goal_topic" default="/move_base_simple/goal"/>
+  <node if="$(eval scene == 'normal')" pkg="lidar_nav_sim" type="normal_scene.py" name="normal_scene" required="true"/>
+  <!-- Simulated truth feeds the renderer and evaluation only. -->
+  <node pkg="so3_quadrotor_simulator" type="quadrotor_simulator_so3" name="quadrotor" output="log" required="true">
+    <param name="rate/odom" value="200.0"/>
+    <param name="rate/simulation" value="1000.0"/>
+    <param name="simulator/init_state_x" value="$(arg initial_x)"/>
+    <param name="simulator/init_state_y" value="$(arg initial_y)"/>
+    <param name="simulator/init_state_z" value="$(arg initial_z)"/>
+    <param name="wait_for_command" value="true"/>
+    <param name="world_frame" value="world"/>
+    <param name="quadrotor_name" value="sim_quadrotor"/>
+    <remap from="~odom" to="/sim/ground_truth"/>
+    <remap from="~imu" to="$(arg imu_topic)"/>
+    <remap from="~cmd" to="/sim/so3_cmd"/>
+  </node>
+  <include file="$(find lidar_nav_sim)/launch/sensing.xml">
+    <arg name="renderer" value="$(arg renderer)"/>
+    <arg name="lidar_range" value="$(arg lidar_range)"/>
+    <arg name="adaptive_gate" value="$(arg adaptive_gate)"/>
+    <arg name="imu_init_seconds" value="$(arg imu_init_seconds)"/>
+    <arg name="debug_log_dir" value="$(arg debug_log_dir)"/>
+  </include>
+  <node pkg="lidar_nav_sim" type="lio_predictor.py" name="lio_predictor" output="screen" required="true"/>
+  <include file="$(find lidar_nav_sim)/launch/planner.xml">
+    <arg name="navigation_cloud" value="$(arg navigation_cloud)"/>
+    <arg name="navigation_odom" value="$(arg navigation_odom)"/>
+    <arg name="use_waypoint_height" value="$(arg use_waypoint_height)"/>
+    <arg name="map_size_x" value="$(arg map_size_x)"/>
+    <arg name="ground_height" value="$(arg ground_height)"/>
+    <arg name="virtual_ceil_height" value="$(arg virtual_ceil_height)"/>
+  </include>
+  <node pkg="ego_planner" type="traj_server" name="traj_server" output="log" required="true">
+    <remap from="/position_cmd" to="/planning/pos_cmd"/>
+    <param name="traj_server/time_forward" value="1.0"/>
+  </node>
+  <node pkg="nodelet" type="nodelet" args="standalone so3_control/SO3ControlNodelet" name="so3_control" output="log" required="true">
+    <param name="so3_control/init_state_x" value="0.0"/>
+    <param name="so3_control/init_state_y" value="0.0"/>
+    <param name="so3_control/init_state_z" value="0.0"/>
+    <remap from="~odom" to="$(arg navigation_odom)"/>
+    <remap from="~position_cmd" to="/planning/pos_cmd"/>
+    <remap from="~so3_cmd" to="/sim/so3_cmd"/>
+    <rosparam file="$(find so3_control)/config/gains_hummingbird.yaml"/>
+    <rosparam file="$(find so3_control)/config/corrections_hummingbird.yaml"/>
+    <param name="mass" value="0.98"/>
+    <param name="use_angle_corrections" value="false"/>
+    <param name="use_external_yaw" value="false"/>
+    <param name="gains/rot/z" value="1.0"/>
+    <param name="gains/ang/z" value="0.1"/>
+  </node>
+  <node pkg="waypoint_generator" type="waypoint_generator" name="waypoint_generator" output="log">
+    <remap from="~odom" to="$(arg navigation_odom)"/>
+    <remap from="~goal" to="$(arg waypoint_goal_topic)"/>
+    <param name="waypoint_type" value="manual-lonely-waypoint"/>
+  </node>
+  <node pkg="odom_visualization" type="odom_visualization" name="uav_visualization" output="log">
+    <remap from="~odom" to="$(arg navigation_odom)"/>
+    <param name="frame_id" value="camera_init"/>
+    <param name="robot_scale" value="1.0"/>
+    <param name="color/r" value="1.0"/>
+    <param name="color/g" value="0.8"/>
+    <param name="color/b" value="0.1"/>
+    <param name="tf45" value="false"/>
+  </node>
+  <!-- Known initial frame offset, fixed before flight; no online truth alignment. -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="initial_frame" args="$(arg initial_x) $(arg initial_y) $(arg initial_z) 0 0 0 world camera_init"/>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="navigation_rviz" args="-d $(arg rviz_config)"/>
+</launch>

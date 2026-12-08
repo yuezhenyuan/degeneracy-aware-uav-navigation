@@ -1,0 +1,125 @@
+Panels:
+- Class: rviz/Displays
+  Name: Displays
+- Class: rviz/Tool Properties
+  Name: Tool Properties
+- Class: rviz/Views
+  Name: Views
+Visualization Manager:
+  Class: ''
+  Global Options:
+    Background Color: 25; 30; 38
+    Fixed Frame: world
+    Frame Rate: 30
+  Displays:
+  - Class: rviz/Grid
+    Name: Metre grid
+    Enabled: true
+    Cell Size: 1
+    Plane Cell Count: 150
+    Alpha: 0.15
+  - Class: rviz/MarkerArray
+    Name: REFERENCE physical surfaces (roof hidden)
+    Enabled: true
+    Marker Topic: /transition/reference/surfaces
+  - Class: rviz/MarkerArray
+    Name: REFERENCE ceiling - toggle to show
+    Enabled: false
+    Marker Topic: /transition/reference/ceiling
+  - Class: rviz/MarkerArray
+    Name: DISPLAY ONLY regions start goal
+    Enabled: true
+    Marker Topic: /transition/reference/labels
+  - Class: rviz/PointCloud2
+    Name: REFERENCE full cloud incl roof - display only
+    Enabled: false
+    Topic: /transition/reference/cloud
+    Queue Size: 1
+    Style: Points
+    Size (Pixels): 2
+    Color Transformer: FlatColor
+    Color: 150; 165; 180
+  - Class: rviz/PointCloud2
+    Name: LIVE raw LiDAR - yellow
+    Enabled: false
+    Topic: /sim/lidar
+    Queue Size: 2
+    Style: Points
+    Size (Pixels): 2
+    Color Transformer: FlatColor
+    Color: 255; 210; 50
+    Decay Time: 0.15
+  - Class: rviz/PointCloud2
+    Name: ESTIMATED accumulated scans - cyan
+    Enabled: false
+    Topic: /cloud_registered
+    Queue Size: 2
+    Style: Points
+    Size (Pixels): 1
+    Color Transformer: FlatColor
+    Color: 50; 210; 230
+    Alpha: 0.45
+    Decay Time: 60.0
+  - Class: rviz/Path
+    Name: ESTIMATED path - green
+    Enabled: true
+    Topic: /path
+    Color: 70; 255; 100
+    Line Width: 0.07
+  - Class: rviz/Path
+    Name: TRUTH path - display evaluation only
+    Enabled: true
+    Topic: /transition/truth_path
+    Color: 230; 80; 220
+    Line Width: 0.05
+  - Class: rviz/Marker
+    Name: EGO planned trajectory - upstream colours
+    Enabled: true
+    Marker Topic: /ego_planner_node/optimal_list
+  - Class: rviz/MarkerArray
+    Name: UAV body rotors and locator
+    Enabled: true
+    Marker Topic: /transition/uav
+  - Class: rviz/Marker
+    Name: UAV mesh (estimated pose)
+    Enabled: true
+    Marker Topic: /uav_visualization/robot
+  - Class: rviz/PointCloud2
+    Name: Planner inflated local obstacles
+    Enabled: false
+    Topic: /grid_map/occupancy_inflate
+    Style: Boxes
+    Size (m): 0.1
+    Color Transformer: FlatColor
+    Color: 255; 100; 60
+  - Class: rviz/TF
+    Name: Frames
+    Enabled: false
+  Tools:
+  - Class: rviz/Interact
+  - Class: rviz/MoveCamera
+  - Class: rviz/Select
+  Views:
+    Current: &id001
+      Class: rviz/Orbit
+      Distance: 70
+      Pitch: 0.95
+      Yaw: -1.57
+      Focal Point:
+        X: 32.5
+        Y: 0
+        Z: 0.5
+      Name: Whole scene oblique
+      Target Frame: world
+    Saved:
+    - Class: rviz/TopDownOrtho
+      Scale: 16
+      X: 32.5
+      Y: 0
+      Angle: 0
+      Name: Whole scene top
+      Target Frame: world
+    - *id001
+Window Geometry:
+  Width: 1600
+  Height: 920

@@ -1,0 +1,63 @@
+<launch>
+  <arg name="reliable_updates" default="false"/>
+  <arg name="yaw_duration" default="4.0"/>
+  <arg name="consistent_planes" default="$(arg reliable_updates)"/>
+  <arg name="trace_matches" default="false"/>
+  <arg name="imu_profile" default="ideal"/>
+  <arg name="imu_seed" default="7"/>
+  <arg name="adaptive_gate" default="$(arg reliable_updates)"/>
+  <arg name="imu_init_seconds" default="$(eval 0.0 if arg('imu_profile') == 'ideal' else 2.0)"/>
+  <arg name="guard_inertial_updates" default="$(arg reliable_updates)"/>
+  <arg name="inertial_guard_mode" default="$(eval 5 if arg('reliable_updates') else 2)"/>
+  <arg name="heading_degrees" default="0.0"/>
+  <arg name="pillar_start" default="-1000000000.0"/>
+  <arg name="pillar_end" default="1000000000.0"/>
+  <arg name="distance" default="8.0"/>
+  <arg name="duration" default="20.0"/>
+  <arg name="suppress_corridor_x_lidar" default="false"/>
+  <arg name="debug_log_dir" default="$(find fast_lio)/Log"/>
+  <arg name="yaw_mode" default="none"/>
+  <arg name="yaw_degrees" default="90.0"/>
+  <arg name="renderer" default="analytic"/>
+  <arg name="pillars" default="false"/>
+  <arg name="length" default="80.0"/>
+  <arg name="width" default="6.0"/>
+  <arg name="spacing" default="4.0"/>
+  <arg name="rviz" default="true"/>
+  <arg name="acc_bias_x" default="0.0"/>
+  <node pkg="lidar_nav_sim" type="corridor_sim.py" name="corridor_sim" output="log" required="true">
+    <param name="imu_profile" value="$(arg imu_profile)"/>
+    <param name="imu_seed" value="$(arg imu_seed)"/>
+    <param name="length" value="$(arg length)"/>
+    <param name="width" value="$(arg width)"/>
+    <param name="spacing" value="$(arg spacing)"/>
+    <param name="pillars" value="$(arg pillars)"/>
+    <param name="heading_degrees" value="$(arg heading_degrees)"/>
+    <param name="pillar_start" value="$(arg pillar_start)"/>
+    <param name="pillar_end" value="$(arg pillar_end)"/>
+    <param name="yaw_mode" value="$(arg yaw_mode)"/>
+    <param name="yaw_duration" value="$(arg yaw_duration)"/>
+    <param name="yaw_degrees" value="$(arg yaw_degrees)"/>
+    <param name="distance" value="$(arg distance)"/>
+    <param name="duration" value="$(arg duration)"/>
+    <param name="acc_bias_x" value="$(arg acc_bias_x)"/>
+    <param name="renderer" value="$(arg renderer)"/>
+    <param name="initial_height" value="1.5"/>
+  </node>
+  <include file="$(find lidar_nav_sim)/launch/sensing.xml">
+    <arg name="consistent_planes" value="$(arg consistent_planes)"/>
+    <arg name="trace_matches" value="$(arg trace_matches)"/>
+    <arg name="adaptive_gate" value="$(arg adaptive_gate)"/>
+    <arg name="inertial_guard_mode" value="$(arg inertial_guard_mode)"/>
+    <arg name="imu_init_seconds" value="$(arg imu_init_seconds)"/>
+    <arg name="guard_inertial_updates" value="$(arg guard_inertial_updates)"/>
+    <arg name="suppress_corridor_x_lidar" value="$(arg suppress_corridor_x_lidar)"/>
+    <arg name="debug_log_dir" value="$(arg debug_log_dir)"/>
+    <arg name="renderer" value="$(arg renderer)"/>
+  </include>
+  <node pkg="lidar_nav_sim" type="diagnostics.py" args="audit" name="scan_geometry" output="log" required="true"/>
+  <node pkg="tf2_ros" type="static_transform_publisher" name="initial_frame" args="0 0 1.5 0 0 0 world camera_init"/>
+  <include file="$(find lidar_nav_sim)/launch/corridor_visualization.launch">
+    <arg name="rviz" value="$(arg rviz)"/>
+  </include>
+</launch>

@@ -1,0 +1,91 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+  - Class: rviz/Tool Properties
+    Name: Tool Properties
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 30; 34; 40
+    Fixed Frame: camera_init
+    Frame Rate: 30
+  Displays:
+    - Class: rviz/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 30
+    - Class: rviz/PointCloud2
+      Name: LiDAR estimated obstacles
+      Enabled: true
+      Topic: /cloud_registered
+      Queue Size: 2
+      Style: Points
+      Size (Pixels): 3
+      Color Transformer: AxisColor
+      Axis: Z
+      Decay Time: 0.3
+    - Class: rviz/PointCloud2
+      Name: Planner inflated map
+      Enabled: false
+      Topic: /grid_map/occupancy_inflate
+      Queue Size: 2
+      Style: Boxes
+      Size (m): 0.1
+      Color Transformer: FlatColor
+      Color: 255; 120; 70
+    - Class: rviz/Path
+      Name: LIO flight path
+      Enabled: true
+      Topic: /path
+      Color: 80; 255; 140
+      Line Style: Lines
+      Line Width: 0.05
+    - Class: rviz/Marker
+      Name: UAV model
+      Enabled: true
+      Marker Topic: /uav_visualization/robot
+    - Class: rviz/Odometry
+      Name: Estimated UAV
+      Enabled: false
+      Topic: /lio/odom
+      Keep: 1
+      Position Tolerance: 0
+      Angle Tolerance: 0
+      Shape: Arrow
+      Color: 255; 210; 40
+      Shaft Length: 0.5
+      Shaft Radius: 0.08
+      Head Length: 0.2
+      Head Radius: 0.15
+      Covariance:
+        Position:
+          Value: false
+        Orientation:
+          Value: false
+    - Class: rviz/Marker
+      Name: Planned trajectory
+      Enabled: true
+      Marker Topic: /ego_planner_node/optimal_list
+    - Class: rviz/TF
+      Name: Frames
+      Enabled: false
+  Tools:
+    - Class: rviz/Interact
+    - Class: rviz/MoveCamera
+    - Class: rviz/Select
+    - Class: rviz/SetGoal
+      Topic: /move_base_simple/goal
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 19
+      Pitch: 0.75
+      Yaw: 3.9
+      Focal Point:
+        X: 3.5
+        Y: 0
+        Z: 1
+Window Geometry:
+  Width: 1400
+  Height: 900

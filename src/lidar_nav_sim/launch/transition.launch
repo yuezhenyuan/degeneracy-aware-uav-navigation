@@ -1,0 +1,51 @@
+<launch>
+  <arg name="navigation_cloud" default="/cloud_registered"/>
+  <!-- Diagnostic substitution only; normal operation remains /lio/odom. -->
+  <arg name="navigation_odom" default="/lio/odom"/>
+  <arg name="scene_variant" default="smooth"/>
+  <arg name="auto_start" default="false"/>
+  <arg name="rviz" default="true"/>
+  <arg name="open_images" default="true"/>
+  <arg name="view" default="oblique"/>
+  <arg name="lidar_range" default="15.0"/>
+  <arg name="imu_profile" default="ideal"/>
+  <arg name="imu_seed" default="7"/>
+  <arg name="mission_timeout" default="180.0"/>
+  <arg name="output_dir" default="$(env HOME)/nav_ws/runs/$(anon transition)"/>
+  <node pkg="lidar_nav_sim" type="transition.py" name="transition_scene" output="screen" required="true">
+    <param name="config" value="$(find lidar_nav_sim)/config/transition.yaml"/>
+    <param name="scene_variant" value="$(arg scene_variant)"/>
+    <param name="navigation_odom" value="$(arg navigation_odom)"/>
+    <param name="auto_start" value="$(arg auto_start)"/>
+    <param name="require_viewer" value="$(arg rviz)"/>
+    <param name="open_images" value="$(arg open_images)"/>
+    <param name="output_dir" value="$(arg output_dir)"/>
+    <param name="lidar_range" value="$(arg lidar_range)"/>
+    <param name="imu_profile" value="$(arg imu_profile)"/>
+    <param name="imu_seed" value="$(arg imu_seed)"/>
+    <param name="mission_timeout" value="$(arg mission_timeout)"/>
+  </node>
+  <include file="$(find lidar_nav_sim)/launch/normal.launch">
+    <arg name="navigation_cloud" value="$(arg navigation_cloud)"/>
+    <arg name="navigation_odom" value="$(arg navigation_odom)"/>
+    <arg name="scene" value="transition"/>
+    <arg name="use_waypoint_height" value="true"/>
+    <arg name="rviz" value="$(arg rviz)"/>
+    <arg name="rviz_config" value="$(find lidar_nav_sim)/config/transition_$(arg view).rviz"/>
+    <arg name="initial_x" value="2.0"/>
+    <arg name="initial_y" value="0.0"/>
+    <arg name="initial_z" value="1.2"/>
+    <arg name="imu_topic" value="/sim/imu_raw"/>
+    <arg name="renderer" value="analytic"/>
+    <arg name="lidar_range" value="$(arg lidar_range)"/>
+    <!-- Fixed existing automatic version; experimental candidate remains OFF. -->
+    <arg name="adaptive_gate" value="true"/>
+    <arg name="imu_init_seconds" value="2.0"/>
+    <arg name="map_size_x" value="140.0"/>
+    <arg name="ground_height" value="-1.25"/>
+    <arg name="virtual_ceil_height" value="1.8"/>
+    <arg name="waypoint_goal_topic" value="/transition/unused_approved_goal"/>
+    <arg name="debug_log_dir" value="$(arg output_dir)/lio"/>
+  </include>
+  <node pkg="lidar_nav_sim" type="diagnostics.py" args="audit" name="scan_geometry" output="log"/>
+</launch>

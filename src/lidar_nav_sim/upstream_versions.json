@@ -1,0 +1,18 @@
+{
+  "FAST_LIO": {
+    "url": "https://github.com/hku-mars/FAST_LIO.git",
+    "commit": "7cc4175de6f8ba2edf34bab02a42195b141027e9"
+  },
+  "ego-planner": {
+    "url": "https://github.com/ZJU-FAST-Lab/ego-planner.git",
+    "commit": "bfda51284c8c1b476043255a8145ef925a3778a5"
+  },
+  "livox_ros_driver": {
+    "url": "https://github.com/Livox-SDK/livox_ros_driver.git",
+    "commit": "3d240d5666129e1a3052e78ee8487a04b08fdda3"
+  },
+  "MARSIM": {
+    "url": "https://github.com/hku-mars/MARSIM.git",
+    "commit": "2a287bb196eb35375636c3aa6ac6c6be45ebb1f3"
+  }
+}

@@ -1,0 +1,721 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 5f91a33..7c79948 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -43,6 +43,7 @@ find_package(PythonLibs REQUIRED)
+ find_path(MATPLOTLIB_CPP_INCLUDE_DIRS "matplotlibcpp.h")
+ 
+ find_package(catkin REQUIRED COMPONENTS
++  diagnostic_msgs
+   geometry_msgs
+   nav_msgs
+   sensor_msgs
+@@ -79,11 +80,20 @@ generate_messages(
+ )
+ 
+ catkin_package(
+-  CATKIN_DEPENDS geometry_msgs nav_msgs roscpp rospy std_msgs message_runtime
++  CATKIN_DEPENDS diagnostic_msgs geometry_msgs nav_msgs roscpp rospy std_msgs message_runtime
+   DEPENDS EIGEN3 PCL
+   INCLUDE_DIRS
+ )
+ 
+ add_executable(fastlio_mapping src/laserMapping.cpp include/ikd-Tree/ikd_Tree.cpp src/preprocess.cpp)
++add_dependencies(fastlio_mapping ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+ target_link_libraries(fastlio_mapping ${catkin_LIBRARIES} ${PCL_LIBRARIES} ${PYTHON_LIBRARIES})
+-target_include_directories(fastlio_mapping PRIVATE ${PYTHON_INCLUDE_DIRS})
+\ No newline at end of file
++target_include_directories(fastlio_mapping PRIVATE ${PYTHON_INCLUDE_DIRS})
++
++# One explicit target runs all project-specific invariants without a ROS master.
++add_executable(degeneracy_core_tests EXCLUDE_FROM_ALL tests/test_degeneracy.cpp)
++target_compile_options(degeneracy_core_tests PRIVATE -UNDEBUG)
++target_link_libraries(degeneracy_core_tests ${PCL_LIBRARIES})
++add_custom_target(check_degeneracy
++  COMMAND $<TARGET_FILE:degeneracy_core_tests>
++  DEPENDS degeneracy_core_tests)
+diff --git a/include/IKFoM_toolkit/esekfom/esekfom.hpp b/include/IKFoM_toolkit/esekfom/esekfom.hpp
+index 7547584..1ddb6ec 100755
+--- a/include/IKFoM_toolkit/esekfom/esekfom.hpp
++++ b/include/IKFoM_toolkit/esekfom/esekfom.hpp
+@@ -37,10 +37,12 @@
+ 
+ 
+ #include <vector>
++#include <functional>
+ #include <cstdlib>
+ 
+ #include <boost/bind.hpp>
+ #include <Eigen/Core>
++#include "degeneracy/filter.hpp"
+ #include <Eigen/Geometry>
+ #include <Eigen/Dense>
+ #include <Eigen/Sparse>
+@@ -111,6 +113,11 @@ class esekf{
+ 	};
+ 
+ public:
++    // Optional read-only iteration diagnostics, never used by estimation.
++    std::function<void(int,const Eigen::MatrixXd&,const Eigen::VectorXd&,
++        const Eigen::MatrixXd&,const Eigen::MatrixXd&,const Eigen::VectorXd&,
++        const Eigen::MatrixXd&)> update_trace;
++
+ 	
+ 	typedef typename state::scalar scalar_type;
+ 	typedef Matrix<scalar_type, n, n> cov;
+@@ -1616,7 +1623,7 @@ public:
+ 	}
+ 	
+ 	//iterated error state EKF update modified for one specific system.
+-	void update_iterated_dyn_share_modified(double R, double &solve_time) {
++	void update_iterated_dyn_share_modified(double R, double &solve_time, const Eigen::Matrix3d *translation_projection=nullptr, int inertial_guard_mode=0, const Eigen::Vector3d *measured_acc=nullptr) {
+ 		
+ 		dyn_share_datastruct<scalar_type> dyn_share;
+ 		dyn_share.valid = true;
+@@ -1624,6 +1631,21 @@ public:
+ 		int t = 0;
+ 		state x_propagated = x_;
+ 		cov P_propagated = P_;
++        cov update_S=cov::Identity();
++        if (translation_projection) {
++            // state_ikfom: position 0:3, world velocity 12:15.
++            update_S.template block<3,3>(0,0)=*translation_projection;
++            update_S.template block<3,3>(12,12)=*translation_projection;
++            if (inertial_guard_mode && measured_acc) {
++                Eigen::Matrix<scalar_type,3,2> gravity_tangent;
++                Eigen::Matrix<scalar_type,2,1> zero=Eigen::Matrix<scalar_type,2,1>::Zero();
++                x_propagated.S2_Mx(gravity_tangent,zero,21);
++                update_S=inertial_update_projection<cov>(P_propagated,*translation_projection,
++                    x_propagated.rot.toRotationMatrix(),
++                    Eigen::Vector3d(x_propagated.grav[0],x_propagated.grav[1],x_propagated.grav[2]),
++                    gravity_tangent,*measured_acc-x_propagated.ba,inertial_guard_mode);
++            }
++        }
+ 		int dof_Measurement; 
+ 		
+ 		Matrix<scalar_type, n, 1> K_h;
+@@ -1687,7 +1709,8 @@ public:
+ 				Eigen::Matrix<scalar_type, 2, 3> Nx;
+ 				Eigen::Matrix<scalar_type, 3, 2> Mx;
+ 				x_.S2_Nx_yy(Nx, idx);
+-				x_propagated.S2_Mx(Mx, seg_S2, idx);
++				if(inertial_guard_mode>=4) x_propagated.grav.S2_Mx(Mx,seg_S2,true);
++                else x_propagated.S2_Mx(Mx, seg_S2, idx);
+ 				res_temp_S2 = Nx * Mx; 
+ 				dx_new.template block<2, 1>(idx, 0) = res_temp_S2 * dx_new.template block<2, 1>(idx, 0);
+ 				for(int i = 0; i < n; i++){
+@@ -1712,6 +1735,7 @@ public:
+ 			}
+ 			*/
+ 
++            Eigen::Matrix<scalar_type,n,Eigen::Dynamic> joseph_gain;
+ 			if(n > dof_Measurement)
+ 			{
+ 			//#ifdef USE_sparse
+@@ -1738,6 +1762,7 @@ public:
+ 				Matrix<scalar_type, Eigen::Dynamic, Eigen::Dynamic> K_ = P_ * h_x_cur.transpose() * (h_x_cur * P_ * h_x_cur.transpose()/R + Eigen::Matrix<double, Dynamic, Dynamic>::Identity(dof_Measurement, dof_Measurement)).inverse()/R;
+ 				K_h = K_ * dyn_share.h;
+ 				K_x = K_ * h_x_cur;
++                if((translation_projection && inertial_guard_mode>=2) || update_trace)joseph_gain=K_;
+ 			//#else
+ 			//	K_= P_ * h_x.transpose() * (h_x * P_ * h_x.transpose() + h_v * R * h_v.transpose()).inverse();
+ 			//#endif
+@@ -1769,6 +1794,7 @@ public:
+ 				K_ = P_temp. template block<n, 12>(0, 0) * h_x_.transpose();
+ 				K_x = cov::Zero();
+ 				K_x. template block<n, 12>(0, 0) = P_inv. template block<n, 12>(0, 0) * HTH;
++                if((translation_projection && inertial_guard_mode>=2) || update_trace)joseph_gain=P_inv.template block<n,12>(0,0)*h_x_.transpose();
+ 				/*
+ 				solver.compute(R_);
+ 				Eigen::Matrix<scalar_type, Eigen::Dynamic, Eigen::Dynamic> R_in_temp = solver.solve(b);
+@@ -1807,10 +1833,23 @@ public:
+ 				//HTH_cur. template block<12, 12>(0, 0) = HTH;
+ 				K_x.setZero(); // = cov::Zero();
+ 				K_x. template block<n, 12>(0, 0) = P_inv. template block<n, 12>(0, 0) * HTH;
++                if((translation_projection && inertial_guard_mode>=2) || update_trace)joseph_gain=P_inv.template block<n,12>(0,0)*h_x_.transpose();
+ 				//K_= (h_x_.transpose() * h_x_ + (P_/R).inverse()).inverse()*h_x_.transpose();
+ 			#endif 
+ 			}
+ 
++            if(update_trace && joseph_gain.size())
++                update_trace(i,h_x_,dyn_share.h,joseph_gain,P_,dx_new,update_S);
++            cov constrained_covariance=cov::Zero();
++            if (translation_projection) {
++                if(inertial_guard_mode>=2 && joseph_gain.size()) {
++                    K_h=joseph_gain*dyn_share.h;
++                    K_x.setZero();K_x.template block<n,12>(0,0)=joseph_gain*h_x_;
++                    constrained_covariance=stable_projected_covariance<cov>(P_,K_x,update_S,joseph_gain,R);
++                } else constrained_covariance=projected_update_covariance<cov>(P_,K_x,update_S);
++                K_h=(update_S*K_h).eval();
++                K_x=(update_S*K_x).eval();
++            }
+ 			//K_x = K_ * h_x_;
+ 			Matrix<scalar_type, n, 1> dx_ = K_h + (K_x - Matrix<scalar_type, n, n>::Identity()) * dx_new; 
+ 			state x_before = x_;
+@@ -1834,6 +1873,7 @@ public:
+ 			if(t > 1 || i == maximum_iter - 1)
+ 			{
+ 				L_ = P_;
++                cov covariance_reset=cov::Identity();
+ 				//std::cout << "iteration time" << t << "," << i << std::endl; 
+ 				Matrix<scalar_type, 3, 3> res_temp_SO3;
+ 				MTK::vect<3, scalar_type> seg_SO3;
+@@ -1843,6 +1883,7 @@ public:
+ 						seg_SO3(i) = dx_(i + idx);
+ 					}
+ 					res_temp_SO3 = MTK::A_matrix(seg_SO3).transpose();
++                    covariance_reset.template block<3,3>(idx,idx)=res_temp_SO3;
+ 					for(int i = 0; i < n; i++){
+ 						L_. template block<3, 1>(idx, i) = res_temp_SO3 * (P_. template block<3, 1>(idx, i)); 
+ 					}
+@@ -1876,8 +1917,11 @@ public:
+ 					Eigen::Matrix<scalar_type, 2, 3> Nx;
+ 					Eigen::Matrix<scalar_type, 3, 2> Mx;
+ 					x_.S2_Nx_yy(Nx, idx);
+-					x_propagated.S2_Mx(Mx, seg_S2, idx);
+-					res_temp_S2 = Nx * Mx; 
++					// Reset covariance from the actual last linearization tangent.
++                    if(inertial_guard_mode>=4) x_before.grav.S2_Mx(Mx,seg_S2,true);
++                    else x_propagated.S2_Mx(Mx, seg_S2, idx);
++					res_temp_S2 = Nx * Mx;
++                    covariance_reset.template block<2,2>(idx,idx)=res_temp_S2; 
+ 					for(int i = 0; i < n; i++){
+ 						L_. template block<2, 1>(idx, i) = res_temp_S2 * (P_. template block<2, 1>(idx, i)); 
+ 					}
+@@ -1922,6 +1966,10 @@ public:
+ 				// else
+ 				//{
+ 					P_ = L_ - K_x.template block<n, 12>(0, 0) * P_.template block<12, n>(0, 0);
++                if (translation_projection) {
++                    P_=(covariance_reset*constrained_covariance*covariance_reset.transpose()).eval();
++                    P_=((P_+P_.transpose())*.5).eval();
++                }
+ 				//}
+ 				solve_time += omp_get_wtime() - solve_start;
+ 				return;
+diff --git a/include/IKFoM_toolkit/mtk/types/S2.hpp b/include/IKFoM_toolkit/mtk/types/S2.hpp
+index 789ebd9..442b7c4 100755
+--- a/include/IKFoM_toolkit/mtk/types/S2.hpp
++++ b/include/IKFoM_toolkit/mtk/types/S2.hpp
+@@ -263,7 +263,7 @@ public:
+ 		res = 1/length/length*Bx.transpose()*MTK::hat(vec);
+ 	}
+ 
+-	void S2_Mx(Eigen::Matrix<scalar, 3, 2> &res, MTK::vectview<const scalar, 2> delta)
++	void S2_Mx(Eigen::Matrix<scalar, 3, 2> &res, MTK::vectview<const scalar, 2> delta, bool consistent=false)
+ 	{
+ 		Eigen::Matrix<scalar, 3, 2> Bx;
+ 		S2_Bx(Bx);
+@@ -274,7 +274,7 @@ public:
+ 		else{
+ 			vect_type Bu = Bx*delta;
+ 			SO3_type exp_delta;
+-			exp_delta.w() = MTK::exp<scalar, 3>(exp_delta.vec(), Bu, scalar(1/2));
++			exp_delta.w() = MTK::exp<scalar, 3>(exp_delta.vec(), Bu, consistent ? scalar(0.5) : scalar(1/2)); // legacy default preserves historical controls
+ 			res = -exp_delta.toRotationMatrix()*MTK::hat(vec)*MTK::A_matrix(Bu).transpose()*Bx;
+ 		}
+ 	}
+diff --git a/include/use-ikfom.hpp b/include/use-ikfom.hpp
+index fdd8f87..7fa6ba7 100644
+--- a/include/use-ikfom.hpp
++++ b/include/use-ikfom.hpp
+@@ -5,7 +5,8 @@
+ 
+ typedef MTK::vect<3, double> vect3;
+ typedef MTK::SO3<double> SO3;
+-typedef MTK::S2<double, 98090, 10000, 1> S2; 
++// Match G_m_s2=9.81 and the simulator; a 9.809 sphere creates a false static acceleration.
++typedef MTK::S2<double, 98100, 10000, 1> S2; 
+ typedef MTK::vect<1, double> vect1;
+ typedef MTK::vect<2, double> vect2;
+ 
+diff --git a/package.xml b/package.xml
+index 98bc774..0ef457c 100644
+--- a/package.xml
++++ b/package.xml
+@@ -18,6 +18,7 @@
+   
+   <buildtool_depend>catkin</buildtool_depend>
+   <build_depend>geometry_msgs</build_depend>
++  <build_depend>diagnostic_msgs</build_depend>
+   <build_depend>nav_msgs</build_depend>
+   <build_depend>roscpp</build_depend>
+   <build_depend>rospy</build_depend>
+@@ -29,6 +30,7 @@
+   <build_depend>message_generation</build_depend>
+ 
+   <run_depend>geometry_msgs</run_depend>
++  <run_depend>diagnostic_msgs</run_depend>
+   <run_depend>nav_msgs</run_depend>
+   <run_depend>sensor_msgs</run_depend>
+   <run_depend>roscpp</run_depend>
+diff --git a/src/IMU_Processing.hpp b/src/IMU_Processing.hpp
+index 344d07f..04a1574 100644
+--- a/src/IMU_Processing.hpp
++++ b/src/IMU_Processing.hpp
+@@ -52,6 +52,9 @@ class ImuProcess
+   Eigen::Matrix<double, 12, 12> Q;
+   void Process(const MeasureGroup &meas,  esekfom::esekf<state_ikfom, 12, input_ikfom> &kf_state, PointCloudXYZI::Ptr pcl_un_);
+ 
++  void set_init_duration(double seconds) {min_init_duration_=std::max(0.,seconds);}
++  const V3D &last_specific_force() const {return propagation_acc_;}
++
+   ofstream fout_imu;
+   V3D cov_acc;
+   V3D cov_gyr;
+@@ -73,6 +76,8 @@ class ImuProcess
+   vector<M3D>    v_rot_pcl_;
+   M3D Lidar_R_wrt_IMU;
+   V3D Lidar_T_wrt_IMU;
++  double min_init_duration_=0.;
++  V3D propagation_acc_=V3D(0.,0.,G_m_s2);
+   V3D mean_acc;
+   V3D mean_gyr;
+   V3D angvel_last;
+@@ -276,6 +281,7 @@ void ImuProcess::UndistortPcl(const MeasureGroup &meas, esekfom::esekf<state_ikf
+     }
+     
+     in.acc = acc_avr;
++    propagation_acc_=acc_avr;
+     in.gyro = angvel_avr;
+     Q.block<3, 3>(0, 0).diagonal() = cov_gyr;
+     Q.block<3, 3>(3, 3).diagonal() = cov_acc;
+@@ -363,14 +369,14 @@ void ImuProcess::Process(const MeasureGroup &meas,  esekfom::esekf<state_ikfom,
+     last_imu_   = meas.imu.back();
+ 
+     state_ikfom imu_state = kf_state.get_x();
+-    if (init_iter_num > MAX_INI_COUNT)
++    if (init_iter_num > MAX_INI_COUNT && meas.imu.back()->header.stamp.toSec()-first_lidar_time>=min_init_duration_)
+     {
+       cov_acc *= pow(G_m_s2 / mean_acc.norm(), 2);
+       imu_need_init_ = false;
+ 
+       cov_acc = cov_acc_scale;
+       cov_gyr = cov_gyr_scale;
+-      ROS_INFO("IMU Initial Done");
++      ROS_INFO("IMU Initial Done: samples=%d, duration=%.3f s",init_iter_num,meas.imu.back()->header.stamp.toSec()-first_lidar_time);
+       // ROS_INFO("IMU Initial Done: Gravity: %.4f %.4f %.4f %.4f; state.bias_g: %.4f %.4f %.4f; acc covarience: %.8f %.8f %.8f; gry covarience: %.8f %.8f %.8f",\
+       //          imu_state.grav[0], imu_state.grav[1], imu_state.grav[2], mean_acc.norm(), cov_bias_gyr[0], cov_bias_gyr[1], cov_bias_gyr[2], cov_acc[0], cov_acc[1], cov_acc[2], cov_gyr[0], cov_gyr[1], cov_gyr[2]);
+       fout_imu.open(DEBUG_FILE_DIR("imu.txt"),ios::out);
+diff --git a/src/laserMapping.cpp b/src/laserMapping.cpp
+index fc41408..a4c2e0b 100644
+--- a/src/laserMapping.cpp
++++ b/src/laserMapping.cpp
+@@ -37,12 +37,16 @@
+ #include <math.h>
+ #include <thread>
+ #include <fstream>
++#include <sstream>
+ #include <csignal>
+ #include <unistd.h>
+ #include <Python.h>
+ #include <so3_math.h>
+ #include <ros/ros.h>
+ #include <Eigen/Core>
++#include <Eigen/Eigenvalues>
++#include <diagnostic_msgs/DiagnosticArray.h>
++#include <diagnostic_msgs/KeyValue.h>
+ #include "IMU_Processing.hpp"
+ #include <nav_msgs/Odometry.h>
+ #include <nav_msgs/Path.h>
+@@ -58,6 +62,7 @@
+ #include <geometry_msgs/Vector3.h>
+ #include <livox_ros_driver/CustomMsg.h>
+ #include "preprocess.h"
++#include "degeneracy/geometry.hpp"
+ #include <ikd-Tree/ikd_Tree.h>
+ 
+ #define INIT_TIME           (0.1)
+@@ -130,6 +135,23 @@ M3D Lidar_R_wrt_IMU(Eye3d);
+ MeasureGroup Measures;
+ esekfom::esekf<state_ikfom, 12, input_ikfom> kf;
+ state_ikfom state_point;
++// LiDAR geometry only: mean normal outer product, in camera_init coordinates.
++// This is the translation block, not a full pose observability certificate.
++Eigen::Matrix3d translation_information = Eigen::Matrix3d::Zero();
++int geometry_matches = 0;
++double geometry_ratio_warning = 0.02;
++// Controlled ablation: known corridor axis is camera_init x. No truth feedback.
++bool suppress_corridor_x_lidar = false;
++bool adaptive_translation_gate = false;
++bool guard_inertial_updates = false;
++int inertial_guard_mode=2;
++ScanGeometryGate scan_gate;
++Eigen::Matrix3d effective_translation_information = Eigen::Matrix3d::Zero();
++bool consistent_matching_planes=false;
++bool scan_matching_guard_active=false;
++std::vector<Eigen::Vector3d> scan_match_normals;
++std::vector<bool> scan_match_valid;
++Eigen::Matrix3d current_scan_projector = Eigen::Matrix3d::Identity();
+ vect3 pos_lid;
+ 
+ nav_msgs::Path path;
+@@ -147,6 +169,52 @@ void SigHandle(int sig)
+     sig_buffer.notify_all();
+ }
+ 
++void publish_observability(const ros::Publisher &publisher)
++{
++    diagnostic_msgs::DiagnosticArray message;
++    message.header.stamp = ros::Time().fromSec(lidar_end_time);
++    message.header.frame_id = "camera_init";
++    diagnostic_msgs::DiagnosticStatus status;
++    status.name = "fast_lio/translation_geometry";
++    status.hardware_id = "lidar";
++    auto add = [&](const std::string &key, double value) {
++        diagnostic_msgs::KeyValue item;
++        item.key = key;
++        std::ostringstream stream;
++        stream.precision(16);
++        stream << value;
++        item.value = stream.str();
++        status.values.push_back(item);
++    };
++    add("matched_points", geometry_matches);
++    if (geometry_matches < 3 || !translation_information.allFinite())
++    {
++        status.level = diagnostic_msgs::DiagnosticStatus::ERROR;
++        status.message = "Insufficient valid plane matches";
++    }
++    else
++    {
++        Eigen::SelfAdjointEigenSolver<Eigen::Matrix3d> solver(translation_information);
++        const Eigen::Vector3d eigenvalues = solver.eigenvalues().cwiseMax(0.0);
++        const Eigen::Vector3d weak = solver.eigenvectors().col(0);
++        const double ratio = eigenvalues(0) / std::max(eigenvalues(2), 1e-12);
++        status.level = ratio < geometry_ratio_warning ?
++            diagnostic_msgs::DiagnosticStatus::WARN : diagnostic_msgs::DiagnosticStatus::OK;
++        status.message = ratio < geometry_ratio_warning ?
++            "Weak translation geometry; threshold is provisional" : "Matcher-normal information only; not a validated degeneracy detector";
++        for (int i = 0; i < 3; ++i)
++        {
++            add("eigenvalue_" + std::to_string(i), eigenvalues(i));
++            add("axis_information_" + std::to_string(i), translation_information(i, i));
++            add("weak_direction_" + std::to_string(i), weak(i));
++        }
++        add("translation_ratio", ratio);
++        add("mean_abs_plane_residual_m", res_mean_last);
++    }
++    message.status.push_back(status);
++    publisher.publish(message);
++}
++
+ inline void dump_lio_state_to_log(FILE *fp)  
+ {
+     V3D rot_ang(Log(state_point.rot.toRotationMatrix()));
+@@ -592,7 +660,10 @@ void publish_odometry(const ros::Publisher & pubOdomAftMapped)
+     odomAftMapped.child_frame_id = "body";
+     odomAftMapped.header.stamp = ros::Time().fromSec(lidar_end_time);// ros::Time().fromSec(lidar_end_time);
+     set_posestamp(odomAftMapped.pose);
+-    pubOdomAftMapped.publish(odomAftMapped);
++    // EGO consumes linear velocity expressed in the odometry world frame.
++    odomAftMapped.twist.twist.linear.x = state_point.vel(0);
++    odomAftMapped.twist.twist.linear.y = state_point.vel(1);
++    odomAftMapped.twist.twist.linear.z = state_point.vel(2);
+     auto P = kf.get_P();
+     for (int i = 0; i < 6; i ++)
+     {
+@@ -605,6 +676,7 @@ void publish_odometry(const ros::Publisher & pubOdomAftMapped)
+         odomAftMapped.pose.covariance[i*6 + 5] = P(k, 2);
+     }
+ 
++    pubOdomAftMapped.publish(odomAftMapped);
+     static tf::TransformBroadcaster br;
+     tf::Transform                   transform;
+     tf::Quaternion                  q;
+@@ -675,7 +747,21 @@ void h_share_model(state_ikfom &s, esekfom::dyn_share_datastruct<double> &ekfom_
+ 
+         VF(4) pabcd;
+         point_selected_surf[i] = false;
+-        if (esti_plane(pabcd, points_near, 0.1f))
++        // Automatic mode also rejects rank-deficient/curved plane support.
++        // Legacy baseline retains its original estimator and acceptance rule.
++        bool plane_valid = adaptive_translation_gate ? supported_plane(points_near,pabcd) : esti_plane(pabcd, points_near, 0.1f);
++        if(plane_valid && scan_matching_guard_active) {
++            // Reject map planes unsupported by the current raw scan. A voxel
++            // spanning two surfaces can form a mathematically planar but false
++            // bridge. Independent scan support avoids feeding its normal and
++            // lever-arm rotation Jacobian into all correlated inertial states.
++            if(!scan_match_valid[i]) plane_valid=false;
++            else {
++                const Eigen::Vector3d expected=s.rot*(s.offset_R_L_I*scan_match_normals[i]);
++                plane_valid=std::abs(expected.dot(pabcd.head<3>().cast<double>()))>=std::cos(.1);
++            }
++        }
++        if (plane_valid)
+         {
+             float pd2 = pabcd(0) * point_world.x + pabcd(1) * point_world.y + pabcd(2) * point_world.z + pabcd(3);
+             float s = 1 - 0.9 * fabs(pd2) / sqrt(p_body.norm());
+@@ -693,6 +779,7 @@ void h_share_model(state_ikfom &s, esekfom::dyn_share_datastruct<double> &ekfom_
+     }
+     
+     effct_feat_num = 0;
++    geometry_matches = 0;
+ 
+     for (int i = 0; i < feats_down_size; i++)
+     {
+@@ -750,6 +837,18 @@ void h_share_model(state_ikfom &s, esekfom::dyn_share_datastruct<double> &ekfom_
+         /*** Measuremnt: distance to the closest surface/corner ***/
+         ekfom_data.h(i) = -norm_p.intensity;
+     }
++    const Eigen::MatrixXd translation_jacobian = ekfom_data.h_x.leftCols(3);
++    translation_information.noalias() = translation_jacobian.transpose() * translation_jacobian / effct_feat_num;
++    geometry_matches = effct_feat_num;
++    // Remove only the DIRECT axial translation Jacobian. Keep residuals,
++    // correspondences, rotation, transverse and vertical Jacobians unchanged.
++    // Cross-covariances may still update axial state: this is not a state clamp.
++    if (suppress_corridor_x_lidar) ekfom_data.h_x.col(0).setZero();
++    if (adaptive_translation_gate) {
++        const Eigen::Matrix3d &projector=current_scan_projector;
++        ekfom_data.h_x.leftCols(3)=(ekfom_data.h_x.leftCols(3)*projector).eval();
++    }
++    effective_translation_information.noalias()=ekfom_data.h_x.leftCols(3).transpose()*ekfom_data.h_x.leftCols(3)/effct_feat_num;
+     solve_time += omp_get_wtime() - solve_start_;
+ }
+ 
+@@ -758,7 +857,22 @@ int main(int argc, char** argv)
+     ros::init(argc, argv, "laserMapping");
+     ros::NodeHandle nh;
+ 
++    nh.param<bool>("degeneracy/enabled", adaptive_translation_gate, false);
++    nh.param<bool>("degeneracy/consistent_planes",consistent_matching_planes,false);
++    nh.param<bool>("degeneracy/guard_inertial_updates", guard_inertial_updates, false);
++    nh.param<int>("degeneracy/inertial_guard_mode", inertial_guard_mode, 2);
++    if(inertial_guard_mode<0 || inertial_guard_mode>6){ROS_FATAL("inertial_guard_mode must be 0..6 (4 all-gyro freeze, 6 reset-only diagnostic)");return 1;}
++    nh.param<double>("degeneracy/enter_ratio", scan_gate.enter_ratio, 0.003);
++    nh.param<double>("degeneracy/exit_ratio", scan_gate.exit_ratio, 0.01);
++    nh.param<int>("degeneracy/recovery_frames", scan_gate.recovery_frames, 5);
++    nh.param<double>("degeneracy/recovery_step", scan_gate.recovery_step, 0.2);
++    if (!(scan_gate.enter_ratio>0 && scan_gate.exit_ratio>scan_gate.enter_ratio && scan_gate.exit_ratio<1 && scan_gate.recovery_frames>=1 && scan_gate.recovery_step>0 && scan_gate.recovery_step<=1)) {
++        ROS_FATAL("Invalid degeneracy gate parameters"); return 1;
++    }
++    nh.param<bool>("ablation/suppress_corridor_x_lidar", suppress_corridor_x_lidar, false);
++    if (adaptive_translation_gate && suppress_corridor_x_lidar) {ROS_FATAL("Use automatic gate OR known-axis ablation, not both");return 1;}
+     nh.param<bool>("publish/path_en",path_en, true);
++    nh.param<double>("observability/translation_ratio_warning", geometry_ratio_warning, 0.02);
+     nh.param<bool>("publish/scan_publish_en",scan_pub_en, true);
+     nh.param<bool>("publish/dense_publish_en",dense_pub_en, true);
+     nh.param<bool>("publish/scan_bodyframe_pub_en",scan_body_pub_en, true);
+@@ -817,6 +931,10 @@ int main(int argc, char** argv)
+ 
+     Lidar_T_wrt_IMU<<VEC_FROM_ARRAY(extrinT);
+     Lidar_R_wrt_IMU<<MAT_FROM_ARRAY(extrinR);
++    double imu_init_seconds;
++    nh.param<double>("mapping/imu_init_seconds",imu_init_seconds,0.);
++    if(!std::isfinite(imu_init_seconds) || imu_init_seconds<0.){ROS_FATAL("imu_init_seconds must be nonnegative");return 1;}
++    p_imu->set_init_duration(imu_init_seconds);
+     p_imu->set_extrinsic(Lidar_T_wrt_IMU, Lidar_R_wrt_IMU);
+     p_imu->set_gyr_cov(V3D(gyr_cov, gyr_cov, gyr_cov));
+     p_imu->set_acc_cov(V3D(acc_cov, acc_cov, acc_cov));
+@@ -829,18 +947,53 @@ int main(int argc, char** argv)
+ 
+     /*** debug record ***/
+     FILE *fp;
+-    string pos_log_dir = root_dir + "/Log/pos_log.txt";
++    string debug_log_dir;
++    nh.param<string>("debug_log_dir", debug_log_dir, root_dir + "/Log");
++    string pos_log_dir = debug_log_dir + "/pos_log.txt";
+     fp = fopen(pos_log_dir.c_str(),"w");
+ 
+     ofstream fout_pre, fout_out, fout_dbg;
+-    fout_pre.open(DEBUG_FILE_DIR("mat_pre.txt"),ios::out);
+-    fout_out.open(DEBUG_FILE_DIR("mat_out.txt"),ios::out);
+-    fout_dbg.open(DEBUG_FILE_DIR("dbg.txt"),ios::out);
++    fout_pre.open((debug_log_dir + "/mat_pre.txt"),ios::out);
++    fout_out.open((debug_log_dir + "/mat_out.txt"),ios::out);
++    fout_dbg.open((debug_log_dir + "/dbg.txt"),ios::out);
+     if (fout_pre && fout_out)
+         cout << "~~~~"<<ROOT_DIR<<" file opened" << endl;
+     else
+         cout << "~~~~"<<ROOT_DIR<<" doesn't exist" << endl;
+ 
++    bool trace_matches=false;
++    nh.param<bool>("degeneracy/trace_matches",trace_matches,false);
++    ofstream iteration_trace,match_trace;
++    if(trace_matches) {
++        iteration_trace.open(debug_log_dir+"/iteration_trace.csv");
++        match_trace.open(debug_log_dir+"/match_trace.csv");
++        iteration_trace.precision(17); match_trace.precision(17);
++        iteration_trace << "stamp,iteration,count,residual_rms,bg_innovation_x,bg_innovation_y,bg_innovation_z,bg_wall_x,bg_wall_y,bg_wall_z,bg_horizontal_x,bg_horizontal_y,bg_horizontal_z,P_bg_position_norm,P_bg_rotation_norm,gain_bg_norm,iteration_bg_x,iteration_bg_y,iteration_bg_z\n";
++        match_trace << "stamp,iteration,row,residual,hp_x,hp_y,hp_z,hr_x,hr_y,hr_z,kbg_x,kbg_y,kbg_z\n";
++        kf.update_trace=[&](int iteration,const Eigen::MatrixXd &h,const Eigen::VectorXd &r,
++                const Eigen::MatrixXd &k,const Eigen::MatrixXd &p,const Eigen::VectorXd &dx,
++                const Eigen::MatrixXd &projection) {
++            const Eigen::Vector3d b=k.block(15,0,3,k.cols())*r;
++            Eigen::Vector3d wall=Eigen::Vector3d::Zero(),horizontal=wall;
++            const Eigen::VectorXd actual=projection*k*(r+h*dx.head(12))-dx;
++            for(int row=0;row<r.size();++row) {
++                const Eigen::Vector3d contribution=k.block(15,row,3,1)*r(row);
++                if(std::abs(h(row,2))>.8) horizontal+=contribution;else wall+=contribution;
++                if(iteration==-1) { // Full per-match data once per frame; summaries retain every iteration.
++                match_trace << lidar_end_time << ',' << iteration << ',' << row << ',' << r(row);
++                for(int j=0;j<6;++j)match_trace << ',' << h(row,j);
++                for(int j=15;j<18;++j)match_trace << ',' << k(j,row);
++                match_trace << '\n';
++                }
++            }
++            iteration_trace << lidar_end_time << ',' << iteration << ',' << r.size() << ',' << std::sqrt(r.squaredNorm()/r.size());
++            for(const auto &v:{b,wall,horizontal})for(int j=0;j<3;++j)iteration_trace << ',' << v(j);
++            iteration_trace << ',' << p.block(15,0,3,3).norm() << ',' << p.block(15,3,3,3).norm() << ',' << k.block(15,0,3,k.cols()).norm();
++            for(int j=15;j<18;++j)iteration_trace << ',' << actual(j);
++            iteration_trace << '\n';
++        };
++    }
++
+     /*** ROS subscribe initialization ***/
+     ros::Subscriber sub_pcl = p_pre->lidar_type == AVIA ? \
+         nh.subscribe(lid_topic, 200000, livox_pcl_cbk) : \
+@@ -858,6 +1011,9 @@ int main(int argc, char** argv)
+             ("/Odometry", 100000);
+     ros::Publisher pubPath          = nh.advertise<nav_msgs::Path> 
+             ("/path", 100000);
++    ros::Publisher pubObservability = nh.advertise<diagnostic_msgs::DiagnosticArray>
++            ("/fast_lio/observability", 20);
++    ros::Publisher pubUpdateAudit = nh.advertise<diagnostic_msgs::DiagnosticArray>("/fast_lio/update_audit", 100);
+ //------------------------------------------------------------------------------------------------------
+     signal(SIGINT, SigHandle);
+     ros::Rate rate(5000);
+@@ -895,6 +1051,13 @@ int main(int argc, char** argv)
+                 continue;
+             }
+ 
++            if (adaptive_translation_gate) {
++                double geometry_start=omp_get_wtime();
++                scan_gate.observe<PointType>(feats_undistort);
++                scan_gate.elapsed_ms=1000.*(omp_get_wtime()-geometry_start);
++                // Fixed during all IEKF iterations for this scan.
++                current_scan_projector=scan_gate.projection((state_point.rot*state_point.offset_R_L_I).toRotationMatrix());
++            }
+             flg_EKF_inited = (Measures.lidar_beg_time - first_lidar_time) < INIT_TIME ? \
+                             false : true;
+             /*** Segment the map in lidar FOV ***/
+@@ -905,6 +1068,27 @@ int main(int argc, char** argv)
+             downSizeFilterSurf.filter(*feats_down_body);
+             t1 = omp_get_wtime();
+             feats_down_size = feats_down_body->points.size();
++            // The additional scan check is needed while geometry is weak.
++            // Mode 5 restores the established rich-scene matcher at full gain,
++            // preserving curved but locally useful pillar observations.
++            scan_matching_guard_active=consistent_matching_planes &&
++                (!guard_inertial_updates || inertial_guard_mode!=5 || scan_gate.gains.minCoeff()<1.-1e-10);
++            if(scan_matching_guard_active) {
++                scan_match_normals.assign(feats_down_size,Eigen::Vector3d::Zero());
++                scan_match_valid.assign(feats_down_size,false);
++                pcl::KdTreeFLANN<PointType> scan_tree;scan_tree.setInputCloud(feats_undistort);
++                std::vector<int> neighbours(30);std::vector<float> distances(30);
++                for(int i=0;i<feats_down_size;++i) {
++                    if(scan_tree.nearestKSearch(feats_down_body->points[i],30,neighbours,distances)!=30 || distances.back()>=.64f)continue;
++                    std::vector<PointType> local;local.reserve(30);
++                    for(int j:neighbours)local.push_back(feats_undistort->points[j]);
++                    Eigen::Vector4f plane;
++                    if(supported_plane(local,plane)) {
++                        scan_match_valid[i]=true;scan_match_normals[i]=plane.head<3>().cast<double>();
++                    }
++                }
++            }
++
+             /*** initialize the map kdtree ***/
+             if(ikdtree.Root_Node == nullptr)
+             {
+@@ -957,7 +1141,12 @@ int main(int argc, char** argv)
+             /*** iterated state estimation ***/
+             double t_update_start = omp_get_wtime();
+             double solve_H_time = 0;
+-            kf.update_iterated_dyn_share_modified(LASER_POINT_COV, solve_H_time);
++            geometry_matches = 0;
++            const state_ikfom predicted_state = kf.get_x();
++            // Use the same normalized, averaged specific force as propagation.
++            const Eigen::Vector3d measured_acc=p_imu->last_specific_force();
++            kf.update_iterated_dyn_share_modified(LASER_POINT_COV, solve_H_time, adaptive_translation_gate ? &current_scan_projector : nullptr,
++                guard_inertial_updates ? inertial_guard_mode : 0,&measured_acc);
+             state_point = kf.get_x();
+             euler_cur = SO3ToEuler(state_point.rot);
+             pos_lid = state_point.pos + state_point.rot * state_point.offset_T_L_I;
+@@ -970,6 +1159,78 @@ int main(int argc, char** argv)
+ 
+             /******* Publish odometry *******/
+             publish_odometry(pubOdomAftMapped);
++            publish_observability(pubObservability);
++            // Paired states at the SAME scan time; prediction inherits prior updates.
++            diagnostic_msgs::DiagnosticArray audit;
++            audit.header.stamp = ros::Time().fromSec(lidar_end_time);
++            diagnostic_msgs::DiagnosticStatus audit_status;
++            audit_status.name = "fast_lio/update_audit";
++            audit_status.message = "Prediction and posterior at identical scan time";
++            auto add_audit = [&](const string &key, double value) {
++                diagnostic_msgs::KeyValue item; item.key=key; { std::ostringstream precise;precise.precision(17);precise << value;item.value=precise.str(); }
++                audit_status.values.push_back(item);
++            };
++            auto record_state = [&](const string &prefix, const state_ikfom &st) {
++                V3D euler = SO3ToEuler(st.rot);
++                for (int axis=0; axis<3; ++axis) {
++                    string suffix=std::to_string(axis);
++                    add_audit(prefix+"position_"+suffix,st.pos(axis));
++                    add_audit(prefix+"velocity_"+suffix,st.vel(axis));
++                    add_audit(prefix+"acc_bias_"+suffix,st.ba(axis));
++                    add_audit(prefix+"gyro_bias_"+suffix,st.bg(axis));
++                    add_audit(prefix+"gravity_"+suffix,st.grav[axis]);
++                    add_audit(prefix+"euler_"+suffix,euler(axis));
++                }
++            };
++            record_state("pre_",predicted_state); record_state("post_",state_point);
++            add_audit("matched_points",geometry_matches);
++            add_audit("update_ms",1000.*(t_update_end-t_update_start));
++            add_audit("match_residual_mean",res_mean_last);
++            add_audit("consistent_matching_planes",consistent_matching_planes?1.:0.);
++            add_audit("matching_guard_active",scan_matching_guard_active?1.:0.);
++            add_audit("covariance_symmetry_error",(kf.get_P()-kf.get_P().transpose()).norm());
++            add_audit("axial_lidar_jacobian_suppressed",suppress_corridor_x_lidar ? 1.0 : 0.0);
++            add_audit("raw_axial_information",translation_information(0,0));
++            add_audit("effective_axial_information",effective_translation_information(0,0));
++            add_audit("automatic_gate_enabled",adaptive_translation_gate ? 1.0 : 0.0);
++            add_audit("inertial_coupling_guard",adaptive_translation_gate && guard_inertial_updates ? inertial_guard_mode : 0.0);
++            const Eigen::Vector3d pre_acc=predicted_state.rot*(measured_acc-predicted_state.ba)+Eigen::Vector3d(predicted_state.grav[0],predicted_state.grav[1],predicted_state.grav[2]);
++            const Eigen::Vector3d post_acc=state_point.rot*(measured_acc-state_point.ba)+Eigen::Vector3d(state_point.grav[0],state_point.grav[1],state_point.grav[2]);
++            for(int axis=0;axis<3;++axis){add_audit("pre_net_acc_"+std::to_string(axis),pre_acc(axis));add_audit("post_net_acc_"+std::to_string(axis),post_acc(axis));}
++            if (adaptive_translation_gate) {
++                add_audit("scan_geometry_valid",scan_gate.valid ? 1.0 : 0.0);
++                Eigen::SelfAdjointEigenSolver<Eigen::Matrix<double,23,23>> covariance_audit(kf.get_P());
++                add_audit("covariance_min_eigenvalue",covariance_audit.eigenvalues()(0));
++                add_audit("directional_gain_guard",1.);
++                add_audit("supported_matching_planes",1.);
++                add_audit("scan_supported_normals",scan_gate.supported);
++                add_audit("scan_geometry_ms",scan_gate.elapsed_ms);
++                add_audit("scan_ratio",scan_gate.values(0)/std::max(scan_gate.values(2),1e-12));
++                // The gain was fixed at the predicted state, not the posterior.
++                Eigen::Vector3d weak_world=(predicted_state.rot*predicted_state.offset_R_L_I)*scan_gate.basis.col(0);
++                const auto posterior_covariance=kf.get_P();
++                for(int j=0;j<23;++j)add_audit("covariance_diagonal_"+std::to_string(j),posterior_covariance(j,j));
++                add_audit("weak_position_variance",(weak_world.transpose()*posterior_covariance.block<3,3>(0,0)*weak_world)(0));
++                add_audit("weak_velocity_variance",(weak_world.transpose()*posterior_covariance.block<3,3>(12,12)*weak_world)(0));
++                input_ikfom audit_input;audit_input.acc=vect3(measured_acc);audit_input.gyro=vect3(Eigen::Vector3d::Zero());
++                Eigen::Matrix<double,3,23> acceleration_jacobian=df_dx(state_point,audit_input).block<3,23>(12,0);
++                add_audit("weak_acceleration_variance",(weak_world.transpose()*acceleration_jacobian*posterior_covariance*acceleration_jacobian.transpose()*weak_world)(0));
++                for(int j=0;j<3;++j)for(int k=0;k<3;++k)
++                    add_audit("world_projection_"+std::to_string(j)+"_"+std::to_string(k),current_scan_projector(j,k));
++                for(int axis=0;axis<3;++axis) {
++                    string suffix=std::to_string(axis);
++                    add_audit("scan_eigenvalue_"+suffix,scan_gate.values(axis));
++                    add_audit("scan_gain_"+suffix,scan_gate.gains(axis));
++                    add_audit("scan_weak_sensor_"+suffix,scan_gate.basis(axis,0));
++                    add_audit("scan_weak_world_"+suffix,weak_world(axis));
++                    for(int col=0;col<3;++col) {
++                        string key=suffix+"_"+std::to_string(col);
++                        add_audit("raw_information_"+key,translation_information(axis,col));
++                        add_audit("effective_information_"+key,effective_translation_information(axis,col));
++                    }
++                }
++            }
++            audit.status.push_back(audit_status); pubUpdateAudit.publish(audit);
+ 
+             /*** add the feature points to map kdtree ***/
+             t3 = omp_get_wtime();
+@@ -1037,7 +1298,7 @@ int main(int argc, char** argv)
+     {
+         vector<double> t, s_vec, s_vec2, s_vec3, s_vec4, s_vec5, s_vec6, s_vec7;    
+         FILE *fp2;
+-        string log_dir = root_dir + "/Log/fast_lio_time_log.csv";
++        string log_dir = debug_log_dir + "/fast_lio_time_log.csv";
+         fp2 = fopen(log_dir.c_str(),"w");
+         fprintf(fp2,"time_stamp, total time, scan point size, incremental time, search time, delete size, delete time, tree size st, tree size end, add point size, preprocess time\n");
+         for (int i = 0;i<time_log_counter; i++){

@@ -1,0 +1,63 @@
+<launch>
+  <arg name="lidar_range" default="15.0"/>
+  <arg name="reliable_updates" default="false"/>
+  <arg name="estimator_type" default="fastlio_mapping"/>
+  <arg name="consistent_planes" default="$(arg reliable_updates)"/>
+  <param name="degeneracy/consistent_planes" value="$(arg consistent_planes)"/>
+  <arg name="trace_matches" default="false"/>
+  <param name="degeneracy/trace_matches" value="$(arg trace_matches)"/>
+  <arg name="adaptive_gate" default="$(arg reliable_updates)"/>
+  <arg name="imu_init_seconds" default="0.0"/>
+  <arg name="guard_inertial_updates" default="$(arg reliable_updates)"/>
+  <arg name="inertial_guard_mode" default="$(eval 5 if arg('reliable_updates') else 2)"/>
+  <param name="degeneracy/enabled" value="$(arg adaptive_gate)"/>
+  <param name="degeneracy/inertial_guard_mode" value="$(arg inertial_guard_mode)"/>
+  <param name="degeneracy/guard_inertial_updates" value="$(arg guard_inertial_updates)"/>
+  <arg name="suppress_corridor_x_lidar" default="false"/>
+  <param name="ablation/suppress_corridor_x_lidar" value="$(arg suppress_corridor_x_lidar)"/>
+  <arg name="debug_log_dir" default="$(find fast_lio)/Log"/>
+  <param name="debug_log_dir" value="$(arg debug_log_dir)"/>
+  <arg name="renderer" default="marsim"/>
+  <node if="$(eval renderer == 'marsim')" pkg="lidar_nav_sim" type="marsim_lidar" name="lidar" output="log" required="true">
+    <remap from="~global_map" to="/sim/global_cloud"/>
+    <remap from="~odometry" to="/sim/ground_truth"/>
+    <remap from="~sensor_cloud" to="/sim/lidar"/>
+    <param name="quadrotor_name" value="quadrotor"/>
+    <param name="drone_id" value="0"/>
+    <param name="uav_num" value="1"/>
+    <param name="is_360lidar" value="1"/>
+    <param name="sensing_horizon" value="$(arg lidar_range)"/>
+    <param name="sensing_rate" value="10.0"/>
+    <param name="estimation_rate" value="10.0"/>
+    <param name="polar_resolution" value="1.0"/>
+    <param name="yaw_fov" value="360.0"/>
+    <param name="vertical_fov" value="90.0"/>
+    <param name="min_raylength" value="0.3"/>
+    <param name="livox_linestep" value="1"/>
+    <param name="curvature_limit" value="100.0"/>
+    <param name="hash_cubesize" value="5.0"/>
+    <param name="use_avia_pattern" value="0"/>
+    <param name="use_vlp32_pattern" value="0"/>
+    <param name="use_minicf_pattern" value="1"/>
+    <param name="downsample_res" value="0.1"/>
+    <param name="dynobj_enable" value="0"/>
+    <param name="dynobject_size" value="0.8"/>
+    <param name="dynobject_num" value="0"/>
+    <param name="dyn_mode" value="0"/>
+    <param name="dyn_velocity" value="0.0"/>
+    <param name="use_uav_extra_model" value="0"/>
+    <param name="collisioncheck_enable" value="0"/>
+    <param name="collision_range" value="0.3"/>
+    <param name="output_pcd" value="0"/>
+  </node>
+  <rosparam command="load" file="$(find lidar_nav_sim)/config/lio.yaml"/>
+  <param name="mapping/imu_init_seconds" value="$(arg imu_init_seconds)"/>
+  <param name="feature_extract_enable" value="false"/>
+  <param name="point_filter_num" value="2"/>
+  <param name="max_iteration" value="3"/>
+  <param name="filter_size_surf" value="0.15"/>
+  <param name="filter_size_map" value="0.15"/>
+  <param name="cube_side_length" value="100.0"/>
+  <param name="runtime_pos_log_enable" value="false"/>
+  <node pkg="fast_lio" type="$(arg estimator_type)" name="laserMapping" output="log" required="true"/>
+</launch>

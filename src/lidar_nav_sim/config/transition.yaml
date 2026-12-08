@@ -1,0 +1,23 @@
+# World coordinates, metres. Region colours/labels are display-only.
+start: [2.0, 0.0, 1.2]
+goal: [63.0, 0.0, 1.2]
+height: 3.0
+regions:
+  - {name: Entrance, x: [0.0, 10.0], half_width: 4.0, color: [0.65, 0.83, 1.0]}
+  - {name: Smooth channel, x: [10.0, 50.0], half_width: 2.0, color: [1.0, 0.87, 0.60]}
+  - {name: Exit, x: [50.0, 65.0], half_width: 4.0, color: [0.65, 1.0, 0.78]}
+columns:
+  - [5.0, 0.0, 0.35]
+  - [7.0, -1.8, 0.35]
+  - [8.5, 1.8, 0.35]
+  - [53.0, 0.0, 0.4]
+  - [56.0, 1.5, 0.4]
+  - [59.0, -1.5, 0.4]
+grooves: {first: 11.5, last: 49.0, pitch: 2.5, width: 0.6, depth: 0.50}
+lidar: {range: 15.0, min_range: 0.3, rate: 10.0, yaw_step_deg: 1.0, elevation_step_deg: 2.0, elevation_limit_deg: 45.0}
+# Existing dynamics arm 0.26m + propeller radius 0.062m; rounded conservative sphere.
+body_radius: 0.33
+planner_inflation: 0.3
+map_step: 0.1
+ready_delay: 12.0
+mission_timeout: 180.0

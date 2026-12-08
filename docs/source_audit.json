@@ -1,0 +1,30 @@
+{
+  "file_count": 1298,
+  "large_runtime_assets": [
+    {
+      "path": "src/MARSIM/Utils/odom_visualization/meshes/Hongyan_addname0001.pcd",
+      "bytes": 6764640
+    },
+    {
+      "path": "src/MARSIM/Utils/odom_visualization/meshes/f250.dae",
+      "bytes": 14504758
+    },
+    {
+      "path": "src/MARSIM/Utils/odom_visualization/meshes/hummingbird.mesh",
+      "bytes": 6365657
+    },
+    {
+      "path": "src/MARSIM/map_generator/resource/small_forest01cutoff.pcd",
+      "bytes": 5625252
+    },
+    {
+      "path": "src/ego-planner/src/uav_simulator/Utils/odom_visualization/meshes/hummingbird.mesh",
+      "bytes": 6365657
+    }
+  ],
+  "secret_scan_findings": [],
+  "unexpected_omissions": [],
+  "gitlinks": 0,
+  "elf_files": [],
+  "source_bytes_excluding_this_report": 63685559
+}

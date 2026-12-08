@@ -1,0 +1,24 @@
+{
+  "folders": [
+    {
+      "name": "LiDAR退化导航工作区",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "search.exclude": {
+      "**/build/**": true,
+      "**/devel/**": true,
+      "**/runs/**": true,
+      "**/__pycache__/**": true
+    },
+    "files.watcherExclude": {
+      "**/build/**": true,
+      "**/devel/**": true,
+      "**/runs/**": true
+    },
+    "files.exclude": {
+      "**/__pycache__": true
+    }
+  }
+}

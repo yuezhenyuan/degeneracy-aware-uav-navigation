@@ -1,0 +1,34 @@
+common:
+  lid_topic: /sim/lidar
+  imu_topic: /sim/imu
+  time_sync_en: false
+  time_offset_lidar_to_imu: 0.0
+preprocess:
+  lidar_type: 4
+  scan_line: 4
+  blind: 0.3
+mapping:
+  acc_cov: 0.01
+  gyr_cov: 0.001
+  b_acc_cov: 0.00001
+  b_gyr_cov: 0.00001
+  fov_degree: 360
+  det_range: 20.0
+  extrinsic_est_en: false
+  extrinsic_T: [0.0, 0.0, 0.0]
+  extrinsic_R: [1, 0, 0, 0, 1, 0, 0, 0, 1]
+publish:
+  path_en: true
+  scan_publish_en: true
+  dense_publish_en: true
+  scan_bodyframe_pub_en: false
+pcd_save:
+  pcd_save_en: false
+  interval: -1
+# Conditional translation geometry gate; provisional ideal-scan thresholds.
+# enabled is set by the adaptive_gate launch argument, not here.
+degeneracy:
+  enter_ratio: 0.003
+  exit_ratio: 0.01
+  recovery_frames: 5
+  recovery_step: 0.2

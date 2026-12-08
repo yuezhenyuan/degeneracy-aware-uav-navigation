@@ -1,0 +1,260 @@
+<?xml version="1.0" ?>
+<launch>
+  <arg name="navigation_cloud" default="/cloud_registered"/>
+  <arg name="navigation_odom" default="/lio/odom"/>
+  <arg name="use_waypoint_height" default="false"/>
+  <arg name="map_size_x" default="30.0"/>
+  <arg name="ground_height" default="-1.05"/>
+  <arg name="virtual_ceil_height" default="3.5"/>
+	<node pkg="ego_planner" name="ego_planner_node" type="ego_planner_node" output="screen">
+		
+    
+		<remap from="/odom_world" to="$(arg navigation_odom)"/>
+		
+    
+		<remap from="/grid_map/odom" to="$(arg navigation_odom)"/>
+		
+    
+		<remap from="/grid_map/cloud" to="$(arg navigation_cloud)"/>
+		
+    
+		<remap from="/grid_map/pose" to="/unused/camera_pose"/>
+		 
+    
+		<remap from="/grid_map/depth" to="/unused/depth"/>
+		
+
+    
+    
+		<param name="fsm/use_waypoint_height" value="$(arg use_waypoint_height)"/>
+		<param name="fsm/flight_type" value="1" type="int"/>
+		
+    
+		<param name="fsm/thresh_replan" value="0.6" type="double"/>
+		
+    
+		<param name="fsm/thresh_no_replan" value="0.8" type="double"/>
+		
+    
+		<param name="fsm/planning_horizon" value="6.0" type="double"/>
+		 
+    
+		<param name="fsm/planning_horizen_time" value="4.0" type="double"/>
+		
+    
+		<param name="fsm/emergency_time_" value="1.0" type="double"/>
+		
+
+    
+		<param name="fsm/waypoint_num" value="1" type="int"/>
+		
+    
+		<param name="fsm/waypoint0_x" value="0" type="double"/>
+		
+    
+		<param name="fsm/waypoint0_y" value="0" type="double"/>
+		
+    
+		<param name="fsm/waypoint0_z" value="0" type="double"/>
+		
+    
+		<param name="fsm/waypoint1_x" value="0" type="double"/>
+		
+    
+		<param name="fsm/waypoint1_y" value="0" type="double"/>
+		
+    
+		<param name="fsm/waypoint1_z" value="0" type="double"/>
+		
+    
+		<param name="fsm/waypoint2_x" value="0" type="double"/>
+		
+    
+		<param name="fsm/waypoint2_y" value="0" type="double"/>
+		
+    
+		<param name="fsm/waypoint2_z" value="0" type="double"/>
+		
+    
+		<param name="fsm/waypoint3_x" value="0" type="double"/>
+		
+    
+		<param name="fsm/waypoint3_y" value="0" type="double"/>
+		
+    
+		<param name="fsm/waypoint3_z" value="0" type="double"/>
+		
+    
+		<param name="fsm/waypoint4_x" value="0" type="double"/>
+		
+    
+		<param name="fsm/waypoint4_y" value="0" type="double"/>
+		
+    
+		<param name="fsm/waypoint4_z" value="0" type="double"/>
+		
+
+    
+		<param name="grid_map/resolution" value="0.1"/>
+		 
+    
+		<param name="grid_map/map_size_x" value="$(arg map_size_x)"/>
+		 
+    
+		<param name="grid_map/map_size_y" value="20.0"/>
+		 
+    
+		<param name="grid_map/map_size_z" value="7.0"/>
+		 
+    
+		<param name="grid_map/local_update_range_x" value="8.0"/>
+		 
+    
+		<param name="grid_map/local_update_range_y" value="8.0"/>
+		 
+    
+		<param name="grid_map/local_update_range_z" value="5.0"/>
+		 
+    
+		<param name="grid_map/obstacles_inflation" value="0.3"/>
+		 
+    
+		<param name="grid_map/local_map_margin" value="10"/>
+		
+    
+		<param name="grid_map/ground_height" value="$(arg ground_height)"/>
+		
+    
+    
+		<param name="grid_map/cx" value="0"/>
+		
+    
+		<param name="grid_map/cy" value="0"/>
+		
+    
+		<param name="grid_map/fx" value="0"/>
+		
+    
+		<param name="grid_map/fy" value="0"/>
+		
+    
+    
+		<param name="grid_map/use_depth_filter" value="true"/>
+		
+    
+		<param name="grid_map/depth_filter_tolerance" value="0.15"/>
+		
+    
+		<param name="grid_map/depth_filter_maxdist" value="5.0"/>
+		
+    
+		<param name="grid_map/depth_filter_mindist" value="0.2"/>
+		
+    
+		<param name="grid_map/depth_filter_margin" value="1"/>
+		
+    
+		<param name="grid_map/k_depth_scaling_factor" value="1000.0"/>
+		
+    
+		<param name="grid_map/skip_pixel" value="2"/>
+		
+    
+    
+		<param name="grid_map/p_hit" value="0.65"/>
+		
+    
+		<param name="grid_map/p_miss" value="0.35"/>
+		
+    
+		<param name="grid_map/p_min" value="0.12"/>
+		
+    
+		<param name="grid_map/p_max" value="0.90"/>
+		
+    
+		<param name="grid_map/p_occ" value="0.80"/>
+		
+    
+		<param name="grid_map/min_ray_length" value="0.1"/>
+		
+    
+		<param name="grid_map/max_ray_length" value="4.5"/>
+		
+
+    
+		<param name="grid_map/virtual_ceil_height" value="$(arg virtual_ceil_height)"/>
+		
+    
+		<param name="grid_map/visualization_truncate_height" value="3.5"/>
+		
+    
+		<param name="grid_map/show_occ_time" value="false"/>
+		
+    
+		<param name="grid_map/pose_type" value="2"/>
+		  
+    
+		<param name="visualization/frame_id" value="camera_init"/>
+    <param name="grid_map/frame_id" value="camera_init"/>
+		
+
+  
+    
+		<param name="manager/max_vel" value="0.8" type="double"/>
+		
+    
+		<param name="manager/max_acc" value="1.0" type="double"/>
+		
+    
+		<param name="manager/max_jerk" value="4" type="double"/>
+		
+    
+		<param name="manager/control_points_distance" value="0.4" type="double"/>
+		
+    
+		<param name="manager/feasibility_tolerance" value="0.05" type="double"/>
+		
+    
+		<param name="manager/planning_horizon" value="6.0" type="double"/>
+		
+
+  
+    
+		<param name="optimization/lambda_smooth" value="1.0" type="double"/>
+		
+    
+		<param name="optimization/lambda_collision" value="0.5" type="double"/>
+		
+    
+		<param name="optimization/lambda_feasibility" value="0.1" type="double"/>
+		
+    
+		<param name="optimization/lambda_fitness" value="1.0" type="double"/>
+		
+    
+		<param name="optimization/dist0" value="0.5" type="double"/>
+		
+    
+		<param name="optimization/max_vel" value="0.8" type="double"/>
+		
+    
+		<param name="optimization/max_acc" value="1.0" type="double"/>
+		
+
+    
+		<param name="bspline/limit_vel" value="0.8" type="double"/>
+		
+    
+		<param name="bspline/limit_acc" value="1.0" type="double"/>
+		
+    
+		<param name="bspline/limit_ratio" value="1.1" type="double"/>
+		
+
+  
+	</node>
+	
+
+
+</launch>

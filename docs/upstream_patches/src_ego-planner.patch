@@ -1,0 +1,204 @@
+diff --git a/src/planner/plan_manage/include/plan_manage/ego_replan_fsm.h b/src/planner/plan_manage/include/plan_manage/ego_replan_fsm.h
+index 60d8c25..edeb306 100644
+--- a/src/planner/plan_manage/include/plan_manage/ego_replan_fsm.h
++++ b/src/planner/plan_manage/include/plan_manage/ego_replan_fsm.h
+@@ -50,6 +50,7 @@ namespace ego_planner
+     ego_planner::DataDisp data_disp_;
+ 
+     /* parameters */
++    bool use_waypoint_height_{false}; // Optional input adapter; legacy manual goal height stays 1m.
+     int target_type_; // 1 mannual select, 2 hard code
+     double no_replan_thresh_, replan_thresh_;
+     double waypoints_[50][3];
+diff --git a/src/planner/plan_manage/src/ego_replan_fsm.cpp b/src/planner/plan_manage/src/ego_replan_fsm.cpp
+index 029e9a4..4e8ca02 100644
+--- a/src/planner/plan_manage/src/ego_replan_fsm.cpp
++++ b/src/planner/plan_manage/src/ego_replan_fsm.cpp
+@@ -13,6 +13,7 @@ namespace ego_planner
+ 
+     /*  fsm param  */
+     nh.param("fsm/flight_type", target_type_, -1);
++    nh.param("fsm/use_waypoint_height", use_waypoint_height_, false);
+     nh.param("fsm/thresh_replan", replan_thresh_, -1.0);
+     nh.param("fsm/thresh_no_replan", no_replan_thresh_, -1.0);
+     nh.param("fsm/planning_horizon", planning_horizen_, -1.0);
+@@ -116,7 +117,8 @@ namespace ego_planner
+     init_pt_ = odom_pos_;
+ 
+     bool success = false;
+-    end_pt_ << msg->poses[0].pose.position.x, msg->poses[0].pose.position.y, 1.0;
++    end_pt_ << msg->poses[0].pose.position.x, msg->poses[0].pose.position.y,
++        (use_waypoint_height_ ? msg->poses[0].pose.position.z : 1.0);
+     success = planner_manager_->planGlobalTraj(odom_pos_, odom_vel_, Eigen::Vector3d::Zero(), end_pt_, Eigen::Vector3d::Zero(), Eigen::Vector3d::Zero());
+ 
+     visualization_->displayGoalPoint(end_pt_, Eigen::Vector4d(0, 0.5, 0.5, 1), 0.3, 0);
+diff --git a/src/planner/traj_utils/include/traj_utils/planning_visualization.h b/src/planner/traj_utils/include/traj_utils/planning_visualization.h
+index 26a47ad..75ea1d9 100644
+--- a/src/planner/traj_utils/include/traj_utils/planning_visualization.h
++++ b/src/planner/traj_utils/include/traj_utils/planning_visualization.h
+@@ -19,6 +19,7 @@ namespace ego_planner
+   {
+   private:
+     ros::NodeHandle node;
++    std::string frame_id_ = "world";
+ 
+     ros::Publisher goal_point_pub;
+     ros::Publisher global_list_pub;
+@@ -51,4 +52,4 @@ namespace ego_planner
+     // void displayNewArrow(ros::Publisher& guide_vector_pub, ego_planner::BsplineOptimizer::Ptr optimizer);
+   };
+ } // namespace ego_planner
+-#endif
+\ No newline at end of file
++#endif
+diff --git a/src/planner/traj_utils/src/planning_visualization.cpp b/src/planner/traj_utils/src/planning_visualization.cpp
+index 2e62b49..fbc0440 100644
+--- a/src/planner/traj_utils/src/planning_visualization.cpp
++++ b/src/planner/traj_utils/src/planning_visualization.cpp
+@@ -7,6 +7,7 @@ namespace ego_planner
+   PlanningVisualization::PlanningVisualization(ros::NodeHandle &nh)
+   {
+     node = nh;
++    nh.param("visualization/frame_id", frame_id_, std::string("world"));
+ 
+     goal_point_pub = nh.advertise<visualization_msgs::Marker>("goal_point", 2);
+     global_list_pub = nh.advertise<visualization_msgs::Marker>("global_list", 2);
+@@ -20,7 +21,7 @@ namespace ego_planner
+                                                 Eigen::Vector4d color, int id)
+   {
+     visualization_msgs::Marker sphere, line_strip;
+-    sphere.header.frame_id = line_strip.header.frame_id = "world";
++    sphere.header.frame_id = line_strip.header.frame_id = frame_id_;
+     sphere.header.stamp = line_strip.header.stamp = ros::Time::now();
+     sphere.type = visualization_msgs::Marker::SPHERE_LIST;
+     line_strip.type = visualization_msgs::Marker::LINE_STRIP;
+@@ -55,7 +56,7 @@ namespace ego_planner
+                                                        const vector<Eigen::Vector3d> &list, double scale, Eigen::Vector4d color, int id)
+   {
+     visualization_msgs::Marker sphere, line_strip;
+-    sphere.header.frame_id = line_strip.header.frame_id = "map";
++    sphere.header.frame_id = line_strip.header.frame_id = frame_id_;
+     sphere.header.stamp = line_strip.header.stamp = ros::Time::now();
+     sphere.type = visualization_msgs::Marker::SPHERE_LIST;
+     line_strip.type = visualization_msgs::Marker::LINE_STRIP;
+@@ -90,7 +91,7 @@ namespace ego_planner
+                                                         const vector<Eigen::Vector3d> &list, double scale, Eigen::Vector4d color, int id)
+   {
+     visualization_msgs::Marker arrow;
+-    arrow.header.frame_id = "map";
++    arrow.header.frame_id = frame_id_;
+     arrow.header.stamp = ros::Time::now();
+     arrow.type = visualization_msgs::Marker::ARROW;
+     arrow.action = visualization_msgs::Marker::ADD;
+@@ -131,7 +132,7 @@ namespace ego_planner
+   void PlanningVisualization::displayGoalPoint(Eigen::Vector3d goal_point, Eigen::Vector4d color, const double scale, int id)
+   {
+     visualization_msgs::Marker sphere;
+-    sphere.header.frame_id = "world";
++    sphere.header.frame_id = frame_id_;
+     sphere.header.stamp = ros::Time::now();
+     sphere.type = visualization_msgs::Marker::SPHERE;
+     sphere.action = visualization_msgs::Marker::ADD;
+@@ -239,4 +240,4 @@ namespace ego_planner
+   }
+ 
+   // PlanningVisualization::
+-} // namespace ego_planner
+\ No newline at end of file
++} // namespace ego_planner
+diff --git a/src/uav_simulator/Utils/multi_map_server/CMakeLists.txt b/src/uav_simulator/Utils/multi_map_server/CMakeLists.txt
+index a89dd72..3cdfe25 100755
+--- a/src/uav_simulator/Utils/multi_map_server/CMakeLists.txt
++++ b/src/uav_simulator/Utils/multi_map_server/CMakeLists.txt
+@@ -164,7 +164,7 @@ add_executable(multi_map_visualization src/multi_map_visualization.cc)
+ 
+ ## Add cmake target dependencies of the executable/library
+ ## as an example, message headers may need to be generated before nodes
+-add_dependencies(multi_map_visualization multi_map_server_messages_cpp)
++add_dependencies(multi_map_visualization ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+ 
+ ## Specify libraries to link a library or executable target against
+ target_link_libraries(multi_map_visualization 
+diff --git a/src/uav_simulator/so3_quadrotor_simulator/src/quadrotor_simulator_so3.cpp b/src/uav_simulator/so3_quadrotor_simulator/src/quadrotor_simulator_so3.cpp
+index 98ce23e..153d2b4 100755
+--- a/src/uav_simulator/so3_quadrotor_simulator/src/quadrotor_simulator_so3.cpp
++++ b/src/uav_simulator/so3_quadrotor_simulator/src/quadrotor_simulator_so3.cpp
+@@ -29,6 +29,7 @@ typedef struct _Disturbance
+ } Disturbance;
+ 
+ static Command     command;
++static bool command_received = false;
+ static Disturbance disturbance;
+ 
+ void stateToOdomMsg(const QuadrotorSimulator::Quadrotor::State& state,
+@@ -160,6 +161,7 @@ getControl(const QuadrotorSimulator::Quadrotor& quad, const Command& cmd)
+ static void
+ cmd_callback(const quadrotor_msgs::SO3Command::ConstPtr& cmd)
+ {
++  command_received = true;
+   command.force[0]         = cmd->force.x;
+   command.force[1]         = cmd->force.y;
+   command.force[2]         = cmd->force.z;
+@@ -222,6 +224,8 @@ main(int argc, char** argv)
+ 
+   Eigen::Vector3d position = Eigen::Vector3d(_init_x, _init_y, _init_z);
+   quad.setStatePos(position);
++  bool wait_for_command;
++  n.param("wait_for_command", wait_for_command, false);
+ 
+   double simulation_rate;
+   n.param("rate/simulation", simulation_rate, 1000.0);
+@@ -239,10 +243,10 @@ main(int argc, char** argv)
+   ros::Rate    r(simulation_rate);
+   const double dt = 1 / simulation_rate;
+ 
+-  Control control;
++  Control control = {};
+ 
+   nav_msgs::Odometry odom_msg;
+-  odom_msg.header.frame_id = "/simulator";
++  n.param("world_frame", odom_msg.header.frame_id, std::string("simulator"));
+   odom_msg.child_frame_id  = "/" + quad_name;
+ 
+   sensor_msgs::Imu imu;
+@@ -281,7 +285,9 @@ main(int argc, char** argv)
+                   control.rpm[3]);
+     quad.setExternalForce(disturbance.f);
+     quad.setExternalMoment(disturbance.m);
+-    quad.step(dt);
++    const bool holding = wait_for_command && !command_received;
++    if (!holding)
++      quad.step(dt);
+ 
+     ros::Time tnow = ros::Time::now();
+ 
+@@ -292,6 +298,14 @@ main(int argc, char** argv)
+       state                 = quad.getState();
+       stateToOdomMsg(state, odom_msg);
+       quadToImuMsg(quad, imu);
++      imu.header.stamp = tnow;
++      imu.header.frame_id = quad_name;
++      if (holding)
++      {
++        imu.linear_acceleration.x = 0.0;
++        imu.linear_acceleration.y = 0.0;
++        imu.linear_acceleration.z = quad.getGravity();
++      }
+       odom_pub.publish(odom_msg);
+       imu_pub.publish(imu);
+     }
+@@ -340,7 +354,11 @@ quadToImuMsg(const QuadrotorSimulator::Quadrotor& quad, sensor_msgs::Imu& imu)
+   imu.angular_velocity.y = state.omega(1);
+   imu.angular_velocity.z = state.omega(2);
+ 
+-  imu.linear_acceleration.x = quad.getAcc()[0];
+-  imu.linear_acceleration.y = quad.getAcc()[1];
+-  imu.linear_acceleration.z = quad.getAcc()[2];
++  // An accelerometer measures body-frame specific force, including gravity
++  // compensation, rather than the world-frame kinematic acceleration.
++  const Eigen::Vector3d specific_force = state.R.transpose() *
++      (quad.getAcc() + Eigen::Vector3d(0, 0, quad.getGravity()));
++  imu.linear_acceleration.x = specific_force.x();
++  imu.linear_acceleration.y = specific_force.y();
++  imu.linear_acceleration.z = specific_force.z();
+ }

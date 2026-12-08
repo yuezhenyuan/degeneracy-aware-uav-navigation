@@ -1,0 +1,85 @@
+Panels:
+- Class: rviz/Displays
+  Name: Displays
+- Class: rviz/Tool Properties
+  Name: Tool Properties
+Visualization Manager:
+  Class: ''
+  Global Options:
+    Background Color: 30; 34; 40
+    Fixed Frame: world
+    Frame Rate: 30
+  Displays:
+  - Class: rviz/Grid
+    Name: Grid
+    Enabled: true
+    Cell Size: 1
+    Plane Cell Count: 30
+  - Class: rviz/PointCloud2
+    Name: Full corridor (reference only)
+    Enabled: false
+    Topic: /sim/global_cloud
+    Queue Size: 1
+    Style: Points
+    Size (Pixels): 2
+    Color Transformer: FlatColor
+    Color: 100; 110; 130
+  - Class: rviz/PointCloud2
+    Name: Measured scan (reference pose, display only)
+    Enabled: true
+    Topic: /sim/lidar
+    Queue Size: 2
+    Style: Points
+    Size (Pixels): 2
+    Color Transformer: AxisColor
+    Axis: Z
+    Decay Time: 0.15
+  - Class: rviz/PointCloud2
+    Name: LIO registered cloud (estimated pose)
+    Enabled: false
+    Topic: /cloud_registered
+    Queue Size: 2
+    Style: Points
+    Size (Pixels): 3
+    Color Transformer: AxisColor
+    Axis: Z
+    Decay Time: 0.3
+  - Class: rviz/TF
+    Name: Frames
+    Enabled: false
+  - Class: rviz/MarkerArray
+    Name: UAV models and labels
+    Enabled: true
+    Marker Topic: /probe_display/uavs
+    Queue Size: 2
+  - Class: rviz/Path
+    Name: Reference path - cyan
+    Enabled: true
+    Topic: /probe_display/reference_path
+    Color: 25; 220; 255
+    Line Style: Lines
+    Line Width: 0.05
+  - Class: rviz/Path
+    Name: LIO path - orange
+    Enabled: true
+    Topic: /probe_display/estimated_path
+    Color: 255; 90; 25
+    Line Style: Lines
+    Line Width: 0.04
+  Tools:
+  - Class: rviz/Interact
+  - Class: rviz/MoveCamera
+  - Class: rviz/Select
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 16
+      Pitch: 0.6
+      Yaw: 3.9
+      Focal Point:
+        X: 3.5
+        Y: 0
+        Z: 1.5
+Window Geometry:
+  Width: 1400
+  Height: 900

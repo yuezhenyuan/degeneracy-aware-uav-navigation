@@ -1,0 +1,7 @@
+<launch>
+  <arg name="rviz" default="true"/>
+  <group if="$(arg rviz)">
+    <node pkg="lidar_nav_sim" type="visualization.py" name="probe_visualization" output="log" required="true"/>
+    <node pkg="rviz" type="rviz" name="corridor_rviz" args="-d $(find lidar_nav_sim)/config/corridor.rviz"/>
+  </group>
+</launch>
