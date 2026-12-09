@@ -1,0 +1,106 @@
+{
+  "topics": {
+    "imu": "/sim/imu",
+    "odom": "/Odometry",
+    "audit": "/fast_lio/update_audit",
+    "truth": "/sim/ground_truth",
+    "lidar": "/sim/lidar"
+  },
+  "frames": {
+    "imu": "sim_quadrotor",
+    "odom": "camera_init",
+    "truth": "world"
+  },
+  "truth_to_estimate": {
+    "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "translation_m": [
+      -2,
+      0,
+      -1.2
+    ]
+  },
+  "sensor_ros_param": "/experiment/imu_model",
+  "estimator": {
+    "binary": "devel/lib/fast_lio/fastlio_mapping",
+    "files": [
+      "src/lidar_nav_sim/config/lio.yaml",
+      "src/lidar_nav_sim/launch/sensing.xml",
+      "src/FAST_LIO/include/use-ikfom.hpp",
+      "src/FAST_LIO/src/preprocess.cpp",
+      "src/FAST_LIO/src/preprocess.h"
+    ],
+    "required_ros_params": {
+      "/common": {
+        "lid_topic": "/sim/lidar",
+        "imu_topic": "/sim/imu",
+        "time_sync_en": false,
+        "time_offset_lidar_to_imu": 0.0
+      },
+      "/preprocess": {
+        "lidar_type": 4,
+        "scan_line": 4,
+        "blind": 0.3
+      },
+      "/mapping": {
+        "acc_cov": 0.01,
+        "gyr_cov": 0.001,
+        "b_acc_cov": 1e-05,
+        "b_gyr_cov": 1e-05,
+        "fov_degree": 360,
+        "det_range": 20.0,
+        "extrinsic_est_en": false,
+        "extrinsic_T": [
+          0,
+          0,
+          0
+        ],
+        "extrinsic_R": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "imu_init_seconds": 2.0
+      },
+      "/degeneracy": {
+        "enter_ratio": 0.003,
+        "exit_ratio": 0.01,
+        "recovery_frames": 5,
+        "recovery_step": 0.2,
+        "enabled": true,
+        "consistent_planes": false,
+        "trace_matches": false,
+        "guard_inertial_updates": false,
+        "inertial_guard_mode": 2
+      },
+      "/ablation/suppress_corridor_x_lidar": false,
+      "/feature_extract_enable": false,
+      "/point_filter_num": 2,
+      "/max_iteration": 3,
+      "/filter_size_surf": 0.15,
+      "/filter_size_map": 0.15,
+      "/cube_side_length": 100.0
+    }
+  },
+  "window": {
+    "samples": 200,
+    "rate_hz": 100.0,
+    "stride_scans": 1,
+    "max_imu_age_s": 0.02,
+    "max_state_age_s": 0.15,
+    "max_truth_gap_s": 0.03
+  },
+  "runtime": {
+    "max_residual_mps": 2.0
+  }
+}

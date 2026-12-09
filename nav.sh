@@ -18,9 +18,14 @@ Usage: ~/nav_ws/nav.sh COMMAND [arguments]
   demo [ROS arguments]      Automatic 45-degree smooth-to-column demonstration
   experiment COMMAND ...    auto | axial | geometry | imu-audit | inertial
   diagnostics COMMAND ...   audit | collect --output DIR | analyze DIR
+  learning COMMAND ...      freeze | record | replay | export | prepare | split | train | evaluate | online | smoke
 Guide: ~/nav_ws/README.txt
 HELP
   exit 0
+fi
+if [[ "$NAV_COMMAND" == learning ]]; then
+  # Offline tools need neither catkin build nor a running ROS master.
+  exec env PYTHONPATH="$NAV_WORKSPACE${PYTHONPATH:+:$PYTHONPATH}" python3 -m learning_compensation "$@"
 fi
 nav_source_environment() {
   source /opt/ros/noetic/setup.bash

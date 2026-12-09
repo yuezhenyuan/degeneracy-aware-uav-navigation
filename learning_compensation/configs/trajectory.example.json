@@ -1,0 +1,14 @@
+{
+  "trajectory_id": "straight_v08_len40_ideal_seed7",
+  "group_id": "straight_v08_len40",
+  "trajectory": {
+    "kind": "prescribed_straight",
+    "speed_mps": 0.8,
+    "degenerate_length_m": 40,
+    "heading_degrees": 0,
+    "note": "Template only: metadata must describe the actual complete recorded trajectory, including acceleration and recovery segments."
+  },
+  "sensor": {"profile": "ideal", "parameter_basis": "controlled synthetic perturbation; not calibrated device noise"},
+  "seed": 7,
+  "evaluation_axis_world": [1, 0, 0]
+}

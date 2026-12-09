@@ -1,0 +1,10 @@
+{
+  "seed": 7,
+  "inference_seed": 17,
+  "device": "cpu",
+  "epochs": 30,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "gradient_clip": 1.0,
+  "model": {"kind": "diffusion", "hidden_dim": 64, "diffusion_steps": 100, "sampling_steps": 10}
+}
