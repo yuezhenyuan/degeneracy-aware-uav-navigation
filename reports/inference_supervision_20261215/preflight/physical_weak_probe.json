@@ -1,0 +1,209 @@
+{
+  "results": [
+    {
+      "checkpoint": "best_position.pt",
+      "epoch": 3,
+      "split": "train",
+      "samples": 640,
+      "steps": [
+        {
+          "step": 0,
+          "correct": 0.12349797040224075,
+          "shuffled_condition": 0.6055024266242981,
+          "wrong_noisy_label": 0.452193945646286
+        },
+        {
+          "step": 10,
+          "correct": 0.12269680202007294,
+          "shuffled_condition": 0.6008386015892029,
+          "wrong_noisy_label": 0.4498225748538971
+        },
+        {
+          "step": 25,
+          "correct": 0.135883167386055,
+          "shuffled_condition": 0.6274248361587524,
+          "wrong_noisy_label": 0.4365983307361603
+        },
+        {
+          "step": 50,
+          "correct": 0.18475127220153809,
+          "shuffled_condition": 0.7116342782974243,
+          "wrong_noisy_label": 0.42079293727874756
+        },
+        {
+          "step": 75,
+          "correct": 0.28441697359085083,
+          "shuffled_condition": 0.8428961634635925,
+          "wrong_noisy_label": 0.42134466767311096
+        },
+        {
+          "step": 90,
+          "correct": 0.3740609884262085,
+          "shuffled_condition": 0.9346185326576233,
+          "wrong_noisy_label": 0.43076518177986145
+        },
+        {
+          "step": 99,
+          "correct": 0.4403541684150696,
+          "shuffled_condition": 0.9906075596809387,
+          "wrong_noisy_label": 0.440564900636673
+        }
+      ],
+      "deployed_weak_normalized_mse": 0.35080382227897644
+    },
+    {
+      "checkpoint": "best_position.pt",
+      "epoch": 3,
+      "split": "validation",
+      "samples": 160,
+      "steps": [
+        {
+          "step": 0,
+          "correct": 0.26518791913986206,
+          "shuffled_condition": 0.41027188301086426,
+          "wrong_noisy_label": 0.4863603115081787
+        },
+        {
+          "step": 10,
+          "correct": 0.2607820928096771,
+          "shuffled_condition": 0.40556541085243225,
+          "wrong_noisy_label": 0.4821656048297882
+        },
+        {
+          "step": 25,
+          "correct": 0.2686074674129486,
+          "shuffled_condition": 0.41678398847579956,
+          "wrong_noisy_label": 0.4698236882686615
+        },
+        {
+          "step": 50,
+          "correct": 0.30878278613090515,
+          "shuffled_condition": 0.46198195219039917,
+          "wrong_noisy_label": 0.4606980085372925
+        },
+        {
+          "step": 75,
+          "correct": 0.3780096471309662,
+          "shuffled_condition": 0.5372962355613708,
+          "wrong_noisy_label": 0.45890921354293823
+        },
+        {
+          "step": 90,
+          "correct": 0.42970702052116394,
+          "shuffled_condition": 0.5929766893386841,
+          "wrong_noisy_label": 0.4615386724472046
+        },
+        {
+          "step": 99,
+          "correct": 0.46203863620758057,
+          "shuffled_condition": 0.6276942491531372,
+          "wrong_noisy_label": 0.4621553122997284
+        }
+      ],
+      "deployed_weak_normalized_mse": 0.49919211864471436
+    },
+    {
+      "checkpoint": "last.pt",
+      "epoch": 100,
+      "split": "train",
+      "samples": 640,
+      "steps": [
+        {
+          "step": 0,
+          "correct": 0.0092292046174407,
+          "shuffled_condition": 1.1547335386276245,
+          "wrong_noisy_label": 0.009342188015580177
+        },
+        {
+          "step": 10,
+          "correct": 0.008962173946201801,
+          "shuffled_condition": 1.1443737745285034,
+          "wrong_noisy_label": 0.009302734397351742
+        },
+        {
+          "step": 25,
+          "correct": 0.0091995345428586,
+          "shuffled_condition": 1.1496121883392334,
+          "wrong_noisy_label": 0.009429087862372398
+        },
+        {
+          "step": 50,
+          "correct": 0.009528080001473427,
+          "shuffled_condition": 1.1701706647872925,
+          "wrong_noisy_label": 0.009326152503490448
+        },
+        {
+          "step": 75,
+          "correct": 0.009687722660601139,
+          "shuffled_condition": 1.183605670928955,
+          "wrong_noisy_label": 0.009542174637317657
+        },
+        {
+          "step": 90,
+          "correct": 0.009624605067074299,
+          "shuffled_condition": 1.1862021684646606,
+          "wrong_noisy_label": 0.009566003456711769
+        },
+        {
+          "step": 99,
+          "correct": 0.00989074632525444,
+          "shuffled_condition": 1.1920671463012695,
+          "wrong_noisy_label": 0.009890371933579445
+        }
+      ],
+      "deployed_weak_normalized_mse": 0.009703720919787884
+    },
+    {
+      "checkpoint": "last.pt",
+      "epoch": 100,
+      "split": "validation",
+      "samples": 160,
+      "steps": [
+        {
+          "step": 0,
+          "correct": 0.5957663059234619,
+          "shuffled_condition": 0.7473833560943604,
+          "wrong_noisy_label": 0.6106018424034119
+        },
+        {
+          "step": 10,
+          "correct": 0.5888365507125854,
+          "shuffled_condition": 0.738501787185669,
+          "wrong_noisy_label": 0.6085940003395081
+        },
+        {
+          "step": 25,
+          "correct": 0.5908931493759155,
+          "shuffled_condition": 0.742251455783844,
+          "wrong_noisy_label": 0.6083068251609802
+        },
+        {
+          "step": 50,
+          "correct": 0.6074554920196533,
+          "shuffled_condition": 0.7572013735771179,
+          "wrong_noisy_label": 0.6165288686752319
+        },
+        {
+          "step": 75,
+          "correct": 0.6179536581039429,
+          "shuffled_condition": 0.7662789225578308,
+          "wrong_noisy_label": 0.6210284233093262
+        },
+        {
+          "step": 90,
+          "correct": 0.6199300289154053,
+          "shuffled_condition": 0.7674117684364319,
+          "wrong_noisy_label": 0.6213980317115784
+        },
+        {
+          "step": 99,
+          "correct": 0.6252630352973938,
+          "shuffled_condition": 0.7724357843399048,
+          "wrong_noisy_label": 0.62526935338974
+        }
+      ],
+      "deployed_weak_normalized_mse": 0.6231353282928467
+    }
+  ],
+  "scale": "mean projected physical squared error / train scalar velocity variance; same as B supervision"
+}

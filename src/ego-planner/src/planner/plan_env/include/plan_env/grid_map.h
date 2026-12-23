@@ -10,6 +10,7 @@
 #include <nav_msgs/Odometry.h>
 #include <queue>
 #include <ros/ros.h>
+#include <std_srvs/Trigger.h>
 #include <tuple>
 #include <visualization_msgs/Marker.h>
 
@@ -162,6 +163,16 @@ public:
   inline bool isKnownFree(const Eigen::Vector3i& id);
   inline bool isKnownOccupied(const Eigen::Vector3i& id);
 
+  // Final safety interface, independent of the optimizer's partial-horizon checks.
+  bool recoverySafetyAllows(const Eigen::Vector3d& p) {
+    if(hard_ceiling_ && p.z()>=mp_.virtual_ceil_height_-ceiling_margin_)return false;
+    if(recovery_unknown_guard_){
+      if(!isInMap(p))return false;
+      Eigen::Vector3i id;posToIndex(p,id);
+      if(!recovery_observed_[toAddress(id)])return false;
+    }
+    return true;
+  }
   void initMap(ros::NodeHandle& nh);
 
   void publishMap();
@@ -182,6 +193,16 @@ public:
   EIGEN_MAKE_ALIGNED_OPERATOR_NEW
 
 private:
+  // Recovery map generation: unknown voxels remain blocking after an explicit reset.
+  ros::ServiceServer rebuild_service_, readiness_service_;
+  std::vector<unsigned char> recovery_observed_;
+  bool recovery_unknown_guard_{false}, hard_ceiling_{false};
+  double ceiling_margin_{0.33}, vertical_inflation_{0.1};
+  ros::Time recovery_reset_stamp_, recovery_last_cloud_;
+  size_t recovery_frames_{0}, recovery_free_voxels_{0}, recovery_rays_{0};
+  bool resetRecovery(std_srvs::Trigger::Request&, std_srvs::Trigger::Response&);
+  bool recoveryReadiness(std_srvs::Trigger::Request&, std_srvs::Trigger::Response&);
+  void observeRecovery(const pcl::PointCloud<pcl::PointXYZ>& cloud, const ros::Time& stamp);
   MappingParameters mp_;
   MappingData md_;
 
@@ -317,12 +338,16 @@ inline int GridMap::getOccupancy(Eigen::Vector3d pos) {
 }
 
 inline int GridMap::getInflateOccupancy(Eigen::Vector3d pos) {
+  // Enforce the ceiling in the query itself, independent of the sensor/map branch.
+  if (hard_ceiling_ && pos.z() >= mp_.virtual_ceil_height_ - ceiling_margin_) return 1;
   if (!isInMap(pos)) return -1;
 
   Eigen::Vector3i id;
   posToIndex(pos, id);
 
-  return int(md_.occupancy_buffer_inflate_[toAddress(id)]);
+  const int address=toAddress(id);
+  if (recovery_unknown_guard_ && !recovery_observed_[address]) return 1;
+  return int(md_.occupancy_buffer_inflate_[address]);
 }
 
 inline int GridMap::getOccupancy(Eigen::Vector3i id) {

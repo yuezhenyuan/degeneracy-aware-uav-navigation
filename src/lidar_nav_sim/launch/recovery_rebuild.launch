@@ -1,0 +1,26 @@
+<launch>
+  <arg name="rebuild" default="false"/>
+  <arg name="auto_start" default="true"/>
+  <arg name="rviz" default="false"/>
+  <arg name="output_dir"/>
+  <arg name="mission_timeout" default="180.0"/>
+  <include file="$(find lidar_nav_sim)/launch/collaboration.launch">
+    <arg name="scene_variant" value="smooth"/>
+    <arg name="auto_start" value="$(arg auto_start)"/>
+    <arg name="rviz" value="$(arg rviz)"/>
+    <arg name="imu_profile" value="ideal"/>
+    <arg name="imu_seed" value="7"/>
+    <arg name="mission_timeout" value="$(arg mission_timeout)"/>
+    <arg name="output_dir" value="$(arg output_dir)"/>
+  </include>
+  <!-- Shared safety repair: identical in A/B; no cost or optimizer change. -->
+  <param name="/ego_planner_node/grid_map/hard_ceiling" value="true"/>
+  <param name="/ego_planner_node/grid_map/ceiling_body_margin" value="0.33"/>
+  <param name="/ego_planner_node/grid_map/vertical_inflation" value="0.33"/>
+  <node pkg="lidar_nav_sim" type="map_snapshot_recorder.py" name="map_snapshot_recorder" required="true">
+    <param name="output_dir" value="$(arg output_dir)"/>
+  </node>
+  <node if="$(arg rebuild)" pkg="lidar_nav_sim" type="recovery_coordinator.py" name="recovery_coordinator" output="screen" required="true">
+    <param name="output_dir" value="$(arg output_dir)"/>
+  </node>
+</launch>

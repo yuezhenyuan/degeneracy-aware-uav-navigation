@@ -1,0 +1,3 @@
+# Preserve exported scientific CSV bytes, including their standard CRLF endings.
+# SHA256SUMS in evidence directories refer to the original exported bytes.
+*.csv -text whitespace=cr-at-eol

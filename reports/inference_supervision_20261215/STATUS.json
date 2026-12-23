@@ -1,0 +1,7 @@
+{
+  "stage": "complete_results_downloaded",
+  "seeds": [
+    7
+  ],
+  "report": "/home/butterfly/nav_ws/reports/inference_supervision_20261215/server_results/对照报告.md"
+}

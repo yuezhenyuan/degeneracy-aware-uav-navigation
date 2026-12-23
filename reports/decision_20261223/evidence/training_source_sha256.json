@@ -1,0 +1,21 @@
+{
+  "verified_date": "2026-12-23",
+  "scope": "Server code/recovery_temporal source files present in final experiment; all 15 hashes equal current local source. Other dependencies are outside this comparison.",
+  "files": {
+    "recovery_temporal/scheduler.py": "c661fa1b9292f4221bc1068fb0c1473ef937a3093635e6e75db7a97cc9619193",
+    "recovery_temporal/train.py": "8f29a1379358a772758fe2a81b39e4b369251a2aeb764f97ac3018c521c011bc",
+    "recovery_temporal/service.py": "ec76b0f1fb0ce4546403d8ea36249e82005b92472321ff73aaf6e8856f09d3bf",
+    "recovery_temporal/web.html": "103d0aef5d9eabe340b9e4b4117a210555bb901e1aed2b291a4ae29b95874cbd",
+    "recovery_temporal/models.py": "e6ae213bcc217cf18b29811f0f2327fc4879b5ced57c896f9d0e14a7e75cf048",
+    "recovery_temporal/local_monitor.py": "052c7f59c630252bd85ca337a124aaebc79eab21a1809533af8687432e19cc43",
+    "recovery_temporal/web.py": "806650c9b3f1c88b5bcfeedca976f806ea72f7b8ce5dd17caddbf100b976a027",
+    "recovery_temporal/evaluation.py": "25542df4ee929ff56d8ebc3e55be0cdff8df7388de1f0adaa5c6bc3508217440",
+    "recovery_temporal/data.py": "7f0290f1af0df295e121c22cb6a160986a8bc53ea2d06cd85eba3572ff0d42ad",
+    "recovery_temporal/report.py": "e6aba249780145e00d22fbd14ca464b5e7dab6d0f41eba28b7a9ced7d51af249",
+    "recovery_temporal/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "recovery_temporal/audit.py": "0e27b795359d883d7af1eb7e43e4127470c78bf90c02003f539da96d2f695712",
+    "recovery_temporal/reference_replay.py": "cc551be6d734eb4b79e2c37cbf6a597da15cc7acd0d663f81f35e07e57607249",
+    "recovery_temporal/cache.py": "11cf1031b86d0a4361c532ffb73986c390b91ab054ba9ffb484bef34299afb4b",
+    "recovery_temporal/preflight.py": "5e1bd0de0c7b160bdb3852c8835b3388d90c3915aaee9935b99292413784ac79"
+  }
+}

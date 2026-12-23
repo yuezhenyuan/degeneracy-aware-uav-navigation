@@ -1,0 +1,490 @@
+{
+  "seed": 7,
+  "A": {
+    "samples": 16502,
+    "trajectories": 20,
+    "position_rmse_3d_m": 1.841761615368186,
+    "velocity_rmse_3d_mps": 0.06299474172365656,
+    "position_rmse_weak_m": 1.876400372445739,
+    "weak_samples": 10852,
+    "endpoint_error_mean_m": 2.081416200471847,
+    "endpoint_error_rmse_m": 3.3678979636398196,
+    "trajectory_position_rmse_mean_m": 1.3831999713920027
+  },
+  "B": {
+    "samples": 16502,
+    "trajectories": 20,
+    "position_rmse_3d_m": 1.9435330528833161,
+    "velocity_rmse_3d_mps": 0.0637464781249261,
+    "position_rmse_weak_m": 1.9374803239420035,
+    "weak_samples": 10852,
+    "endpoint_error_mean_m": 2.2194154083556787,
+    "endpoint_error_rmse_m": 3.5075570153212356,
+    "trajectory_position_rmse_mean_m": 1.4543606302154906
+  },
+  "uncompensated": {
+    "samples": 16502,
+    "trajectories": 20,
+    "position_rmse_3d_m": 2.404954653687701,
+    "velocity_rmse_3d_mps": 0.07469616587460402,
+    "position_rmse_weak_m": 2.363870537349564,
+    "weak_samples": 10852,
+    "endpoint_error_mean_m": 3.520623245767056,
+    "endpoint_error_rmse_m": 4.592668536598341,
+    "trajectory_position_rmse_mean_m": 1.96473382503261
+  },
+  "A_epoch": 3,
+  "B_epoch": 1,
+  "A_direction": {
+    "target_active": 10625,
+    "comparable": 10399,
+    "wrong": 1919,
+    "abstain": 226,
+    "wrong_percent_of_common_target_frames": 18.061176470588236,
+    "wrong_percent_of_comparable_frames": 18.453697470910665,
+    "abstain_percent": 2.1270588235294117,
+    "threshold_mps": 0.001,
+    "definition": "wrong = projected prediction dot projected truth residual < 0; both norms > threshold",
+    "trajectories": [
+      {
+        "trajectory": "smooth_validation_001",
+        "target_active": 801,
+        "comparable": 791,
+        "wrong": 25,
+        "abstain": 10,
+        "projected_velocity_error_sse": 1.1444886537018577,
+        "position_rmse_m": 0.28290487967760386,
+        "uncompensated_position_rmse_m": 1.3926134987127696
+      },
+      {
+        "trajectory": "smooth_validation_002",
+        "target_active": 623,
+        "comparable": 612,
+        "wrong": 98,
+        "abstain": 11,
+        "projected_velocity_error_sse": 13.146918126755507,
+        "position_rmse_m": 3.7305987838530115,
+        "uncompensated_position_rmse_m": 4.726834035818195
+      },
+      {
+        "trajectory": "smooth_validation_003",
+        "target_active": 1056,
+        "comparable": 1056,
+        "wrong": 49,
+        "abstain": 0,
+        "projected_velocity_error_sse": 3.304073252996795,
+        "position_rmse_m": 2.063677716056999,
+        "uncompensated_position_rmse_m": 2.752073349746987
+      },
+      {
+        "trajectory": "smooth_validation_004",
+        "target_active": 781,
+        "comparable": 767,
+        "wrong": 61,
+        "abstain": 14,
+        "projected_velocity_error_sse": 0.6246178305595445,
+        "position_rmse_m": 0.5052130135470391,
+        "uncompensated_position_rmse_m": 1.4416959273786891
+      },
+      {
+        "trajectory": "smooth_validation_005",
+        "target_active": 595,
+        "comparable": 592,
+        "wrong": 67,
+        "abstain": 3,
+        "projected_velocity_error_sse": 1.4383335732193794,
+        "position_rmse_m": 0.5191879560126822,
+        "uncompensated_position_rmse_m": 1.4170841237441565
+      },
+      {
+        "trajectory": "smooth_validation_006",
+        "target_active": 1077,
+        "comparable": 1074,
+        "wrong": 8,
+        "abstain": 3,
+        "projected_velocity_error_sse": 0.9443065078321599,
+        "position_rmse_m": 0.8310870652880743,
+        "uncompensated_position_rmse_m": 2.585660540382817
+      },
+      {
+        "trajectory": "smooth_validation_007",
+        "target_active": 794,
+        "comparable": 711,
+        "wrong": 217,
+        "abstain": 83,
+        "projected_velocity_error_sse": 2.835008548165425,
+        "position_rmse_m": 1.9106122211954788,
+        "uncompensated_position_rmse_m": 2.3286149830872644
+      },
+      {
+        "trajectory": "smooth_validation_008",
+        "target_active": 624,
+        "comparable": 597,
+        "wrong": 242,
+        "abstain": 27,
+        "projected_velocity_error_sse": 22.937812432394992,
+        "position_rmse_m": 4.890062931653789,
+        "uncompensated_position_rmse_m": 4.992255891863294
+      },
+      {
+        "trajectory": "mixed_validation_001",
+        "target_active": 359,
+        "comparable": 353,
+        "wrong": 244,
+        "abstain": 6,
+        "projected_velocity_error_sse": 1.758851384485352,
+        "position_rmse_m": 1.0193092827209858,
+        "uncompensated_position_rmse_m": 0.5419649393956216
+      },
+      {
+        "trajectory": "mixed_validation_002",
+        "target_active": 512,
+        "comparable": 508,
+        "wrong": 8,
+        "abstain": 4,
+        "projected_velocity_error_sse": 1.7327216590931285,
+        "position_rmse_m": 1.2295159783454688,
+        "uncompensated_position_rmse_m": 2.958720566764769
+      },
+      {
+        "trajectory": "mixed_validation_003",
+        "target_active": 366,
+        "comparable": 341,
+        "wrong": 206,
+        "abstain": 25,
+        "projected_velocity_error_sse": 4.272267971728349,
+        "position_rmse_m": 2.376110493180979,
+        "uncompensated_position_rmse_m": 2.4108451954588856
+      },
+      {
+        "trajectory": "mixed_validation_004",
+        "target_active": 350,
+        "comparable": 341,
+        "wrong": 265,
+        "abstain": 9,
+        "projected_velocity_error_sse": 1.3755000135703663,
+        "position_rmse_m": 1.0477541436489526,
+        "uncompensated_position_rmse_m": 0.1683795281164909
+      },
+      {
+        "trajectory": "mixed_validation_005",
+        "target_active": 534,
+        "comparable": 534,
+        "wrong": 33,
+        "abstain": 0,
+        "projected_velocity_error_sse": 3.603950138277333,
+        "position_rmse_m": 3.1044752325136233,
+        "uncompensated_position_rmse_m": 2.842132442174102
+      },
+      {
+        "trajectory": "mixed_validation_006",
+        "target_active": 373,
+        "comparable": 373,
+        "wrong": 34,
+        "abstain": 0,
+        "projected_velocity_error_sse": 1.7815687774768652,
+        "position_rmse_m": 0.5460413687942571,
+        "uncompensated_position_rmse_m": 2.069169327196002
+      },
+      {
+        "trajectory": "turn_mixed_validation_001",
+        "target_active": 571,
+        "comparable": 561,
+        "wrong": 210,
+        "abstain": 10,
+        "projected_velocity_error_sse": 1.4439291482627228,
+        "position_rmse_m": 2.0633287785095504,
+        "uncompensated_position_rmse_m": 3.001998613921154
+      },
+      {
+        "trajectory": "turn_mixed_validation_002",
+        "target_active": 356,
+        "comparable": 352,
+        "wrong": 90,
+        "abstain": 4,
+        "projected_velocity_error_sse": 0.3390778677116423,
+        "position_rmse_m": 0.617718829909918,
+        "uncompensated_position_rmse_m": 0.21505771293668038
+      },
+      {
+        "trajectory": "turn_mixed_validation_003",
+        "target_active": 280,
+        "comparable": 269,
+        "wrong": 36,
+        "abstain": 11,
+        "projected_velocity_error_sse": 0.844564537951894,
+        "position_rmse_m": 0.37497459780316617,
+        "uncompensated_position_rmse_m": 1.8589150088700832
+      },
+      {
+        "trajectory": "turn_mixed_validation_004",
+        "target_active": 573,
+        "comparable": 567,
+        "wrong": 26,
+        "abstain": 6,
+        "projected_velocity_error_sse": 0.3724806002409154,
+        "position_rmse_m": 0.5406572336872952,
+        "uncompensated_position_rmse_m": 1.5798918936430593
+      },
+      {
+        "trajectory": "pillars_validation_001",
+        "target_active": 0,
+        "comparable": 0,
+        "wrong": 0,
+        "abstain": 0,
+        "projected_velocity_error_sse": 0.0,
+        "position_rmse_m": 0.0025391330169126135,
+        "uncompensated_position_rmse_m": 0.0025391330169126135
+      },
+      {
+        "trajectory": "pillars_validation_002",
+        "target_active": 0,
+        "comparable": 0,
+        "wrong": 0,
+        "abstain": 0,
+        "projected_velocity_error_sse": 0.0,
+        "position_rmse_m": 0.008229788424266147,
+        "uncompensated_position_rmse_m": 0.008229788424266147
+      }
+    ]
+  },
+  "B_direction": {
+    "target_active": 10625,
+    "comparable": 10389,
+    "wrong": 1892,
+    "abstain": 236,
+    "wrong_percent_of_common_target_frames": 17.807058823529413,
+    "wrong_percent_of_comparable_frames": 18.211569929733372,
+    "abstain_percent": 2.2211764705882353,
+    "threshold_mps": 0.001,
+    "definition": "wrong = projected prediction dot projected truth residual < 0; both norms > threshold",
+    "trajectories": [
+      {
+        "trajectory": "smooth_validation_001",
+        "target_active": 801,
+        "comparable": 799,
+        "wrong": 3,
+        "abstain": 2,
+        "projected_velocity_error_sse": 0.5472730232545073,
+        "position_rmse_m": 0.3769581084520881,
+        "uncompensated_position_rmse_m": 1.3926134987127696
+      },
+      {
+        "trajectory": "smooth_validation_002",
+        "target_active": 623,
+        "comparable": 616,
+        "wrong": 190,
+        "abstain": 7,
+        "projected_velocity_error_sse": 15.240321937395985,
+        "position_rmse_m": 4.318885483927394,
+        "uncompensated_position_rmse_m": 4.726834035818195
+      },
+      {
+        "trajectory": "smooth_validation_003",
+        "target_active": 1056,
+        "comparable": 1056,
+        "wrong": 49,
+        "abstain": 0,
+        "projected_velocity_error_sse": 3.3163886365905286,
+        "position_rmse_m": 1.79981675618939,
+        "uncompensated_position_rmse_m": 2.752073349746987
+      },
+      {
+        "trajectory": "smooth_validation_004",
+        "target_active": 781,
+        "comparable": 733,
+        "wrong": 105,
+        "abstain": 48,
+        "projected_velocity_error_sse": 0.837720229941356,
+        "position_rmse_m": 0.8208424568397187,
+        "uncompensated_position_rmse_m": 1.4416959273786891
+      },
+      {
+        "trajectory": "smooth_validation_005",
+        "target_active": 595,
+        "comparable": 588,
+        "wrong": 42,
+        "abstain": 7,
+        "projected_velocity_error_sse": 2.7034760032235905,
+        "position_rmse_m": 1.153635500501675,
+        "uncompensated_position_rmse_m": 1.4170841237441565
+      },
+      {
+        "trajectory": "smooth_validation_006",
+        "target_active": 1077,
+        "comparable": 1074,
+        "wrong": 8,
+        "abstain": 3,
+        "projected_velocity_error_sse": 1.2239966883861326,
+        "position_rmse_m": 0.9268460995129116,
+        "uncompensated_position_rmse_m": 2.585660540382817
+      },
+      {
+        "trajectory": "smooth_validation_007",
+        "target_active": 794,
+        "comparable": 750,
+        "wrong": 75,
+        "abstain": 44,
+        "projected_velocity_error_sse": 2.4290469084356356,
+        "position_rmse_m": 1.7199406778390431,
+        "uncompensated_position_rmse_m": 2.3286149830872644
+      },
+      {
+        "trajectory": "smooth_validation_008",
+        "target_active": 624,
+        "comparable": 596,
+        "wrong": 150,
+        "abstain": 28,
+        "projected_velocity_error_sse": 21.75176430786344,
+        "position_rmse_m": 4.694133950967832,
+        "uncompensated_position_rmse_m": 4.992255891863294
+      },
+      {
+        "trajectory": "mixed_validation_001",
+        "target_active": 359,
+        "comparable": 352,
+        "wrong": 256,
+        "abstain": 7,
+        "projected_velocity_error_sse": 1.3826352904307537,
+        "position_rmse_m": 1.0955512339414353,
+        "uncompensated_position_rmse_m": 0.5419649393956216
+      },
+      {
+        "trajectory": "mixed_validation_002",
+        "target_active": 512,
+        "comparable": 512,
+        "wrong": 3,
+        "abstain": 0,
+        "projected_velocity_error_sse": 1.2726921864975453,
+        "position_rmse_m": 0.809500700635678,
+        "uncompensated_position_rmse_m": 2.958720566764769
+      },
+      {
+        "trajectory": "mixed_validation_003",
+        "target_active": 366,
+        "comparable": 336,
+        "wrong": 195,
+        "abstain": 30,
+        "projected_velocity_error_sse": 4.1638485453016,
+        "position_rmse_m": 2.371250020415922,
+        "uncompensated_position_rmse_m": 2.4108451954588856
+      },
+      {
+        "trajectory": "mixed_validation_004",
+        "target_active": 350,
+        "comparable": 347,
+        "wrong": 271,
+        "abstain": 3,
+        "projected_velocity_error_sse": 0.5739114933759407,
+        "position_rmse_m": 0.561383392560573,
+        "uncompensated_position_rmse_m": 0.1683795281164909
+      },
+      {
+        "trajectory": "mixed_validation_005",
+        "target_active": 534,
+        "comparable": 534,
+        "wrong": 33,
+        "abstain": 0,
+        "projected_velocity_error_sse": 3.852194299332232,
+        "position_rmse_m": 3.2549544444800125,
+        "uncompensated_position_rmse_m": 2.842132442174102
+      },
+      {
+        "trajectory": "mixed_validation_006",
+        "target_active": 373,
+        "comparable": 373,
+        "wrong": 33,
+        "abstain": 0,
+        "projected_velocity_error_sse": 1.1643902344728971,
+        "position_rmse_m": 0.5625791049571356,
+        "uncompensated_position_rmse_m": 2.069169327196002
+      },
+      {
+        "trajectory": "turn_mixed_validation_001",
+        "target_active": 571,
+        "comparable": 551,
+        "wrong": 243,
+        "abstain": 20,
+        "projected_velocity_error_sse": 3.0703101424481387,
+        "position_rmse_m": 2.9554625560607346,
+        "uncompensated_position_rmse_m": 3.001998613921154
+      },
+      {
+        "trajectory": "turn_mixed_validation_002",
+        "target_active": 356,
+        "comparable": 342,
+        "wrong": 52,
+        "abstain": 14,
+        "projected_velocity_error_sse": 0.20600993309934096,
+        "position_rmse_m": 0.2708872850842256,
+        "uncompensated_position_rmse_m": 0.21505771293668038
+      },
+      {
+        "trajectory": "turn_mixed_validation_003",
+        "target_active": 280,
+        "comparable": 274,
+        "wrong": 86,
+        "abstain": 6,
+        "projected_velocity_error_sse": 1.3317952333328076,
+        "position_rmse_m": 0.9812713978567851,
+        "uncompensated_position_rmse_m": 1.8589150088700832
+      },
+      {
+        "trajectory": "turn_mixed_validation_004",
+        "target_active": 573,
+        "comparable": 556,
+        "wrong": 98,
+        "abstain": 17,
+        "projected_velocity_error_sse": 0.3939164449648975,
+        "position_rmse_m": 0.4025445126460803,
+        "uncompensated_position_rmse_m": 1.5798918936430593
+      },
+      {
+        "trajectory": "pillars_validation_001",
+        "target_active": 0,
+        "comparable": 0,
+        "wrong": 0,
+        "abstain": 0,
+        "projected_velocity_error_sse": 0.0,
+        "position_rmse_m": 0.0025391330169126135,
+        "uncompensated_position_rmse_m": 0.0025391330169126135
+      },
+      {
+        "trajectory": "pillars_validation_002",
+        "target_active": 0,
+        "comparable": 0,
+        "wrong": 0,
+        "abstain": 0,
+        "projected_velocity_error_sse": 0.0,
+        "position_rmse_m": 0.008229788424266147,
+        "uncompensated_position_rmse_m": 0.008229788424266147
+      }
+    ]
+  },
+  "A_worsened": 4,
+  "B_worsened": 4,
+  "improved_vs_A": [
+    "smooth_validation_003",
+    "smooth_validation_007",
+    "smooth_validation_008",
+    "mixed_validation_002",
+    "mixed_validation_003",
+    "mixed_validation_004",
+    "turn_mixed_validation_002",
+    "turn_mixed_validation_004"
+  ],
+  "regressed_vs_A": [
+    "smooth_validation_001",
+    "smooth_validation_002",
+    "smooth_validation_004",
+    "smooth_validation_005",
+    "smooth_validation_006",
+    "mixed_validation_001",
+    "mixed_validation_005",
+    "mixed_validation_006",
+    "turn_mixed_validation_001",
+    "turn_mixed_validation_003"
+  ],
+  "position_improvement_fraction": -0.05525766020201539,
+  "test_evaluated": false
+}

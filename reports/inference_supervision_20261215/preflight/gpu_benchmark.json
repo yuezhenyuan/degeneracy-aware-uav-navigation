@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "weights_saved": false,
+  "measurements": [
+    {
+      "mode": "A",
+      "iteration": 0,
+      "reconstruction": 0.9891834259033203,
+      "displacement": 0.0004320839943829924,
+      "inference": 0.0,
+      "total": 0.9896154999732971,
+      "seconds": 0.4179053510015365,
+      "gradient_norm": 0.14346380531787872,
+      "peak_allocated_mib": 470.74462890625
+    },
+    {
+      "mode": "A",
+      "iteration": 1,
+      "reconstruction": 0.9862618446350098,
+      "displacement": 0.01788668893277645,
+      "inference": 0.0,
+      "total": 1.0041484832763672,
+      "seconds": 0.011421891002100892,
+      "gradient_norm": 0.16351954638957977,
+      "peak_allocated_mib": 471.45263671875
+    },
+    {
+      "mode": "A",
+      "iteration": 2,
+      "reconstruction": 0.987463653087616,
+      "displacement": 0.0945647656917572,
+      "inference": 0.0,
+      "total": 1.0820283889770508,
+      "seconds": 0.010262240997690242,
+      "gradient_norm": 0.2540603578090668,
+      "peak_allocated_mib": 471.45263671875
+    },
+    {
+      "mode": "B",
+      "iteration": 0,
+      "reconstruction": 0.9883215427398682,
+      "displacement": 0.0004320839943829924,
+      "inference": 0.8736954927444458,
+      "total": 1.8624491691589355,
+      "seconds": 0.017866244998003822,
+      "gradient_norm": 0.3462636470794678,
+      "peak_allocated_mib": 592.013671875
+    },
+    {
+      "mode": "B",
+      "iteration": 1,
+      "reconstruction": 0.988936185836792,
+      "displacement": 0.01788668893277645,
+      "inference": 0.8736954927444458,
+      "total": 1.8805183172225952,
+      "seconds": 0.01661163699463941,
+      "gradient_norm": 0.2711130678653717,
+      "peak_allocated_mib": 592.013671875
+    },
+    {
+      "mode": "B",
+      "iteration": 2,
+      "reconstruction": 0.9868072271347046,
+      "displacement": 0.0945647656917572,
+      "inference": 0.8736954927444458,
+      "total": 1.95506751537323,
+      "seconds": 0.016664877002767753,
+      "gradient_norm": 0.4838368892669678,
+      "peak_allocated_mib": 592.013671875
+    }
+  ],
+  "inference_weight": 1.0,
+  "displacement_weight": 1.0,
+  "variance_m2ps2": 0.0031811154913157225,
+  "shape": [
+    256,
+    200,
+    38
+  ],
+  "parameters": 29699,
+  "candidate_diagnostic_window_counts": {
+    "train": 640,
+    "validation": 160
+  }
+}

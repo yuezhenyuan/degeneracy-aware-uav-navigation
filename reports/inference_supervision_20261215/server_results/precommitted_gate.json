@@ -1,0 +1,13 @@
+{
+  "min_position_improvement_fraction": 0.05,
+  "velocity_must_not_worsen": true,
+  "endpoint_must_not_worsen": true,
+  "worsened_count_must_not_increase": true,
+  "wrong_direction_fraction_must_not_increase": true,
+  "additional_seeds": [
+    11,
+    23
+  ],
+  "inference_seed": 17,
+  "weight": 1.0
+}

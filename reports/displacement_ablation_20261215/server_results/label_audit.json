@@ -1,0 +1,31 @@
+{
+  "baseline_epoch": 4,
+  "label_definition": "R_est.T @ (truth_velocity - estimated_velocity), m/s",
+  "max_label_definition_error_mps": 1.1102230246251565e-16,
+  "windows_checked": {
+    "train": 66543,
+    "validation": 16502
+  },
+  "prediction_comparison": [
+    {
+      "trajectory": "mixed_validation_001",
+      "label_mean_axial_cmps": 2.0738818643048678,
+      "raw_prediction_mean_axial_cmps": -6.315957132653748,
+      "replay_saved_prediction_max_error_mps": 0.0
+    },
+    {
+      "trajectory": "mixed_validation_004",
+      "label_mean_axial_cmps": 0.6894325047467076,
+      "raw_prediction_mean_axial_cmps": -5.654798496680841,
+      "replay_saved_prediction_max_error_mps": 0.0
+    },
+    {
+      "trajectory": "mixed_validation_006",
+      "label_mean_axial_cmps": 7.527582204422602,
+      "raw_prediction_mean_axial_cmps": 6.555314553578598,
+      "replay_saved_prediction_max_error_mps": 0.0
+    }
+  ],
+  "baseline_checkpoint_sha256": "d5973e4691c1ef91f9b5a22b0ddff69a56067fedf9602ade2a21faa384b788b1",
+  "test_files_opened": false
+}

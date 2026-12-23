@@ -1,6 +1,8 @@
 <launch>
   <arg name="navigation_cloud" default="/cloud_registered"/>
   <arg name="navigation_odom" default="/lio/odom"/>
+  <arg name="use_navigation_status" default="false"/>
+  <arg name="command_frame" default="world"/>
   <arg name="rviz" default="true"/>
   <arg name="use_waypoint_height" default="false"/>
   <arg name="scene" default="normal"/>
@@ -40,7 +42,9 @@
     <arg name="imu_init_seconds" value="$(arg imu_init_seconds)"/>
     <arg name="debug_log_dir" value="$(arg debug_log_dir)"/>
   </include>
-  <node pkg="lidar_nav_sim" type="lio_predictor.py" name="lio_predictor" output="screen" required="true"/>
+  <node pkg="lidar_nav_sim" type="lio_predictor.py" name="lio_predictor" output="screen" required="true">
+    <param name="use_navigation_status" value="$(arg use_navigation_status)"/>
+  </node>
   <include file="$(find lidar_nav_sim)/launch/planner.xml">
     <arg name="navigation_cloud" value="$(arg navigation_cloud)"/>
     <arg name="navigation_odom" value="$(arg navigation_odom)"/>
@@ -52,6 +56,7 @@
   <node pkg="ego_planner" type="traj_server" name="traj_server" output="log" required="true">
     <remap from="/position_cmd" to="/planning/pos_cmd"/>
     <param name="traj_server/time_forward" value="1.0"/>
+    <param name="traj_server/frame_id" value="$(arg command_frame)"/>
   </node>
   <node pkg="nodelet" type="nodelet" args="standalone so3_control/SO3ControlNodelet" name="so3_control" output="log" required="true">
     <param name="so3_control/init_state_x" value="0.0"/>

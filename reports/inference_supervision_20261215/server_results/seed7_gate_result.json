@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "checks": {
+    "position": false,
+    "velocity": false,
+    "endpoint": false,
+    "worsened_count": true,
+    "direction": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "run_id": "smooth_train_001",
+  "split": "train",
+  "samples": 8,
+  "coordinate_roundtrip_error_mps": 5.551115123125783e-17,
+  "source": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_001/attempt_001/sensors.bag",
+  "window": {
+    "samples": 200,
+    "rate_hz": 100.0,
+    "stride_scans": 1,
+    "max_imu_age_s": 0.02,
+    "max_state_age_s": 0.15,
+    "max_truth_gap_s": 0.03
+  }
+}

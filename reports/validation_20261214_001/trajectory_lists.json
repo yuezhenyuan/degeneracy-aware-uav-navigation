@@ -1,0 +1,848 @@
+{
+  "train": [
+    {
+      "run_id": "smooth_train_001",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_001/attempt_001",
+      "valid_window_endpoints": 979,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_002",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_002/attempt_001",
+      "valid_window_endpoints": 732,
+      "psd_review": "True",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_003",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_003/attempt_001",
+      "valid_window_endpoints": 732,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_004",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_004/attempt_001",
+      "valid_window_endpoints": 976,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_005",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_005/attempt_001",
+      "valid_window_endpoints": 725,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_006",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_006/attempt_001",
+      "valid_window_endpoints": 735,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_007",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_007/attempt_001",
+      "valid_window_endpoints": 959,
+      "psd_review": "True",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_008",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_008/attempt_001",
+      "valid_window_endpoints": 710,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_009",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_009/attempt_001",
+      "valid_window_endpoints": 739,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_010",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_010/attempt_001",
+      "valid_window_endpoints": 930,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_011",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_011/attempt_001",
+      "valid_window_endpoints": 735,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_012",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_012/attempt_001",
+      "valid_window_endpoints": 720,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_013",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_013/attempt_001",
+      "valid_window_endpoints": 930,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_014",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_014/attempt_001",
+      "valid_window_endpoints": 751,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_015",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_015/attempt_001",
+      "valid_window_endpoints": 724,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_016",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_016/attempt_001",
+      "valid_window_endpoints": 964,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_017",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_017/attempt_001",
+      "valid_window_endpoints": 717,
+      "psd_review": "True",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_018",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_018/attempt_001",
+      "valid_window_endpoints": 733,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_019",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_019/attempt_001",
+      "valid_window_endpoints": 948,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_020",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_020/attempt_001",
+      "valid_window_endpoints": 727,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_021",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_021/attempt_001",
+      "valid_window_endpoints": 714,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_022",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_022/attempt_001",
+      "valid_window_endpoints": 977,
+      "psd_review": "True",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_023",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_023/attempt_001",
+      "valid_window_endpoints": 724,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_024",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_024/attempt_001",
+      "valid_window_endpoints": 722,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_025",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_025/attempt_001",
+      "valid_window_endpoints": 953,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_026",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_026/attempt_001",
+      "valid_window_endpoints": 756,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_027",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_027/attempt_001",
+      "valid_window_endpoints": 728,
+      "psd_review": "True",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_028",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_028/attempt_001",
+      "valid_window_endpoints": 955,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_029",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_029/attempt_001",
+      "valid_window_endpoints": 708,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_train_030",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_030/attempt_001",
+      "valid_window_endpoints": 718,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_train_001",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_001/attempt_001",
+      "valid_window_endpoints": 648,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_train_002",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_002/attempt_001",
+      "valid_window_endpoints": 611,
+      "psd_review": "False",
+      "state_step_review": "True"
+    },
+    {
+      "run_id": "mixed_train_003",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_003/attempt_001",
+      "valid_window_endpoints": 1389,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_train_004",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_004/attempt_001",
+      "valid_window_endpoints": 644,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_train_005",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_005/attempt_001",
+      "valid_window_endpoints": 620,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_train_006",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_006/attempt_001",
+      "valid_window_endpoints": 1332,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_train_007",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_007/attempt_001",
+      "valid_window_endpoints": 670,
+      "psd_review": "False",
+      "state_step_review": "True"
+    },
+    {
+      "run_id": "mixed_train_008",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_008/attempt_001",
+      "valid_window_endpoints": 619,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_train_009",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_009/attempt_001",
+      "valid_window_endpoints": 1383,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_train_010",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_010/attempt_001",
+      "valid_window_endpoints": 649,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_train_011",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_011/attempt_001",
+      "valid_window_endpoints": 611,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_train_012",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_012/attempt_001",
+      "valid_window_endpoints": 1318,
+      "psd_review": "False",
+      "state_step_review": "True"
+    },
+    {
+      "run_id": "mixed_train_013",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_013/attempt_001",
+      "valid_window_endpoints": 668,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_train_014",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_014/attempt_001",
+      "valid_window_endpoints": 624,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_train_015",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_015/attempt_001",
+      "valid_window_endpoints": 1351,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_train_016",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_016/attempt_001",
+      "valid_window_endpoints": 671,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_train_017",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_017/attempt_001",
+      "valid_window_endpoints": 618,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_train_018",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_018/attempt_001",
+      "valid_window_endpoints": 1409,
+      "psd_review": "False",
+      "state_step_review": "True"
+    },
+    {
+      "run_id": "mixed_train_019",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_019/attempt_001",
+      "valid_window_endpoints": 644,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_train_020",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_020/attempt_001",
+      "valid_window_endpoints": 617,
+      "psd_review": "False",
+      "state_step_review": "True"
+    },
+    {
+      "run_id": "mixed_train_021",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_021/attempt_001",
+      "valid_window_endpoints": 1336,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_train_022",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_022/attempt_001",
+      "valid_window_endpoints": 641,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_train_023",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_023/attempt_001",
+      "valid_window_endpoints": 624,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_train_024",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_024/attempt_001",
+      "valid_window_endpoints": 1342,
+      "psd_review": "False",
+      "state_step_review": "True"
+    },
+    {
+      "run_id": "mixed_train_025",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_train_025/attempt_001",
+      "valid_window_endpoints": 663,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "turn_mixed_train_001",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_train_001/attempt_001",
+      "valid_window_endpoints": 566,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "turn_mixed_train_002",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_train_002/attempt_001",
+      "valid_window_endpoints": 1063,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "turn_mixed_train_003",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_train_003/attempt_001",
+      "valid_window_endpoints": 879,
+      "psd_review": "False",
+      "state_step_review": "True"
+    },
+    {
+      "run_id": "turn_mixed_train_004",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_train_004/attempt_001",
+      "valid_window_endpoints": 560,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "turn_mixed_train_005",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_train_005/attempt_001",
+      "valid_window_endpoints": 1086,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "turn_mixed_train_006",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_train_006/attempt_001",
+      "valid_window_endpoints": 904,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "turn_mixed_train_007",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_train_007/attempt_001",
+      "valid_window_endpoints": 553,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "turn_mixed_train_008",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_train_008/attempt_001",
+      "valid_window_endpoints": 1107,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "turn_mixed_train_009",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_train_009/attempt_001",
+      "valid_window_endpoints": 906,
+      "psd_review": "False",
+      "state_step_review": "True"
+    },
+    {
+      "run_id": "turn_mixed_train_010",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_train_010/attempt_001",
+      "valid_window_endpoints": 561,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "turn_mixed_train_011",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_train_011/attempt_001",
+      "valid_window_endpoints": 1047,
+      "psd_review": "False",
+      "state_step_review": "True"
+    },
+    {
+      "run_id": "turn_mixed_train_012",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_train_012/attempt_001",
+      "valid_window_endpoints": 877,
+      "psd_review": "False",
+      "state_step_review": "True"
+    },
+    {
+      "run_id": "turn_mixed_train_013",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_train_013/attempt_001",
+      "valid_window_endpoints": 549,
+      "psd_review": "False",
+      "state_step_review": "True"
+    },
+    {
+      "run_id": "turn_mixed_train_014",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_train_014/attempt_001",
+      "valid_window_endpoints": 1055,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "turn_mixed_train_015",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_train_015/attempt_001",
+      "valid_window_endpoints": 908,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "pillars_train_001",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/pillars_train_001/attempt_001",
+      "valid_window_endpoints": 930,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "pillars_train_002",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/pillars_train_002/attempt_001",
+      "valid_window_endpoints": 727,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "pillars_train_003",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/pillars_train_003/attempt_001",
+      "valid_window_endpoints": 707,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "pillars_train_004",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/pillars_train_004/attempt_001",
+      "valid_window_endpoints": 933,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "pillars_train_005",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/pillars_train_005/attempt_001",
+      "valid_window_endpoints": 738,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "pillars_train_006",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/pillars_train_006/attempt_001",
+      "valid_window_endpoints": 712,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "pillars_train_007",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/pillars_train_007/attempt_001",
+      "valid_window_endpoints": 972,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "pillars_train_008",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/pillars_train_008/attempt_001",
+      "valid_window_endpoints": 743,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "pillars_train_009",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/pillars_train_009/attempt_001",
+      "valid_window_endpoints": 710,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "pillars_train_010",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/pillars_train_010/attempt_001",
+      "valid_window_endpoints": 927,
+      "psd_review": "False",
+      "state_step_review": "False"
+    }
+  ],
+  "validation": [
+    {
+      "run_id": "smooth_validation_001",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_validation_001/attempt_001",
+      "valid_window_endpoints": 803,
+      "psd_review": "True",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_validation_002",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_validation_002/attempt_001",
+      "valid_window_endpoints": 629,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_validation_003",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_validation_003/attempt_001",
+      "valid_window_endpoints": 1090,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_validation_004",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_validation_004/attempt_001",
+      "valid_window_endpoints": 812,
+      "psd_review": "True",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_validation_005",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_validation_005/attempt_001",
+      "valid_window_endpoints": 630,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_validation_006",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_validation_006/attempt_001",
+      "valid_window_endpoints": 1077,
+      "psd_review": "True",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_validation_007",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_validation_007/attempt_001",
+      "valid_window_endpoints": 803,
+      "psd_review": "True",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_validation_008",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_validation_008/attempt_001",
+      "valid_window_endpoints": 624,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_validation_001",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_validation_001/attempt_001",
+      "valid_window_endpoints": 649,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_validation_002",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_validation_002/attempt_001",
+      "valid_window_endpoints": 1117,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_validation_003",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_validation_003/attempt_001",
+      "valid_window_endpoints": 725,
+      "psd_review": "False",
+      "state_step_review": "True"
+    },
+    {
+      "run_id": "mixed_validation_004",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_validation_004/attempt_001",
+      "valid_window_endpoints": 675,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_validation_005",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_validation_005/attempt_001",
+      "valid_window_endpoints": 1087,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_validation_006",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_validation_006/attempt_001",
+      "valid_window_endpoints": 712,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "turn_mixed_validation_001",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_validation_001/attempt_001",
+      "valid_window_endpoints": 1163,
+      "psd_review": "False",
+      "state_step_review": "True"
+    },
+    {
+      "run_id": "turn_mixed_validation_002",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_validation_002/attempt_001",
+      "valid_window_endpoints": 736,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "turn_mixed_validation_003",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_validation_003/attempt_001",
+      "valid_window_endpoints": 599,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "turn_mixed_validation_004",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_validation_004/attempt_001",
+      "valid_window_endpoints": 1163,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "pillars_validation_001",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/pillars_validation_001/attempt_001",
+      "valid_window_endpoints": 775,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "pillars_validation_002",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/pillars_validation_002/attempt_001",
+      "valid_window_endpoints": 633,
+      "psd_review": "False",
+      "state_step_review": "False"
+    }
+  ],
+  "test": [
+    {
+      "run_id": "smooth_test_001",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_test_001/attempt_001",
+      "valid_window_endpoints": 653,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_test_002",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_test_002/attempt_001",
+      "valid_window_endpoints": 1157,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_test_003",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_test_003/attempt_001",
+      "valid_window_endpoints": 674,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_test_004",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_test_004/attempt_001",
+      "valid_window_endpoints": 677,
+      "psd_review": "True",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_test_005",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_test_005/attempt_001",
+      "valid_window_endpoints": 1203,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_test_006",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_test_006/attempt_001",
+      "valid_window_endpoints": 675,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_test_007",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_test_007/attempt_001",
+      "valid_window_endpoints": 678,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "smooth_test_008",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_test_008/attempt_001",
+      "valid_window_endpoints": 1127,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_test_001",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_test_001/attempt_001",
+      "valid_window_endpoints": 1181,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_test_002",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_test_002/attempt_001",
+      "valid_window_endpoints": 778,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_test_003",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_test_003/attempt_001",
+      "valid_window_endpoints": 584,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_test_004",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_test_004/attempt_001",
+      "valid_window_endpoints": 1213,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "mixed_test_005",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_test_005/attempt_001",
+      "valid_window_endpoints": 796,
+      "psd_review": "False",
+      "state_step_review": "True"
+    },
+    {
+      "run_id": "mixed_test_006",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/mixed_test_006/attempt_001",
+      "valid_window_endpoints": 585,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "turn_mixed_test_001",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_test_001/attempt_001",
+      "valid_window_endpoints": 794,
+      "psd_review": "False",
+      "state_step_review": "True"
+    },
+    {
+      "run_id": "turn_mixed_test_002",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_test_002/attempt_001",
+      "valid_window_endpoints": 636,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "turn_mixed_test_003",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_test_003/attempt_001",
+      "valid_window_endpoints": 972,
+      "psd_review": "False",
+      "state_step_review": "True"
+    },
+    {
+      "run_id": "turn_mixed_test_004",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/turn_mixed_test_004/attempt_001",
+      "valid_window_endpoints": 834,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "pillars_test_001",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/pillars_test_001/attempt_001",
+      "valid_window_endpoints": 667,
+      "psd_review": "False",
+      "state_step_review": "False"
+    },
+    {
+      "run_id": "pillars_test_002",
+      "raw_directory": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/pillars_test_002/attempt_001",
+      "valid_window_endpoints": 1189,
+      "psd_review": "False",
+      "state_step_review": "False"
+    }
+  ]
+}

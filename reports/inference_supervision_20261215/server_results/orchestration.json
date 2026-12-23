@@ -1,0 +1,23 @@
+{
+  "stage": "complete",
+  "time": 1797304506.5936606,
+  "summary": {
+    "complete": true,
+    "gate_passed": false,
+    "seeds": [
+      7
+    ],
+    "test_evaluated": false,
+    "baseline_hashes_unchanged": true,
+    "per_seed": [
+      {
+        "seed": 7,
+        "A_position": 1.841761615368186,
+        "B_position": 1.9435330528833161,
+        "improvement_percent": -5.525766020201539,
+        "A_worsened": 4,
+        "B_worsened": 4
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "local_workspace": "/home/butterfly/nav_ws",
+  "git_commit": "a665f2aed38a721f3c084d3a9eb8cf9d5095bf45",
+  "git_worktree_status": [
+    " M learning_compensation/README.md",
+    " M learning_compensation/__main__.py",
+    " M learning_compensation/runtime/ros_node.py",
+    " M nav.sh",
+    "?? collect.sh",
+    "?? collect_windows.sh",
+    "?? collection_dashboard/",
+    "?? data_collection/",
+    "?? docs/LEARNING_DIRECTION_STAGE1.md",
+    "?? docs/WINDOWS_DATA_STORAGE.md",
+    "?? learning_compensation/configs/formal_round1.json",
+    "?? learning_compensation/evaluation/direction_audit.py",
+    "?? learning_compensation/runtime/direction.py",
+    "?? learning_compensation/tests/test_direction.py",
+    "?? learning_compensation/tests/test_formal_training.py",
+    "?? learning_compensation/training/checkpoints.py",
+    "?? learning_compensation/training/dashboard.py",
+    "?? learning_compensation/training/formal.py",
+    "?? learning_compensation/training/summary.py",
+    "?? learning_compensation/training/trajectory_validation.py",
+    "?? reports/",
+    "?? research/readonly_dataset_audit.py"
+  ],
+  "source_bundle_sha256": "e80e54ee2dc578600fc0bd017f83117ef6fb7781d2270e456a7125d4d08a48e5",
+  "baseline": "Frozen prepared120 estimator; diffusion/features/direction unchanged",
+  "formal_extensions": [
+    "training/formal.py",
+    "training/trajectory_validation.py",
+    "training/checkpoints.py",
+    "training/summary.py",
+    "training/dashboard.py"
+  ],
+  "source_bundle": "source_code_final.tar.gz"
+}

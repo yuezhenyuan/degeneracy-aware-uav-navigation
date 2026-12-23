@@ -1,0 +1,11 @@
+{
+  "completed": 120,
+  "valid_windows_by_split": {
+    "train": 66543,
+    "validation": 16502,
+    "test": 17073
+  },
+  "valid_windows": 100118,
+  "skipped_windows": 2401,
+  "gapped_evaluation_runs": []
+}

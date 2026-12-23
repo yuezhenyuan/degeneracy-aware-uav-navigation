@@ -71,7 +71,16 @@ venv/
 id_rsa*
 id_ed25519*
 credentials.json
+*credentials*.json
+ACCESS.txt
 secrets.*
+*.jsonl
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+# Historical report bundles can contain duplicate source snapshots.
+/reports/**/artifacts/code_snapshot/
 .DS_Store
 *~
 *.swp

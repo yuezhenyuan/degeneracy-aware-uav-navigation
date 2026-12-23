@@ -1,0 +1,241 @@
+{
+  "results": [
+    {
+      "checkpoint": "best_position.pt",
+      "epoch": 3,
+      "split": "train",
+      "samples": 640,
+      "steps": [
+        {
+          "step": 0,
+          "alpha_bar": 0.9993687272071838,
+          "correct_condition_mse": 0.10768719762563705,
+          "shuffled_condition_mse": 1.2469282150268555,
+          "wrong_label_noisy_input_mse": 0.34940195083618164
+        },
+        {
+          "step": 10,
+          "alpha_bar": 0.9667167067527771,
+          "correct_condition_mse": 0.10734611004590988,
+          "shuffled_condition_mse": 1.2421138286590576,
+          "wrong_label_noisy_input_mse": 0.3475150465965271
+        },
+        {
+          "step": 25,
+          "alpha_bar": 0.8356205821037292,
+          "correct_condition_mse": 0.11875730007886887,
+          "shuffled_condition_mse": 1.281980276107788,
+          "wrong_label_noisy_input_mse": 0.33722925186157227
+        },
+        {
+          "step": 50,
+          "alpha_bar": 0.47826462984085083,
+          "correct_condition_mse": 0.15612715482711792,
+          "shuffled_condition_mse": 1.377866506576538,
+          "wrong_label_noisy_input_mse": 0.32378822565078735
+        },
+        {
+          "step": 75,
+          "alpha_bar": 0.1334948092699051,
+          "correct_condition_mse": 0.22734428942203522,
+          "shuffled_condition_mse": 1.5158483982086182,
+          "wrong_label_noisy_input_mse": 0.32206588983535767
+        },
+        {
+          "step": 90,
+          "alpha_bar": 0.01954437606036663,
+          "correct_condition_mse": 0.2890002131462097,
+          "shuffled_condition_mse": 1.5888407230377197,
+          "wrong_label_noisy_input_mse": 0.3277438282966614
+        },
+        {
+          "step": 99,
+          "alpha_bar": 2.428572258850181e-07,
+          "correct_condition_mse": 0.33449888229370117,
+          "shuffled_condition_mse": 1.6369240283966064,
+          "wrong_label_noisy_input_mse": 0.3346416652202606
+        }
+      ],
+      "deployment_unprojected_normalized_mse": 0.2699922025203705,
+      "sample_rule": "8 evenly spaced endpoints per complete trajectory; no test data"
+    },
+    {
+      "checkpoint": "best_position.pt",
+      "epoch": 3,
+      "split": "validation",
+      "samples": 160,
+      "steps": [
+        {
+          "step": 0,
+          "alpha_bar": 0.9993687272071838,
+          "correct_condition_mse": 0.2179582715034485,
+          "shuffled_condition_mse": 1.0916827917099,
+          "wrong_label_noisy_input_mse": 0.3643800616264343
+        },
+        {
+          "step": 10,
+          "alpha_bar": 0.9667167067527771,
+          "correct_condition_mse": 0.2178073227405548,
+          "shuffled_condition_mse": 1.089522123336792,
+          "wrong_label_noisy_input_mse": 0.3630203306674957
+        },
+        {
+          "step": 25,
+          "alpha_bar": 0.8356205821037292,
+          "correct_condition_mse": 0.22565053403377533,
+          "shuffled_condition_mse": 1.116424322128296,
+          "wrong_label_noisy_input_mse": 0.356825590133667
+        },
+        {
+          "step": 50,
+          "alpha_bar": 0.47826462984085083,
+          "correct_condition_mse": 0.2575913369655609,
+          "shuffled_condition_mse": 1.1760207414627075,
+          "wrong_label_noisy_input_mse": 0.3555958569049835
+        },
+        {
+          "step": 75,
+          "alpha_bar": 0.1334948092699051,
+          "correct_condition_mse": 0.3088946044445038,
+          "shuffled_condition_mse": 1.2676116228103638,
+          "wrong_label_noisy_input_mse": 0.3607904016971588
+        },
+        {
+          "step": 90,
+          "alpha_bar": 0.01954437606036663,
+          "correct_condition_mse": 0.34459275007247925,
+          "shuffled_condition_mse": 1.3137319087982178,
+          "wrong_label_noisy_input_mse": 0.3650125563144684
+        },
+        {
+          "step": 99,
+          "alpha_bar": 2.428572258850181e-07,
+          "correct_condition_mse": 0.367648184299469,
+          "shuffled_condition_mse": 1.3483513593673706,
+          "wrong_label_noisy_input_mse": 0.36772260069847107
+        }
+      ],
+      "deployment_unprojected_normalized_mse": 0.3963199853897095,
+      "sample_rule": "8 evenly spaced endpoints per complete trajectory; no test data"
+    },
+    {
+      "checkpoint": "last.pt",
+      "epoch": 100,
+      "split": "train",
+      "samples": 640,
+      "steps": [
+        {
+          "step": 0,
+          "alpha_bar": 0.9993687272071838,
+          "correct_condition_mse": 0.008376349695026875,
+          "shuffled_condition_mse": 2.007399082183838,
+          "wrong_label_noisy_input_mse": 0.008526338264346123
+        },
+        {
+          "step": 10,
+          "alpha_bar": 0.9667167067527771,
+          "correct_condition_mse": 0.007974698208272457,
+          "shuffled_condition_mse": 1.995517373085022,
+          "wrong_label_noisy_input_mse": 0.008375170640647411
+        },
+        {
+          "step": 25,
+          "alpha_bar": 0.8356205821037292,
+          "correct_condition_mse": 0.008175079710781574,
+          "shuffled_condition_mse": 1.9986140727996826,
+          "wrong_label_noisy_input_mse": 0.008467044681310654
+        },
+        {
+          "step": 50,
+          "alpha_bar": 0.47826462984085083,
+          "correct_condition_mse": 0.008433805778622627,
+          "shuffled_condition_mse": 2.028942823410034,
+          "wrong_label_noisy_input_mse": 0.008309686556458473
+        },
+        {
+          "step": 75,
+          "alpha_bar": 0.1334948092699051,
+          "correct_condition_mse": 0.008596295490860939,
+          "shuffled_condition_mse": 2.0476574897766113,
+          "wrong_label_noisy_input_mse": 0.008482999168336391
+        },
+        {
+          "step": 90,
+          "alpha_bar": 0.01954437606036663,
+          "correct_condition_mse": 0.008515340276062489,
+          "shuffled_condition_mse": 2.051642894744873,
+          "wrong_label_noisy_input_mse": 0.008471827022731304
+        },
+        {
+          "step": 99,
+          "alpha_bar": 2.428572258850181e-07,
+          "correct_condition_mse": 0.008761374279856682,
+          "shuffled_condition_mse": 2.0667223930358887,
+          "wrong_label_noisy_input_mse": 0.008761116303503513
+        }
+      ],
+      "deployment_unprojected_normalized_mse": 0.008751161396503448,
+      "sample_rule": "8 evenly spaced endpoints per complete trajectory; no test data"
+    },
+    {
+      "checkpoint": "last.pt",
+      "epoch": 100,
+      "split": "validation",
+      "samples": 160,
+      "steps": [
+        {
+          "step": 0,
+          "alpha_bar": 0.9993687272071838,
+          "correct_condition_mse": 0.42331361770629883,
+          "shuffled_condition_mse": 1.4240999221801758,
+          "wrong_label_noisy_input_mse": 0.4331676959991455
+        },
+        {
+          "step": 10,
+          "alpha_bar": 0.9667167067527771,
+          "correct_condition_mse": 0.41855111718177795,
+          "shuffled_condition_mse": 1.4183411598205566,
+          "wrong_label_noisy_input_mse": 0.4317116141319275
+        },
+        {
+          "step": 25,
+          "alpha_bar": 0.8356205821037292,
+          "correct_condition_mse": 0.41982322931289673,
+          "shuffled_condition_mse": 1.4191153049468994,
+          "wrong_label_noisy_input_mse": 0.4314002990722656
+        },
+        {
+          "step": 50,
+          "alpha_bar": 0.47826462984085083,
+          "correct_condition_mse": 0.4315657317638397,
+          "shuffled_condition_mse": 1.437868595123291,
+          "wrong_label_noisy_input_mse": 0.4375860393047333
+        },
+        {
+          "step": 75,
+          "alpha_bar": 0.1334948092699051,
+          "correct_condition_mse": 0.43888208270072937,
+          "shuffled_condition_mse": 1.4489963054656982,
+          "wrong_label_noisy_input_mse": 0.4409165382385254
+        },
+        {
+          "step": 90,
+          "alpha_bar": 0.01954437606036663,
+          "correct_condition_mse": 0.4402450919151306,
+          "shuffled_condition_mse": 1.4516520500183105,
+          "wrong_label_noisy_input_mse": 0.441215455532074
+        },
+        {
+          "step": 99,
+          "alpha_bar": 2.428572258850181e-07,
+          "correct_condition_mse": 0.4443064033985138,
+          "shuffled_condition_mse": 1.4611923694610596,
+          "wrong_label_noisy_input_mse": 0.44431066513061523
+        }
+      ],
+      "deployment_unprojected_normalized_mse": 0.4421439468860626,
+      "sample_rule": "8 evenly spaced endpoints per complete trajectory; no test data"
+    }
+  ],
+  "interpretation": "Low-noise labels contain signal by DDPM design, not automatically a defect or leakage. Shuffling probes dependence, not unique causal proof."
+}

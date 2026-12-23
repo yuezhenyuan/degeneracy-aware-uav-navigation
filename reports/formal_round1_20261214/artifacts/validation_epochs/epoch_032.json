@@ -1,0 +1,864 @@
+{
+  "metrics": {
+    "baseline": {
+      "samples": 16502,
+      "trajectories": 20,
+      "position_rmse_3d_m": 2.404954653687701,
+      "velocity_rmse_3d_mps": 0.07469616587460402,
+      "position_rmse_weak_m": 2.363870537349564,
+      "weak_samples": 10852,
+      "endpoint_error_mean_m": 3.520623245767056,
+      "endpoint_error_rmse_m": 4.592668536598341,
+      "trajectory_position_rmse_mean_m": 1.96473382503261
+    },
+    "raw": {
+      "samples": 16502,
+      "trajectories": 20,
+      "position_rmse_3d_m": 2.6080260325676035,
+      "velocity_rmse_3d_mps": 0.08608170188618966,
+      "position_rmse_weak_m": 2.778597308559208,
+      "weak_samples": 10852,
+      "endpoint_error_mean_m": 3.5202369352391814,
+      "endpoint_error_rmse_m": 4.766228499211756,
+      "trajectory_position_rmse_mean_m": 2.1133716187771316
+    },
+    "weak": {
+      "samples": 16502,
+      "trajectories": 20,
+      "position_rmse_3d_m": 2.587440176263108,
+      "velocity_rmse_3d_mps": 0.08577677727037473,
+      "position_rmse_weak_m": 2.7785808280695603,
+      "weak_samples": 10852,
+      "endpoint_error_mean_m": 3.4354214320797967,
+      "endpoint_error_rmse_m": 4.7375994884863575,
+      "trajectory_position_rmse_mean_m": 2.061950434284515
+    }
+  },
+  "trajectories": [
+    {
+      "trajectory_id": "smooth_validation_001",
+      "start_s": 4.584994794,
+      "end_s": 84.785000325,
+      "samples": 803,
+      "metrics": {
+        "baseline": {
+          "samples": 803,
+          "position_sse": 1557.3160025080078,
+          "velocity_sse": 0.9654899266715166,
+          "weak_position_sse": 1557.3151683143647,
+          "weak_samples": 803,
+          "position_rmse_3d_m": 1.3926134987127696,
+          "velocity_rmse_3d_mps": 0.03467497054656825,
+          "position_rmse_weak_m": 1.3926131257282623,
+          "endpoint_error_3d_m": 2.6197711529023686
+        },
+        "raw": {
+          "samples": 803,
+          "position_sse": 170.33739608360867,
+          "velocity_sse": 0.21766697249252545,
+          "weak_position_sse": 170.0433840692955,
+          "weak_samples": 803,
+          "position_rmse_3d_m": 0.46057167909681884,
+          "velocity_rmse_3d_mps": 0.016464118973233546,
+          "position_rmse_weak_m": 0.4601740209970757,
+          "endpoint_error_3d_m": 1.0337255691711171
+        },
+        "weak": {
+          "samples": 803,
+          "position_sse": 170.04428333513104,
+          "velocity_sse": 0.21787637294371673,
+          "weak_position_sse": 170.04342958599153,
+          "weak_samples": 803,
+          "position_rmse_3d_m": 0.4601752377989837,
+          "velocity_rmse_3d_mps": 0.016472036493138262,
+          "position_rmse_weak_m": 0.46017408258606296,
+          "endpoint_error_3d_m": 1.0328809090175635
+        }
+      }
+    },
+    {
+      "trajectory_id": "smooth_validation_002",
+      "start_s": 4.575015068,
+      "end_s": 67.37501406700001,
+      "samples": 629,
+      "metrics": {
+        "baseline": {
+          "samples": 629,
+          "position_sse": 14053.721841364506,
+          "velocity_sse": 21.425489916209436,
+          "weak_position_sse": 14053.680506389346,
+          "weak_samples": 629,
+          "position_rmse_3d_m": 4.726834035818195,
+          "velocity_rmse_3d_mps": 0.18456105239390658,
+          "position_rmse_weak_m": 4.7268270845026175,
+          "endpoint_error_3d_m": 10.181851353679203
+        },
+        "raw": {
+          "samples": 629,
+          "position_sse": 6288.822332281874,
+          "velocity_sse": 14.017532617691586,
+          "weak_position_sse": 6255.262960777543,
+          "weak_samples": 629,
+          "position_rmse_3d_m": 3.161981611945207,
+          "velocity_rmse_3d_mps": 0.14928303810322335,
+          "position_rmse_weak_m": 3.1535336025601852,
+          "endpoint_error_3d_m": 7.456720644252042
+        },
+        "weak": {
+          "samples": 629,
+          "position_sse": 6255.317948787985,
+          "velocity_sse": 13.981361147999205,
+          "weak_position_sse": 6255.277164718245,
+          "weak_samples": 629,
+          "position_rmse_3d_m": 3.1535474633809586,
+          "velocity_rmse_3d_mps": 0.14909030536628387,
+          "position_rmse_weak_m": 3.153537182951541,
+          "endpoint_error_3d_m": 7.444969076111591
+        }
+      }
+    },
+    {
+      "trajectory_id": "smooth_validation_003",
+      "start_s": 4.474992276,
+      "end_s": 113.37498879500001,
+      "samples": 1090,
+      "metrics": {
+        "baseline": {
+          "samples": 1090,
+          "position_sse": 8255.559417402486,
+          "velocity_sse": 4.933016721284559,
+          "weak_position_sse": 8255.138461025204,
+          "weak_samples": 1090,
+          "position_rmse_3d_m": 2.752073349746987,
+          "velocity_rmse_3d_mps": 0.06727334846744683,
+          "position_rmse_weak_m": 2.752003183841969,
+          "endpoint_error_3d_m": 6.18270446763221
+        },
+        "raw": {
+          "samples": 1090,
+          "position_sse": 8662.369698907716,
+          "velocity_sse": 17.822914638852552,
+          "weak_position_sse": 8658.397275561636,
+          "weak_samples": 1090,
+          "position_rmse_3d_m": 2.819065122365129,
+          "velocity_rmse_3d_mps": 0.12787219335652955,
+          "position_rmse_weak_m": 2.818418659292365,
+          "endpoint_error_3d_m": 6.7523373206868325
+        },
+        "weak": {
+          "samples": 1090,
+          "position_sse": 8658.800594752258,
+          "velocity_sse": 17.801691912740477,
+          "weak_position_sse": 8658.406228363921,
+          "weak_samples": 1090,
+          "position_rmse_3d_m": 2.8184843012962566,
+          "velocity_rmse_3d_mps": 0.12779603844752455,
+          "position_rmse_weak_m": 2.8184201164176095,
+          "endpoint_error_3d_m": 6.7503852031928755
+        }
+      }
+    },
+    {
+      "trajectory_id": "smooth_validation_004",
+      "start_s": 4.4799923900000005,
+      "end_s": 85.57998967200001,
+      "samples": 812,
+      "metrics": {
+        "baseline": {
+          "samples": 812,
+          "position_sse": 1687.7315633804824,
+          "velocity_sse": 1.3691223433948077,
+          "weak_position_sse": 1687.7048268512453,
+          "weak_samples": 812,
+          "position_rmse_3d_m": 1.4416959273786891,
+          "velocity_rmse_3d_mps": 0.04106228513293474,
+          "position_rmse_weak_m": 1.441684507879638,
+          "endpoint_error_3d_m": 2.9603495183337776
+        },
+        "raw": {
+          "samples": 812,
+          "position_sse": 5006.756769427198,
+          "velocity_sse": 2.5741105667603468,
+          "weak_position_sse": 5004.192860628294,
+          "weak_samples": 812,
+          "position_rmse_3d_m": 2.4831344330493006,
+          "velocity_rmse_3d_mps": 0.05630352479976075,
+          "position_rmse_weak_m": 2.4824985577928764,
+          "endpoint_error_3d_m": 3.612374137354421
+        },
+        "weak": {
+          "samples": 812,
+          "position_sse": 5004.219868946453,
+          "velocity_sse": 2.544154484302614,
+          "weak_position_sse": 5004.190633535948,
+          "weak_samples": 812,
+          "position_rmse_3d_m": 2.4825052569771686,
+          "velocity_rmse_3d_mps": 0.0559749513417616,
+          "position_rmse_weak_m": 2.4824980053806986,
+          "endpoint_error_3d_m": 3.60601331800919
+        }
+      }
+    },
+    {
+      "trajectory_id": "smooth_validation_005",
+      "start_s": 4.360000372,
+      "end_s": 67.260014534,
+      "samples": 630,
+      "metrics": {
+        "baseline": {
+          "samples": 630,
+          "position_sse": 1265.1202706736788,
+          "velocity_sse": 3.2251363630114693,
+          "weak_position_sse": 1265.0401567739918,
+          "weak_samples": 630,
+          "position_rmse_3d_m": 1.4170841237441565,
+          "velocity_rmse_3d_mps": 0.07154903261590735,
+          "position_rmse_weak_m": 1.4170392545189445,
+          "endpoint_error_3d_m": 3.5123274485626634
+        },
+        "raw": {
+          "samples": 630,
+          "position_sse": 5342.654145529602,
+          "velocity_sse": 6.736115105107365,
+          "weak_position_sse": 5333.248875783303,
+          "weak_samples": 630,
+          "position_rmse_3d_m": 2.9121132199148,
+          "velocity_rmse_3d_mps": 0.10340331812172722,
+          "position_rmse_weak_m": 2.9095488320365486,
+          "endpoint_error_3d_m": 4.906148757714122
+        },
+        "weak": {
+          "samples": 630,
+          "position_sse": 5333.307360827951,
+          "velocity_sse": 6.723207730975547,
+          "weak_position_sse": 5333.228242309385,
+          "weak_samples": 630,
+          "position_rmse_3d_m": 2.9095647852229454,
+          "velocity_rmse_3d_mps": 0.10330420273704158,
+          "position_rmse_weak_m": 2.9095432037451068,
+          "endpoint_error_3d_m": 4.90354360233118
+        }
+      }
+    },
+    {
+      "trajectory_id": "smooth_validation_006",
+      "start_s": 4.379980565,
+      "end_s": 111.97998118500001,
+      "samples": 1077,
+      "metrics": {
+        "baseline": {
+          "samples": 1077,
+          "position_sse": 7200.434743209904,
+          "velocity_sse": 4.939525862544598,
+          "weak_position_sse": 7200.433891403399,
+          "weak_samples": 1077,
+          "position_rmse_3d_m": 2.585660540382817,
+          "velocity_rmse_3d_mps": 0.06772278042457423,
+          "position_rmse_weak_m": 2.5856603874418758,
+          "endpoint_error_3d_m": 6.091255062111186
+        },
+        "raw": {
+          "samples": 1077,
+          "position_sse": 11341.143379454621,
+          "velocity_sse": 2.6601555034261493,
+          "weak_position_sse": 11103.304646937158,
+          "weak_samples": 1077,
+          "position_rmse_3d_m": 3.245043843236345,
+          "velocity_rmse_3d_mps": 0.04969877231637632,
+          "position_rmse_weak_m": 3.210837128661935,
+          "endpoint_error_3d_m": 4.205170208325272
+        },
+        "weak": {
+          "samples": 1077,
+          "position_sse": 11103.305068661539,
+          "velocity_sse": 2.5779989473021954,
+          "weak_position_sse": 11103.304249626955,
+          "weak_samples": 1077,
+          "position_rmse_3d_m": 3.210837189638749,
+          "velocity_rmse_3d_mps": 0.048925302123120525,
+          "position_rmse_weak_m": 3.2108370712151477,
+          "endpoint_error_3d_m": 4.109588506753457
+        }
+      }
+    },
+    {
+      "trajectory_id": "smooth_validation_007",
+      "start_s": 4.469960690000001,
+      "end_s": 84.66997671200001,
+      "samples": 803,
+      "metrics": {
+        "baseline": {
+          "samples": 803,
+          "position_sse": 4354.225534785176,
+          "velocity_sse": 4.63300840895834,
+          "weak_position_sse": 4354.215678090561,
+          "weak_samples": 803,
+          "position_rmse_3d_m": 2.3286149830872644,
+          "velocity_rmse_3d_mps": 0.07595804381120103,
+          "position_rmse_weak_m": 2.3286123474337397,
+          "endpoint_error_3d_m": 5.224924485041968
+        },
+        "raw": {
+          "samples": 803,
+          "position_sse": 25833.50846951007,
+          "velocity_sse": 15.894083506242186,
+          "weak_position_sse": 25787.603490351165,
+          "weak_samples": 803,
+          "position_rmse_3d_m": 5.671969977357727,
+          "velocity_rmse_3d_mps": 0.14068894487756448,
+          "position_rmse_weak_m": 5.66692831927313,
+          "endpoint_error_3d_m": 10.446743161859619
+        },
+        "weak": {
+          "samples": 803,
+          "position_sse": 25787.651029063214,
+          "velocity_sse": 15.86905128075999,
+          "weak_position_sse": 25787.641607422855,
+          "weak_samples": 803,
+          "position_rmse_3d_m": 5.666933542681143,
+          "velocity_rmse_3d_mps": 0.14057811290912572,
+          "position_rmse_weak_m": 5.666932507460553,
+          "endpoint_error_3d_m": 10.437853836016263
+        }
+      }
+    },
+    {
+      "trajectory_id": "smooth_validation_008",
+      "start_s": 4.460022211,
+      "end_s": 66.760021925,
+      "samples": 624,
+      "metrics": {
+        "baseline": {
+          "samples": 624,
+          "position_sse": 15551.714187262518,
+          "velocity_sse": 23.72096690636862,
+          "weak_position_sse": 15551.709689604424,
+          "weak_samples": 624,
+          "position_rmse_3d_m": 4.992255891863294,
+          "velocity_rmse_3d_mps": 0.19497274179294244,
+          "position_rmse_weak_m": 4.9922551699666124,
+          "endpoint_error_3d_m": 10.801336965773094
+        },
+        "raw": {
+          "samples": 624,
+          "position_sse": 14947.14752711122,
+          "velocity_sse": 23.1689067857038,
+          "weak_position_sse": 14945.908264512553,
+          "weak_samples": 624,
+          "position_rmse_3d_m": 4.8942580707067584,
+          "velocity_rmse_3d_mps": 0.19269057659995406,
+          "position_rmse_weak_m": 4.894055175917407,
+          "endpoint_error_3d_m": 10.64103487165238
+        },
+        "weak": {
+          "samples": 624,
+          "position_sse": 14945.90737953373,
+          "velocity_sse": 23.16790490740261,
+          "weak_position_sse": 14945.902885367559,
+          "weak_samples": 624,
+          "position_rmse_3d_m": 4.894055031023728,
+          "velocity_rmse_3d_mps": 0.19268641035688566,
+          "position_rmse_weak_m": 4.894054295213662,
+          "endpoint_error_3d_m": 10.640808889899667
+        }
+      }
+    },
+    {
+      "trajectory_id": "mixed_validation_001",
+      "start_s": 4.2900147440000005,
+      "end_s": 69.089979411,
+      "samples": 649,
+      "metrics": {
+        "baseline": {
+          "samples": 649,
+          "position_sse": 190.62817110163076,
+          "velocity_sse": 0.22621265347121672,
+          "weak_position_sse": 48.86590231772924,
+          "weak_samples": 359,
+          "position_rmse_3d_m": 0.5419649393956216,
+          "velocity_rmse_3d_mps": 0.01866964666047926,
+          "position_rmse_weak_m": 0.3689399945085817,
+          "endpoint_error_3d_m": 0.6995584177923503
+        },
+        "raw": {
+          "samples": 649,
+          "position_sse": 4949.856981040689,
+          "velocity_sse": 7.853396623451017,
+          "weak_position_sse": 749.5833358643315,
+          "weak_samples": 359,
+          "position_rmse_3d_m": 2.7616839565510807,
+          "velocity_rmse_3d_mps": 0.11000347818741808,
+          "position_rmse_weak_m": 1.4449829984873033,
+          "endpoint_error_3d_m": 3.836206250094281
+        },
+        "weak": {
+          "samples": 649,
+          "position_sse": 4449.115863129108,
+          "velocity_sse": 7.671616731828246,
+          "weak_position_sse": 749.2693967375842,
+          "weak_samples": 359,
+          "position_rmse_3d_m": 2.618270481250522,
+          "velocity_rmse_3d_mps": 0.10872291814699381,
+          "position_rmse_weak_m": 1.4446803742247456,
+          "endpoint_error_3d_m": 3.572258504248105
+        }
+      }
+    },
+    {
+      "trajectory_id": "mixed_validation_002",
+      "start_s": 4.4599852570000005,
+      "end_s": 116.05999589000001,
+      "samples": 1117,
+      "metrics": {
+        "baseline": {
+          "samples": 1117,
+          "position_sse": 9778.248597083866,
+          "velocity_sse": 4.017953996888985,
+          "weak_position_sse": 1588.752869758318,
+          "weak_samples": 544,
+          "position_rmse_3d_m": 2.958720566764769,
+          "velocity_rmse_3d_mps": 0.059975778436009965,
+          "position_rmse_weak_m": 1.7089475120144673,
+          "endpoint_error_3d_m": 3.763610972270221
+        },
+        "raw": {
+          "samples": 1117,
+          "position_sse": 10109.715156448967,
+          "velocity_sse": 3.640147197346765,
+          "weak_position_sse": 1793.447229808127,
+          "weak_samples": 544,
+          "position_rmse_3d_m": 3.0084505207439456,
+          "velocity_rmse_3d_mps": 0.057086430234099095,
+          "position_rmse_weak_m": 1.815703168464169,
+          "endpoint_error_3d_m": 3.789931808016354
+        },
+        "weak": {
+          "samples": 1117,
+          "position_sse": 9890.955425746926,
+          "velocity_sse": 3.6305721326664826,
+          "weak_position_sse": 1793.6690215146316,
+          "weak_samples": 544,
+          "position_rmse_3d_m": 2.975723233222524,
+          "velocity_rmse_3d_mps": 0.05701130055460862,
+          "position_rmse_weak_m": 1.8158154370182178,
+          "endpoint_error_3d_m": 3.7422670885756384
+        }
+      }
+    },
+    {
+      "trajectory_id": "mixed_validation_003",
+      "start_s": 4.459994316,
+      "end_s": 76.859992027,
+      "samples": 725,
+      "metrics": {
+        "baseline": {
+          "samples": 725,
+          "position_sse": 4213.826553438715,
+          "velocity_sse": 4.259693490927766,
+          "weak_position_sse": 751.3998187523808,
+          "weak_samples": 379,
+          "position_rmse_3d_m": 2.4108451954588856,
+          "velocity_rmse_3d_mps": 0.07665141419329066,
+          "position_rmse_weak_m": 1.4080430653048164,
+          "endpoint_error_3d_m": 3.151874675384283
+        },
+        "raw": {
+          "samples": 725,
+          "position_sse": 3968.5403827936225,
+          "velocity_sse": 4.1254110976499225,
+          "weak_position_sse": 687.1974982569102,
+          "weak_samples": 379,
+          "position_rmse_3d_m": 2.3396257828664124,
+          "velocity_rmse_3d_mps": 0.07543356152042051,
+          "position_rmse_weak_m": 1.3465459558559274,
+          "endpoint_error_3d_m": 3.026117375058018
+        },
+        "weak": {
+          "samples": 725,
+          "position_sse": 3945.432156424736,
+          "velocity_sse": 4.124742016799742,
+          "weak_position_sse": 687.1634156266298,
+          "weak_samples": 379,
+          "position_rmse_3d_m": 2.3328041898479284,
+          "velocity_rmse_3d_mps": 0.07542744416667507,
+          "position_rmse_weak_m": 1.3465125634198785,
+          "endpoint_error_3d_m": 3.0571946606352807
+        }
+      }
+    },
+    {
+      "trajectory_id": "mixed_validation_004",
+      "start_s": 4.4549348360000005,
+      "end_s": 71.854933263,
+      "samples": 675,
+      "metrics": {
+        "baseline": {
+          "samples": 675,
+          "position_sse": 19.1373742048942,
+          "velocity_sse": 0.060461982914454614,
+          "weak_position_sse": 5.943349512152839,
+          "weak_samples": 359,
+          "position_rmse_3d_m": 0.1683795281164909,
+          "velocity_rmse_3d_mps": 0.009464317620484546,
+          "position_rmse_weak_m": 0.1286673661819612,
+          "endpoint_error_3d_m": 0.2059154547245126
+        },
+        "raw": {
+          "samples": 675,
+          "position_sse": 12702.130507807426,
+          "velocity_sse": 12.938596940727852,
+          "weak_position_sse": 2462.216168520306,
+          "weak_samples": 359,
+          "position_rmse_3d_m": 4.337968547912452,
+          "velocity_rmse_3d_mps": 0.13844960008624532,
+          "position_rmse_weak_m": 2.6188816046908343,
+          "endpoint_error_3d_m": 5.680566194770301
+        },
+        "weak": {
+          "samples": 675,
+          "position_sse": 12385.138507047062,
+          "velocity_sse": 12.783263223848026,
+          "weak_position_sse": 2461.397561124615,
+          "weak_samples": 359,
+          "position_rmse_3d_m": 4.283497793132783,
+          "velocity_rmse_3d_mps": 0.13761601556154035,
+          "position_rmse_weak_m": 2.6184462217021,
+          "endpoint_error_3d_m": 5.6055317047433
+        }
+      }
+    },
+    {
+      "trajectory_id": "mixed_validation_005",
+      "start_s": 4.450001717,
+      "end_s": 113.05003261600001,
+      "samples": 1087,
+      "metrics": {
+        "baseline": {
+          "samples": 1087,
+          "position_sse": 8780.478182099218,
+          "velocity_sse": 3.7602541852026357,
+          "weak_position_sse": 1459.8018705674385,
+          "weak_samples": 541,
+          "position_rmse_3d_m": 2.842132442174102,
+          "velocity_rmse_3d_mps": 0.05881577576269212,
+          "position_rmse_weak_m": 1.6426624338733906,
+          "endpoint_error_3d_m": 3.649836651089639
+        },
+        "raw": {
+          "samples": 1087,
+          "position_sse": 1181.8223570857988,
+          "velocity_sse": 7.155748010181048,
+          "weak_position_sse": 538.359765090049,
+          "weak_samples": 541,
+          "position_rmse_3d_m": 1.0427046941467977,
+          "velocity_rmse_3d_mps": 0.08113584194653205,
+          "position_rmse_weak_m": 0.9975568723937396,
+          "endpoint_error_3d_m": 1.089749705239466
+        },
+        "weak": {
+          "samples": 1087,
+          "position_sse": 1134.6537112863457,
+          "velocity_sse": 7.1570516097856025,
+          "weak_position_sse": 538.3204636743244,
+          "weak_samples": 541,
+          "position_rmse_3d_m": 1.0216847169244563,
+          "velocity_rmse_3d_mps": 0.08114323207784044,
+          "position_rmse_weak_m": 0.997520459835225,
+          "endpoint_error_3d_m": 1.0331480743439179
+        }
+      }
+    },
+    {
+      "trajectory_id": "mixed_validation_006",
+      "start_s": 4.460026742,
+      "end_s": 75.559991837,
+      "samples": 712,
+      "metrics": {
+        "baseline": {
+          "samples": 712,
+          "position_sse": 3048.400733681434,
+          "velocity_sse": 3.1292234173588387,
+          "weak_position_sse": 622.0978631961797,
+          "weak_samples": 385,
+          "position_rmse_3d_m": 2.069169327196002,
+          "velocity_rmse_3d_mps": 0.0662946205191164,
+          "position_rmse_weak_m": 1.2711564048945208,
+          "endpoint_error_3d_m": 2.7133235739391814
+        },
+        "raw": {
+          "samples": 712,
+          "position_sse": 109.91618794339635,
+          "velocity_sse": 0.8684809277956264,
+          "weak_position_sse": 78.27921072115684,
+          "weak_samples": 385,
+          "position_rmse_3d_m": 0.3929079643629362,
+          "velocity_rmse_3d_mps": 0.03492530005572782,
+          "position_rmse_weak_m": 0.4509131016612381,
+          "endpoint_error_3d_m": 0.3245910562075142
+        },
+        "weak": {
+          "samples": 712,
+          "position_sse": 98.48232069949228,
+          "velocity_sse": 0.825883456464952,
+          "weak_position_sse": 78.28672425644952,
+          "weak_samples": 385,
+          "position_rmse_3d_m": 0.37191109979533055,
+          "velocity_rmse_3d_mps": 0.03405801924378935,
+          "position_rmse_weak_m": 0.4509347413161276,
+          "endpoint_error_3d_m": 0.2585317740511624
+        }
+      }
+    },
+    {
+      "trajectory_id": "turn_mixed_validation_001",
+      "start_s": 4.409998656,
+      "end_s": 120.610001088,
+      "samples": 1163,
+      "metrics": {
+        "baseline": {
+          "samples": 1163,
+          "position_sse": 10480.950973496008,
+          "velocity_sse": 4.382681598433062,
+          "weak_position_sse": 1542.3442677468074,
+          "weak_samples": 571,
+          "position_rmse_3d_m": 3.001998613921154,
+          "velocity_rmse_3d_mps": 0.06138752200274954,
+          "position_rmse_weak_m": 1.6435109719113554,
+          "endpoint_error_3d_m": 3.8878659444224586
+        },
+        "raw": {
+          "samples": 1163,
+          "position_sse": 97.91055876890599,
+          "velocity_sse": 0.49701007862910285,
+          "weak_position_sse": 25.525076557374085,
+          "weak_samples": 571,
+          "position_rmse_3d_m": 0.2901515581802906,
+          "velocity_rmse_3d_mps": 0.020672487617774817,
+          "position_rmse_weak_m": 0.21142944634911257,
+          "endpoint_error_3d_m": 0.3769190738359389
+        },
+        "weak": {
+          "samples": 1163,
+          "position_sse": 91.26499811820906,
+          "velocity_sse": 0.5379859691256836,
+          "weak_position_sse": 25.55130593022275,
+          "weak_samples": 571,
+          "position_rmse_3d_m": 0.28013170670686555,
+          "velocity_rmse_3d_mps": 0.021507781573370383,
+          "position_rmse_weak_m": 0.21153805009470095,
+          "endpoint_error_3d_m": 0.33527735272046705
+        }
+      }
+    },
+    {
+      "trajectory_id": "turn_mixed_validation_002",
+      "start_s": 4.475011826,
+      "end_s": 77.97499299100001,
+      "samples": 736,
+      "metrics": {
+        "baseline": {
+          "samples": 736,
+          "position_sse": 34.03986744165694,
+          "velocity_sse": 0.11426315817129559,
+          "weak_position_sse": 18.3554182331979,
+          "weak_samples": 358,
+          "position_rmse_3d_m": 0.21505771293668038,
+          "velocity_rmse_3d_mps": 0.012459889895621046,
+          "position_rmse_weak_m": 0.2264334736072088,
+          "endpoint_error_3d_m": 0.20491642977456861
+        },
+        "raw": {
+          "samples": 736,
+          "position_sse": 135.30265285142247,
+          "velocity_sse": 0.19190286500829662,
+          "weak_position_sse": 25.00163846470853,
+          "weak_samples": 358,
+          "position_rmse_3d_m": 0.4287599866554994,
+          "velocity_rmse_3d_mps": 0.016147370941626688,
+          "position_rmse_weak_m": 0.26426687070402866,
+          "endpoint_error_3d_m": 0.5127783617642309
+        },
+        "weak": {
+          "samples": 736,
+          "position_sse": 157.34581756036673,
+          "velocity_sse": 0.18590480842795382,
+          "weak_position_sse": 24.98583822336785,
+          "weak_samples": 358,
+          "position_rmse_3d_m": 0.46236898491034195,
+          "velocity_rmse_3d_mps": 0.015893019062761016,
+          "position_rmse_weak_m": 0.2641833533729019,
+          "endpoint_error_3d_m": 0.5904321961865332
+        }
+      }
+    },
+    {
+      "trajectory_id": "turn_mixed_validation_003",
+      "start_s": 4.365038872,
+      "end_s": 64.165065766,
+      "samples": 599,
+      "metrics": {
+        "baseline": {
+          "samples": 599,
+          "position_sse": 2069.8834411112744,
+          "velocity_sse": 5.515533204352612,
+          "weak_position_sse": 215.82927635445344,
+          "weak_samples": 304,
+          "position_rmse_3d_m": 1.8589150088700832,
+          "velocity_rmse_3d_mps": 0.0959578128328301,
+          "position_rmse_weak_m": 0.8425940451072366,
+          "endpoint_error_3d_m": 2.5061380082287052
+        },
+        "raw": {
+          "samples": 599,
+          "position_sse": 291.91205164302914,
+          "velocity_sse": 0.6249852013047439,
+          "weak_position_sse": 39.910943609384155,
+          "weak_samples": 304,
+          "position_rmse_3d_m": 0.6980919041091126,
+          "velocity_rmse_3d_mps": 0.03230140818073836,
+          "position_rmse_weak_m": 0.36233409819540785,
+          "endpoint_error_3d_m": 0.9973802733515813
+        },
+        "weak": {
+          "samples": 599,
+          "position_sse": 79.38961750837679,
+          "velocity_sse": 0.44355164939026337,
+          "weak_position_sse": 39.90431114568101,
+          "weak_samples": 304,
+          "position_rmse_3d_m": 0.3640562100198971,
+          "velocity_rmse_3d_mps": 0.02721188883203045,
+          "position_rmse_weak_m": 0.362303990317891,
+          "endpoint_error_3d_m": 0.36670035660873834
+        }
+      }
+    },
+    {
+      "trajectory_id": "turn_mixed_validation_004",
+      "start_s": 4.359993697,
+      "end_s": 120.55999612900001,
+      "samples": 1163,
+      "metrics": {
+        "baseline": {
+          "samples": 1163,
+          "position_sse": 2902.915914081697,
+          "velocity_sse": 1.3883545522991274,
+          "weak_position_sse": 461.0872561835786,
+          "weak_samples": 584,
+          "position_rmse_3d_m": 1.5798918936430593,
+          "velocity_rmse_3d_mps": 0.03455097735767692,
+          "position_rmse_weak_m": 0.8885566796311233,
+          "endpoint_error_3d_m": 2.0415941912997058
+        },
+        "raw": {
+          "samples": 1163,
+          "position_sse": 1033.5182723279543,
+          "velocity_sse": 1.1647757518275756,
+          "weak_position_sse": 126.50116448033135,
+          "weak_samples": 584,
+          "position_rmse_3d_m": 0.9426906992042802,
+          "velocity_rmse_3d_mps": 0.03164690935517721,
+          "position_rmse_weak_m": 0.46541549503026436,
+          "endpoint_error_3d_m": 1.2326988763405295
+        },
+        "weak": {
+          "samples": 1163,
+          "position_sse": 987.9798573217051,
+          "velocity_sse": 1.1654089040095301,
+          "weak_position_sse": 126.44743022744834,
+          "weak_samples": 584,
+          "position_rmse_3d_m": 0.9216885404185459,
+          "velocity_rmse_3d_mps": 0.03165550954600107,
+          "position_rmse_weak_m": 0.46531663661132355,
+          "endpoint_error_3d_m": 1.207733445771987
+        }
+      }
+    },
+    {
+      "trajectory_id": "pillars_validation_001",
+      "start_s": 4.3400290020000005,
+      "end_s": 81.739993096,
+      "samples": 775,
+      "metrics": {
+        "baseline": {
+          "samples": 775,
+          "position_sse": 0.004996577270121206,
+          "velocity_sse": 0.0034202759520130274,
+          "weak_position_sse": 0.0,
+          "weak_samples": 0,
+          "position_rmse_3d_m": 0.0025391330169126135,
+          "velocity_rmse_3d_mps": 0.002100775878793365,
+          "position_rmse_weak_m": null,
+          "endpoint_error_3d_m": 0.0032609427604132013
+        },
+        "raw": {
+          "samples": 775,
+          "position_sse": 1.7983957711775271,
+          "velocity_sse": 0.005377703628649954,
+          "weak_position_sse": 0.0,
+          "weak_samples": 0,
+          "position_rmse_3d_m": 0.04817167915370121,
+          "velocity_rmse_3d_mps": 0.0026341929359985114,
+          "position_rmse_weak_m": null,
+          "endpoint_error_3d_m": 0.056217610551898715
+        },
+        "weak": {
+          "samples": 775,
+          "position_sse": 0.004996577270121206,
+          "velocity_sse": 0.0034202759520130274,
+          "weak_position_sse": 0.0,
+          "weak_samples": 0,
+          "position_rmse_3d_m": 0.0025391330169126135,
+          "velocity_rmse_3d_mps": 0.002100775878793365,
+          "position_rmse_weak_m": null,
+          "endpoint_error_3d_m": 0.0032609427604132013
+        }
+      }
+    },
+    {
+      "trajectory_id": "pillars_validation_002",
+      "start_s": 4.450018168000001,
+      "end_s": 67.64996814700001,
+      "samples": 633,
+      "metrics": {
+        "baseline": {
+          "samples": 633,
+          "position_sse": 0.04287272128268115,
+          "velocity_sse": 0.0033838100223016867,
+          "weak_position_sse": 0.0,
+          "weak_samples": 0,
+          "position_rmse_3d_m": 0.008229788424266147,
+          "velocity_rmse_3d_mps": 0.002312070812331424,
+          "position_rmse_weak_m": null,
+          "endpoint_error_3d_m": 0.010049199618596322
+        },
+        "raw": {
+          "samples": 633,
+          "position_sse": 68.13685486496786,
+          "velocity_sse": 0.12348211874879766,
+          "weak_position_sse": 0.0,
+          "weak_samples": 0,
+          "position_rmse_3d_m": 0.32808712398404155,
+          "velocity_rmse_3d_mps": 0.013966905068836548,
+          "position_rmse_weak_m": null,
+          "endpoint_error_3d_m": 0.4273274485376976
+        },
+        "weak": {
+          "samples": 633,
+          "position_sse": 0.04287272128268115,
+          "velocity_sse": 0.0033838100223016867,
+          "weak_position_sse": 0.0,
+          "weak_samples": 0,
+          "position_rmse_3d_m": 0.008229788424266147,
+          "velocity_rmse_3d_mps": 0.002312070812331424,
+          "position_rmse_weak_m": null,
+          "endpoint_error_3d_m": 0.010049199618596322
+        }
+      }
+    }
+  ],
+  "primary_mode": "weak",
+  "aggregation": "pooled endpoint SSE / endpoint count; mean trajectory endpoint norm",
+  "position_origin": "independent original baseline position at first valid window of each trajectory",
+  "max_integration_gap_s": 0.3,
+  "truth_role": "offline metrics only"
+}

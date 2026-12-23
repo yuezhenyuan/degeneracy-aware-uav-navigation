@@ -33,6 +33,8 @@ namespace ego_planner
     planner_manager_.reset(new EGOPlannerManager);
     planner_manager_->initPlanModules(nh, visualization_);
 
+    rebuild_pause_service_=nh.advertiseService("/planning/pause_rebuild",&EGOReplanFSM::rebuildPause,this);
+
     /* callback */
     exec_timer_ = nh.createTimer(ros::Duration(0.01), &EGOReplanFSM::execFSMCallback, this);
     safety_timer_ = nh.createTimer(ros::Duration(0.05), &EGOReplanFSM::checkCollisionCallback, this);
@@ -154,6 +156,22 @@ namespace ego_planner
     }
   }
 
+  bool EGOReplanFSM::rebuildPause(std_srvs::SetBool::Request& request,std_srvs::SetBool::Response& out)
+  {
+    if(!have_odom_){out.success=false;out.message="No estimated odometry";return true;}
+    if(request.data){
+      rebuild_paused_=true;
+      out.success=callEmergencyStop(odom_pos_);
+      out.message="Old trajectory replaced by existing emergency hold spline; FSM paused";
+    }else{
+      if(!have_target_){out.success=false;out.message="No preserved target";return true;}
+      bool ok=planner_manager_->planGlobalTraj(odom_pos_,odom_vel_,Eigen::Vector3d::Zero(),end_pt_,Eigen::Vector3d::Zero(),Eigen::Vector3d::Zero());
+      if(ok){have_new_target_=true;rebuild_paused_=false;changeFSMExecState(GEN_NEW_TRAJ,"MAP_REBUILT");}
+      out.success=ok;out.message="Resume from estimated state toward unchanged global target";
+    }
+    return true;
+  }
+
   void EGOReplanFSM::odometryCallback(const nav_msgs::OdometryConstPtr &msg)
   {
     odom_pos_(0) = msg->pose.pose.position.x;
@@ -203,6 +221,7 @@ namespace ego_planner
   void EGOReplanFSM::execFSMCallback(const ros::TimerEvent &e)
   {
 
+    if(rebuild_paused_)return;
     static int fsm_num = 0;
     fsm_num++;
     if (fsm_num == 100)
@@ -378,6 +397,7 @@ namespace ego_planner
 
   void EGOReplanFSM::checkCollisionCallback(const ros::TimerEvent &e)
   {
+    if(rebuild_paused_)return;
     LocalTrajData *info = &planner_manager_->local_data_;
     auto map = planner_manager_->grid_map_;
 
@@ -435,6 +455,14 @@ namespace ego_planner
 
       auto info = &planner_manager_->local_data_;
 
+      // Do not publish a curve whose later part crosses the ceiling or unknown.
+      // EGO's existing optimization only checks the nearest 2/3 of the curve.
+      for(double t=0;t<=info->duration_;t+=0.01){
+        if(!planner_manager_->grid_map_->recoverySafetyAllows(info->position_traj_.evaluateDeBoorT(t))){
+          ROS_WARN_THROTTLE(1.0,"Recovery safety rejected trajectory (ceiling or unobserved)");
+          return false;
+        }
+      }
       /* publish traj */
       ego_planner::Bspline bspline;
       bspline.order = 3;

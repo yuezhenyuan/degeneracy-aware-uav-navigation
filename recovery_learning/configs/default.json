@@ -1,0 +1,21 @@
+{
+  "d_model": 32,
+  "num_heads": 4,
+  "num_layers": 2,
+  "dropout": 0.1,
+  "history_hz": 10,
+  "history_max_seconds": 60,
+  "history_features": 39,
+  "recovery_features": 27,
+  "context_features": 5,
+  "trigger": "fixed20",
+  "weak_axis_max_change_degrees": 30,
+  "minimum_training_events": 20,
+  "minimum_validation_events": 5,
+  "epochs": 100,
+  "batch_size": 8,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "huber_delta_m": 1.0,
+  "seed": 7
+}

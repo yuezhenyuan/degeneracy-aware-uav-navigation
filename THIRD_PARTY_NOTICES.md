@@ -14,6 +14,8 @@
 
 ## 本地修改边界
 
+2026-12阶段更新继续保留以上上游许可和来源，不重新授权第三方代码。新增变更包括：FAST-LIO的导航协方差输出和扫描诊断接口；EGO局部地图恢复重建、制动／重新规划接口及虚拟顶面保护修复。具体实现分别见`src/FAST_LIO/include/navigation_covariance.hpp`、`src/ego-planner/src/planner/plan_env/src/recovery_map.cpp`及`plan_manage`中的接口接入。本项目没有将学习模型接入EGO优化器；这些接口修改不等于导航可靠性已验证。
+
 - FAST-LIO：新增 `include/degeneracy/geometry.hpp`、`filter.hpp` 和集中测试；接入方向门控、可靠平面筛选、实验性参数限制、状态审计；调整滤波更新/重置与 IMU 初始化等集成代码。
 - EGO：目标高度输入适配（默认保留原行为）、可视化配色/接口、正常动力学 IMU 比力输出和首次命令前静止初始化，以及工具包构建兼容修改。优化算法未为本次整理重写。
 - MARSIM：根 `CATKIN_IGNORE`，避免与 EGO 重复工具包；所需 CPU 渲染器由 `lidar_nav_sim` 编译。

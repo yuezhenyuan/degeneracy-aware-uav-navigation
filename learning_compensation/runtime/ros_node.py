@@ -8,9 +8,12 @@ from ..data.features import build_window
 from ..data.recording import fingerprint
 from ..data.ros_messages import audit_values, imu_row, odom_row, state_row
 from .predictor import Predictor
+from .direction import restrict_body_residual
 
 
-def run(checkpoint, config_path, workspace, device='cpu'):
+def run(checkpoint, config_path, workspace, device='cpu', compensation_mode='raw'):
+    if compensation_mode not in ('raw', 'weak'):
+        raise ValueError('Unknown compensation mode')
     import rospy
     from sensor_msgs.msg import Imu
     from nav_msgs.msg import Odometry
@@ -96,7 +99,10 @@ def run(checkpoint, config_path, workspace, device='cpu'):
                 start = time.perf_counter()
                 x, rotation = build_window(it, np.array([v for _, v in imu_history]), st,
                                            np.array([v for _, v in states]), (stamp - origin) * 1e-9, c['window'])
-                delta = rotation @ predictor.predict(x[None])[0]
+                residual_body = predictor.predict(x[None])[0]
+                if compensation_mode == 'weak':
+                    residual_body = restrict_body_residual(residual_body, x[-1])
+                delta = rotation @ residual_body
                 # Reject implausible output rather than silently clipping it.
                 if np.linalg.norm(delta) > c['runtime']['max_residual_mps']:
                     raise ValueError('Residual exceeds configured output bound')
@@ -107,7 +113,7 @@ def run(checkpoint, config_path, workspace, device='cpu'):
                 msg.twist.linear.x, msg.twist.linear.y, msg.twist.linear.z = map(float, velocity)
                 pub.publish(msg)
                 import json
-                latency.publish(json.dumps({'stamp_ns': stamp, 'feature_and_inference_ms': 1000 * (time.perf_counter() - start)}))
+                latency.publish(json.dumps({'stamp_ns': stamp, 'compensation_mode': compensation_mode, 'feature_and_inference_ms': 1000 * (time.perf_counter() - start)}))
                 latest['published'] = stamp
             except (ValueError, FloatingPointError) as error:
                 rospy.logwarn_throttle(2, 'Learning output withheld: %s', str(error))

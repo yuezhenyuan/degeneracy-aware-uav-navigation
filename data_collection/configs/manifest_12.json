@@ -1,0 +1,1016 @@
+{
+  "schema_version": 1,
+  "plan_id": "localization_collection_v1",
+  "settings_hash": "32685080edebe0ec30ce7d70a11c0e29dac7e3f5b5497ab8a90ecf5d6e846bce",
+  "master_manifest_hash": "17e85bc3cf90ba2c2d018f01161a0cf2d470acfc84e82bab428f1919ba95b204",
+  "runs": [
+    {
+      "run_id": "smooth_train_001",
+      "split": "train",
+      "scene": {
+        "length": 120,
+        "width": 6,
+        "height": 4,
+        "spacing": 4,
+        "lidar_range_m": 15,
+        "body_radius_m": 0.33,
+        "kind": "smooth",
+        "pillars": false,
+        "pillar_start": 1000000000.0,
+        "pillar_end": 1000000000.0
+      },
+      "motion": {
+        "speed_tier": "low",
+        "speed_mps": 0.35,
+        "process": "constant",
+        "distance_m": 29.909863433278787,
+        "heading_degrees": 0,
+        "initial_lateral_m": 0.33783981038984867,
+        "initial_height_m": 1.3284356608460026,
+        "dwell_s": 2,
+        "post_dwell_s": 5,
+        "segments": [
+          {
+            "duration_s": 6.565,
+            "v0_mps": 0,
+            "v1_mps": 0.35
+          },
+          {
+            "duration_s": 78.89175266651083,
+            "v0_mps": 0.35,
+            "v1_mps": 0.35
+          },
+          {
+            "duration_s": 6.565,
+            "v0_mps": 0.35,
+            "v1_mps": 0
+          }
+        ],
+        "duration_s": 92.02175266651082,
+        "yaw": {
+          "degrees": 0.0,
+          "start_s": 5.0,
+          "duration_s": 16.27844184620887
+        },
+        "weak_duration_tier": "short",
+        "weak_duration_target_s": null
+      },
+      "noise": {
+        "acc_sigma": 0,
+        "gyro_sigma": 0,
+        "acc_rw": 0,
+        "gyro_rw": 0,
+        "acc_bias": [
+          -0.0,
+          0.0,
+          -0.0
+        ],
+        "gyro_bias": [
+          -0.0,
+          0.0,
+          -0.0
+        ],
+        "profile": "ideal",
+        "seed": 1650272318,
+        "bias_seed": 1649695228
+      },
+      "motion_seed": 617906388,
+      "group_id": "770e911751aa4e4e18b71eb0e44325bfa4afd1c756730e11e336698b4b65fe91",
+      "config_hash": "bd835e0c16ed56e08cf95d136f7a3ec360f46e603e9b37bbc74cd6b88c9ee0d9"
+    },
+    {
+      "run_id": "smooth_validation_001",
+      "split": "validation",
+      "scene": {
+        "length": 120,
+        "width": 6,
+        "height": 4,
+        "spacing": 4,
+        "lidar_range_m": 15,
+        "body_radius_m": 0.33,
+        "kind": "smooth",
+        "pillars": false,
+        "pillar_start": 1000000000.0,
+        "pillar_end": 1000000000.0
+      },
+      "motion": {
+        "speed_tier": "medium",
+        "speed_mps": 0.6,
+        "process": "accelerate_cruise",
+        "distance_m": 36.94223206023836,
+        "heading_degrees": 30,
+        "initial_lateral_m": -0.12837665458862782,
+        "initial_height_m": 1.2785526332625754,
+        "dwell_s": 2,
+        "post_dwell_s": 5,
+        "segments": [
+          {
+            "duration_s": 5.625,
+            "v0_mps": 0,
+            "v1_mps": 0.3
+          },
+          {
+            "duration_s": 3,
+            "v0_mps": 0.3,
+            "v1_mps": 0.3
+          },
+          {
+            "duration_s": 5.625,
+            "v0_mps": 0.3,
+            "v1_mps": 0.6
+          },
+          {
+            "duration_s": 48.82038676706394,
+            "v0_mps": 0.6,
+            "v1_mps": 0.6
+          },
+          {
+            "duration_s": 11.25,
+            "v0_mps": 0.6,
+            "v1_mps": 0
+          }
+        ],
+        "duration_s": 74.32038676706394,
+        "yaw": {
+          "degrees": 0.0,
+          "start_s": 5.0,
+          "duration_s": 16.59044930213903
+        },
+        "weak_duration_tier": "long",
+        "weak_duration_target_s": null
+      },
+      "noise": {
+        "acc_sigma": 0.02,
+        "gyro_sigma": 0.0005,
+        "acc_rw": 0.0002,
+        "gyro_rw": 1e-05,
+        "acc_bias": [
+          -0.010023496978985757,
+          0.01289955494616761,
+          -0.01063226440220122
+        ],
+        "gyro_bias": [
+          -0.0005045317689047096,
+          0.0005472090076763067,
+          -0.000366982560250985
+        ],
+        "profile": "current",
+        "seed": 1987863713,
+        "bias_seed": 1501027708
+      },
+      "motion_seed": 842503002,
+      "group_id": "cf23ceb7cdd77d0ae9308ad379942db98a00588d00bed8df670d789cb74f7e7d",
+      "config_hash": "e5fd72afe69eac48c5f04f2f1b83e0a7f6f27aebb1e2d6fcdaca17acc612de12"
+    },
+    {
+      "run_id": "smooth_test_001",
+      "split": "test",
+      "scene": {
+        "length": 120,
+        "width": 6,
+        "height": 4,
+        "spacing": 4,
+        "lidar_range_m": 15,
+        "body_radius_m": 0.33,
+        "kind": "smooth",
+        "pillars": false,
+        "pillar_start": 1000000000.0,
+        "pillar_end": 1000000000.0
+      },
+      "motion": {
+        "speed_tier": "high",
+        "speed_mps": 0.85,
+        "process": "piecewise",
+        "distance_m": 31.41941931986705,
+        "heading_degrees": 22.5,
+        "initial_lateral_m": 0.09252090247883449,
+        "initial_height_m": 1.6588182239766902,
+        "dwell_s": 2,
+        "post_dwell_s": 5,
+        "segments": [
+          {
+            "duration_s": 15.94,
+            "v0_mps": 0,
+            "v1_mps": 0.85
+          },
+          {
+            "duration_s": 4,
+            "v0_mps": 0.85,
+            "v1_mps": 0.85
+          },
+          {
+            "duration_s": 7.175,
+            "v0_mps": 0.85,
+            "v1_mps": 0.4675
+          },
+          {
+            "duration_s": 5,
+            "v0_mps": 0.4675,
+            "v1_mps": 0.4675
+          },
+          {
+            "duration_s": 4.785,
+            "v0_mps": 0.4675,
+            "v1_mps": 0.7224999999999999
+          },
+          {
+            "duration_s": 8.911938505006296,
+            "v0_mps": 0.7224999999999999,
+            "v1_mps": 0.7224999999999999
+          },
+          {
+            "duration_s": 13.55,
+            "v0_mps": 0.7224999999999999,
+            "v1_mps": 0
+          }
+        ],
+        "duration_s": 59.36193850500629,
+        "yaw": {
+          "degrees": 0.0,
+          "start_s": 5.0,
+          "duration_s": 18.821509577367532
+        },
+        "weak_duration_tier": "medium",
+        "weak_duration_target_s": null
+      },
+      "noise": {
+        "acc_sigma": 0.02,
+        "gyro_sigma": 0.0005,
+        "acc_rw": 0.0002,
+        "gyro_rw": 1e-05,
+        "acc_bias": [
+          -0.0071083431091298575,
+          0.007874094303626275,
+          -0.01198666298764673
+        ],
+        "gyro_bias": [
+          -0.00043618015823410625,
+          0.00040472828449726985,
+          -0.0004481005387013266
+        ],
+        "profile": "current",
+        "seed": 1667141502,
+        "bias_seed": 349655847
+      },
+      "motion_seed": 826797771,
+      "group_id": "3593799d78a6cfe2c4e216af09589d1011ba067a74ad7c9dfa9962c642aad766",
+      "config_hash": "cc74d563b98114db45ca7da8a43fe439b25e47c512e3667ac1faba9214cac7f4"
+    },
+    {
+      "run_id": "mixed_train_001",
+      "split": "train",
+      "scene": {
+        "length": 120,
+        "width": 6,
+        "height": 4,
+        "spacing": 4,
+        "lidar_range_m": 15,
+        "body_radius_m": 0.33,
+        "kind": "mixed",
+        "pillars": true,
+        "pillar_start": 16.505713156734238,
+        "pillar_end": 1000000000.0
+      },
+      "motion": {
+        "speed_tier": "medium",
+        "speed_mps": 0.6,
+        "process": "constant",
+        "distance_m": 28.542254965912303,
+        "heading_degrees": 0,
+        "initial_lateral_m": -0.2645982220920774,
+        "initial_height_m": 1.3680583044547179,
+        "dwell_s": 2,
+        "post_dwell_s": 5,
+        "segments": [
+          {
+            "duration_s": 11.25,
+            "v0_mps": 0,
+            "v1_mps": 0.6
+          },
+          {
+            "duration_s": 36.32042494318717,
+            "v0_mps": 0.6,
+            "v1_mps": 0.6
+          },
+          {
+            "duration_s": 11.25,
+            "v0_mps": 0.6,
+            "v1_mps": 0
+          }
+        ],
+        "duration_s": 58.82042494318717,
+        "yaw": {
+          "degrees": 0.0,
+          "start_s": 5.0,
+          "duration_s": 18.65896984467453
+        },
+        "weak_duration_tier": "short",
+        "weak_duration_target_s": 8
+      },
+      "noise": {
+        "acc_sigma": 0.02,
+        "gyro_sigma": 0.0005,
+        "acc_rw": 0.0002,
+        "gyro_rw": 1e-05,
+        "acc_bias": [
+          -0.00895774748311802,
+          0.009521474532351571,
+          -0.012434090691316204
+        ],
+        "gyro_bias": [
+          -0.0006250034836086382,
+          0.0003181200516194704,
+          -0.0005896916455448823
+        ],
+        "profile": "current",
+        "seed": 987365205,
+        "bias_seed": 1362776659
+      },
+      "motion_seed": 2049009724,
+      "group_id": "e08c4c6627014065d2d3234bfe147b367c01bac305c594325ea7fb6c5f41bc62",
+      "config_hash": "d4fbf01f2495f32ebee088962065efe6cbd11f9a281d2ae63f3c5ebb82a910ab"
+    },
+    {
+      "run_id": "mixed_validation_001",
+      "split": "validation",
+      "scene": {
+        "length": 120,
+        "width": 6,
+        "height": 4,
+        "spacing": 4,
+        "lidar_range_m": 15,
+        "body_radius_m": 0.33,
+        "kind": "mixed",
+        "pillars": true,
+        "pillar_start": 23.9505,
+        "pillar_end": 1000000000.0
+      },
+      "motion": {
+        "speed_tier": "high",
+        "speed_mps": 0.85,
+        "process": "accelerate_cruise",
+        "distance_m": 35.16946415614449,
+        "heading_degrees": 30,
+        "initial_lateral_m": -0.20595611826732896,
+        "initial_height_m": 1.4598279720230307,
+        "dwell_s": 2,
+        "post_dwell_s": 5,
+        "segments": [
+          {
+            "duration_s": 7.97,
+            "v0_mps": 0,
+            "v1_mps": 0.425
+          },
+          {
+            "duration_s": 3,
+            "v0_mps": 0.425,
+            "v1_mps": 0.425
+          },
+          {
+            "duration_s": 7.97,
+            "v0_mps": 0.425,
+            "v1_mps": 0.85
+          },
+          {
+            "duration_s": 23.935840183699405,
+            "v0_mps": 0.85,
+            "v1_mps": 0.85
+          },
+          {
+            "duration_s": 15.94,
+            "v0_mps": 0.85,
+            "v1_mps": 0
+          }
+        ],
+        "duration_s": 58.8158401836994,
+        "yaw": {
+          "degrees": 0.0,
+          "start_s": 5.0,
+          "duration_s": 17.1357865615362
+        },
+        "weak_duration_tier": "long",
+        "weak_duration_target_s": 20
+      },
+      "noise": {
+        "acc_sigma": 0.01,
+        "gyro_sigma": 0.00025,
+        "acc_rw": 0.0001,
+        "gyro_rw": 5e-06,
+        "acc_bias": [
+          0.004415246917507125,
+          -0.0034778455999333996,
+          0.007918421239525603
+        ],
+        "gyro_bias": [
+          0.0001507016780012518,
+          -0.0003334229153988347,
+          0.00020943325440883127
+        ],
+        "profile": "low",
+        "seed": 1753912213,
+        "bias_seed": 583485065
+      },
+      "motion_seed": 862936096,
+      "group_id": "d5c6c74ef00d6db78775c5941537eedf5e0d5a30590502c3c060cc924ff467a8",
+      "config_hash": "dddf8088bc31ed4e984dee907f68f3644197ca4655ff1c45fd5ffb5b21dd811b"
+    },
+    {
+      "run_id": "mixed_test_001",
+      "split": "test",
+      "scene": {
+        "length": 120,
+        "width": 6,
+        "height": 4,
+        "spacing": 4,
+        "lidar_range_m": 15,
+        "body_radius_m": 0.33,
+        "kind": "mixed",
+        "pillars": true,
+        "pillar_start": 18.44281875,
+        "pillar_end": 1000000000.0
+      },
+      "motion": {
+        "speed_tier": "low",
+        "speed_mps": 0.35,
+        "process": "piecewise",
+        "distance_m": 31.242216208360375,
+        "heading_degrees": 22.5,
+        "initial_lateral_m": -0.32418272530061143,
+        "initial_height_m": 1.3356681802865649,
+        "dwell_s": 2,
+        "post_dwell_s": 5,
+        "segments": [
+          {
+            "duration_s": 6.565,
+            "v0_mps": 0,
+            "v1_mps": 0.35
+          },
+          {
+            "duration_s": 4,
+            "v0_mps": 0.35,
+            "v1_mps": 0.35
+          },
+          {
+            "duration_s": 2.955,
+            "v0_mps": 0.35,
+            "v1_mps": 0.1925
+          },
+          {
+            "duration_s": 5,
+            "v0_mps": 0.1925,
+            "v1_mps": 0.1925
+          },
+          {
+            "duration_s": 1.97,
+            "v0_mps": 0.1925,
+            "v1_mps": 0.2975
+          },
+          {
+            "duration_s": 86.10629397768194,
+            "v0_mps": 0.2975,
+            "v1_mps": 0.2975
+          },
+          {
+            "duration_s": 5.58,
+            "v0_mps": 0.2975,
+            "v1_mps": 0
+          }
+        ],
+        "duration_s": 112.17629397768194,
+        "yaw": {
+          "degrees": 0.0,
+          "start_s": 5.0,
+          "duration_s": 20.423078633265767
+        },
+        "weak_duration_tier": "medium",
+        "weak_duration_target_s": 14
+      },
+      "noise": {
+        "acc_sigma": 0.02,
+        "gyro_sigma": 0.0005,
+        "acc_rw": 0.0002,
+        "gyro_rw": 1e-05,
+        "acc_bias": [
+          0.008953408918046066,
+          -0.005074405416389594,
+          0.012301674452724863
+        ],
+        "gyro_bias": [
+          0.000351896881997131,
+          -0.00032510834378226324,
+          0.00040737999023902216
+        ],
+        "profile": "current",
+        "seed": 1527942541,
+        "bias_seed": 1260857493
+      },
+      "motion_seed": 1599177499,
+      "group_id": "329804b571b3c4ab6d1ff5caa26f076f4f892dd5064f2509d8c5e4d85432fbb9",
+      "config_hash": "56ff2a0ff89e0fff22e09f64d09ca39101f4af58e0a91b6f3cdfac5fd05bee6f"
+    },
+    {
+      "run_id": "turn_mixed_train_001",
+      "split": "train",
+      "scene": {
+        "length": 120,
+        "width": 6,
+        "height": 4,
+        "spacing": 4,
+        "lidar_range_m": 15,
+        "body_radius_m": 0.33,
+        "kind": "turn_mixed",
+        "pillars": true,
+        "pillar_start": 16.07131061772979,
+        "pillar_end": 1000000000.0
+      },
+      "motion": {
+        "speed_tier": "high",
+        "speed_mps": 0.85,
+        "process": "constant",
+        "distance_m": 29.47592414271483,
+        "heading_degrees": 0,
+        "initial_lateral_m": -0.2777197957021627,
+        "initial_height_m": 1.6997036634735212,
+        "dwell_s": 2,
+        "post_dwell_s": 5,
+        "segments": [
+          {
+            "duration_s": 15.94,
+            "v0_mps": 0,
+            "v1_mps": 0.85
+          },
+          {
+            "duration_s": 18.737557814958627,
+            "v0_mps": 0.85,
+            "v1_mps": 0.85
+          },
+          {
+            "duration_s": 15.94,
+            "v0_mps": 0.85,
+            "v1_mps": 0
+          }
+        ],
+        "duration_s": 50.61755781495862,
+        "yaw": {
+          "degrees": 23.36975609759326,
+          "start_s": 5.0,
+          "duration_s": 17.96453908843452
+        },
+        "weak_duration_tier": "short",
+        "weak_duration_target_s": 8
+      },
+      "noise": {
+        "acc_sigma": 0.04,
+        "gyro_sigma": 0.001,
+        "acc_rw": 0.0004,
+        "gyro_rw": 2e-05,
+        "acc_bias": [
+          0.011166724914280701,
+          -0.014782986747950262,
+          0.02249415693601059
+        ],
+        "gyro_bias": [
+          0.0011240165481837278,
+          -0.000747781761321175,
+          0.0011569326014600487
+        ],
+        "profile": "high",
+        "seed": 1444256586,
+        "bias_seed": 84060252
+      },
+      "motion_seed": 130472472,
+      "group_id": "fa857a546c3e52341548ad050cd364151235d06441075ad52c25904f774dcfc2",
+      "config_hash": "8475388013acc21b0ef278eb23196425d196951fc40e141ddca2c0f77ade9053"
+    },
+    {
+      "run_id": "turn_mixed_validation_001",
+      "split": "validation",
+      "scene": {
+        "length": 120,
+        "width": 6,
+        "height": 4,
+        "spacing": 4,
+        "lidar_range_m": 15,
+        "body_radius_m": 0.33,
+        "kind": "turn_mixed",
+        "pillars": true,
+        "pillar_start": 20.32525,
+        "pillar_end": 1000000000.0
+      },
+      "motion": {
+        "speed_tier": "low",
+        "speed_mps": 0.35,
+        "process": "accelerate_cruise",
+        "distance_m": 35.731618569902054,
+        "heading_degrees": 30,
+        "initial_lateral_m": 0.3147424080417327,
+        "initial_height_m": 1.7432778490917415,
+        "dwell_s": 2,
+        "post_dwell_s": 5,
+        "segments": [
+          {
+            "duration_s": 3.285,
+            "v0_mps": 0,
+            "v1_mps": 0.175
+          },
+          {
+            "duration_s": 3,
+            "v0_mps": 0.175,
+            "v1_mps": 0.175
+          },
+          {
+            "duration_s": 3.285,
+            "v0_mps": 0.175,
+            "v1_mps": 0.35
+          },
+          {
+            "duration_s": 94.02283877114873,
+            "v0_mps": 0.35,
+            "v1_mps": 0.35
+          },
+          {
+            "duration_s": 6.565,
+            "v0_mps": 0.35,
+            "v1_mps": 0
+          }
+        ],
+        "duration_s": 110.15783877114873,
+        "yaw": {
+          "degrees": -18.933570603930793,
+          "start_s": 5.0,
+          "duration_s": 21.288523154671346
+        },
+        "weak_duration_tier": "long",
+        "weak_duration_target_s": 20
+      },
+      "noise": {
+        "acc_sigma": 0.01,
+        "gyro_sigma": 0.00025,
+        "acc_rw": 0.0001,
+        "gyro_rw": 5e-06,
+        "acc_bias": [
+          -0.0034438356277848637,
+          0.0037234093566474048,
+          -0.005047120007209893
+        ],
+        "gyro_bias": [
+          -0.0003972434000886839,
+          0.00019725053833471185,
+          -0.00027220595104775024
+        ],
+        "profile": "low",
+        "seed": 2133853559,
+        "bias_seed": 785137451
+      },
+      "motion_seed": 1574257937,
+      "group_id": "eed4740e8839f7bd3997013061fb5adb69f957f8e8b432cc75acede1b0498ef2",
+      "config_hash": "76ec542610856acc852503db08b91125a213db0ae616bbc90c03d1133f5064b7"
+    },
+    {
+      "run_id": "turn_mixed_test_001",
+      "split": "test",
+      "scene": {
+        "length": 120,
+        "width": 6,
+        "height": 4,
+        "spacing": 4,
+        "lidar_range_m": 15,
+        "body_radius_m": 0.33,
+        "kind": "turn_mixed",
+        "pillars": true,
+        "pillar_start": 20.025,
+        "pillar_end": 1000000000.0
+      },
+      "motion": {
+        "speed_tier": "medium",
+        "speed_mps": 0.6,
+        "process": "piecewise",
+        "distance_m": 31.623634181066585,
+        "heading_degrees": 22.5,
+        "initial_lateral_m": -0.28142066742892974,
+        "initial_height_m": 1.5542546157348942,
+        "dwell_s": 2,
+        "post_dwell_s": 5,
+        "segments": [
+          {
+            "duration_s": 11.25,
+            "v0_mps": 0,
+            "v1_mps": 0.6
+          },
+          {
+            "duration_s": 4,
+            "v0_mps": 0.6,
+            "v1_mps": 0.6
+          },
+          {
+            "duration_s": 5.065,
+            "v0_mps": 0.6,
+            "v1_mps": 0.33
+          },
+          {
+            "duration_s": 5,
+            "v0_mps": 0.33,
+            "v1_mps": 0.33
+          },
+          {
+            "duration_s": 3.375,
+            "v0_mps": 0.33,
+            "v1_mps": 0.51
+          },
+          {
+            "duration_s": 35.26830231581683,
+            "v0_mps": 0.51,
+            "v1_mps": 0.51
+          },
+          {
+            "duration_s": 9.565,
+            "v0_mps": 0.51,
+            "v1_mps": 0
+          }
+        ],
+        "duration_s": 73.52330231581684,
+        "yaw": {
+          "degrees": -22.64572560830459,
+          "start_s": 5.0,
+          "duration_s": 22.675199266548095
+        },
+        "weak_duration_tier": "medium",
+        "weak_duration_target_s": 14
+      },
+      "noise": {
+        "acc_sigma": 0.04,
+        "gyro_sigma": 0.001,
+        "acc_rw": 0.0004,
+        "gyro_rw": 2e-05,
+        "acc_bias": [
+          -0.029448491516451458,
+          0.016908258029310147,
+          -0.022538888506347554
+        ],
+        "gyro_bias": [
+          -0.0014276253819993816,
+          0.001460467103529141,
+          -0.0007556609228187707
+        ],
+        "profile": "high",
+        "seed": 1106552125,
+        "bias_seed": 1908629552
+      },
+      "motion_seed": 800027515,
+      "group_id": "30829187d0a3679f5c1dadb9ef78968293bb67fe1a3c4d44b6f0850af6baa72f",
+      "config_hash": "0f1915eb134ec96d43a79c01f6150d481e21f45a725493c5747ba2ee2a5469be"
+    },
+    {
+      "run_id": "pillars_train_001",
+      "split": "train",
+      "scene": {
+        "length": 120,
+        "width": 6,
+        "height": 4,
+        "spacing": 4,
+        "lidar_range_m": 15,
+        "body_radius_m": 0.33,
+        "kind": "pillars",
+        "pillars": true,
+        "pillar_start": -1000000000.0,
+        "pillar_end": 1000000000.0
+      },
+      "motion": {
+        "speed_tier": "low",
+        "speed_mps": 0.35,
+        "process": "constant",
+        "distance_m": 28.155962019725482,
+        "heading_degrees": 0,
+        "initial_lateral_m": 0.21651567316670828,
+        "initial_height_m": 1.4113625765176856,
+        "dwell_s": 2,
+        "post_dwell_s": 5,
+        "segments": [
+          {
+            "duration_s": 6.565,
+            "v0_mps": 0,
+            "v1_mps": 0.35
+          },
+          {
+            "duration_s": 73.88060577064424,
+            "v0_mps": 0.35,
+            "v1_mps": 0.35
+          },
+          {
+            "duration_s": 6.565,
+            "v0_mps": 0.35,
+            "v1_mps": 0
+          }
+        ],
+        "duration_s": 87.01060577064423,
+        "yaw": {
+          "degrees": 0.0,
+          "start_s": 5.0,
+          "duration_s": 22.185981085271624
+        },
+        "weak_duration_tier": "none",
+        "weak_duration_target_s": null
+      },
+      "noise": {
+        "acc_sigma": 0.02,
+        "gyro_sigma": 0.0005,
+        "acc_rw": 0.0002,
+        "gyro_rw": 1e-05,
+        "acc_bias": [
+          -0.007740680824192268,
+          0.01130131786881327,
+          -0.013249178050289707
+        ],
+        "gyro_bias": [
+          -0.0007234921770950305,
+          0.0005798813240173904,
+          -0.0007424017302702816
+        ],
+        "profile": "current",
+        "seed": 1973508946,
+        "bias_seed": 1797284836
+      },
+      "motion_seed": 1599778501,
+      "group_id": "166b553075c887f4ef90b490ad8fd1e8089d0fc33450b1efbf72ae51dfeace77",
+      "config_hash": "82ec42ab677419495b0dbf9f921aa2ddb2f210f4f2094ffcc207865973ea7541"
+    },
+    {
+      "run_id": "pillars_validation_001",
+      "split": "validation",
+      "scene": {
+        "length": 120,
+        "width": 6,
+        "height": 4,
+        "spacing": 4,
+        "lidar_range_m": 15,
+        "body_radius_m": 0.33,
+        "kind": "pillars",
+        "pillars": true,
+        "pillar_start": -1000000000.0,
+        "pillar_end": 1000000000.0
+      },
+      "motion": {
+        "speed_tier": "medium",
+        "speed_mps": 0.6,
+        "process": "accelerate_cruise",
+        "distance_m": 35.37082466654909,
+        "heading_degrees": 30,
+        "initial_lateral_m": 0.16065977580038127,
+        "initial_height_m": 1.5481830466732696,
+        "dwell_s": 2,
+        "post_dwell_s": 5,
+        "segments": [
+          {
+            "duration_s": 5.625,
+            "v0_mps": 0,
+            "v1_mps": 0.3
+          },
+          {
+            "duration_s": 3,
+            "v0_mps": 0.3,
+            "v1_mps": 0.3
+          },
+          {
+            "duration_s": 5.625,
+            "v0_mps": 0.3,
+            "v1_mps": 0.6
+          },
+          {
+            "duration_s": 46.201374444248486,
+            "v0_mps": 0.6,
+            "v1_mps": 0.6
+          },
+          {
+            "duration_s": 11.25,
+            "v0_mps": 0.6,
+            "v1_mps": 0
+          }
+        ],
+        "duration_s": 71.70137444424849,
+        "yaw": {
+          "degrees": 0.0,
+          "start_s": 5.0,
+          "duration_s": 18.587159904391857
+        },
+        "weak_duration_tier": "none",
+        "weak_duration_target_s": null
+      },
+      "noise": {
+        "acc_sigma": 0.01,
+        "gyro_sigma": 0.00025,
+        "acc_rw": 0.0001,
+        "gyro_rw": 5e-06,
+        "acc_bias": [
+          -0.003584896204350361,
+          0.005363965277074794,
+          -0.004468395108778634
+        ],
+        "gyro_bias": [
+          -0.00021590750366519136,
+          0.00028371987114839527,
+          -0.0002883578864138771
+        ],
+        "profile": "low",
+        "seed": 593118939,
+        "bias_seed": 1881830873
+      },
+      "motion_seed": 991397715,
+      "group_id": "038fa3f5ee1e6396a7f7da63f72720cf8fa68b151ffd7e9023ab7fe3423c38d7",
+      "config_hash": "a14646a3c3c413b3967bd6f54069c7a1e374b4b36819d23ffa190883b721870c"
+    },
+    {
+      "run_id": "pillars_test_001",
+      "split": "test",
+      "scene": {
+        "length": 120,
+        "width": 6,
+        "height": 4,
+        "spacing": 4,
+        "lidar_range_m": 15,
+        "body_radius_m": 0.33,
+        "kind": "pillars",
+        "pillars": true,
+        "pillar_start": -1000000000.0,
+        "pillar_end": 1000000000.0
+      },
+      "motion": {
+        "speed_tier": "high",
+        "speed_mps": 0.85,
+        "process": "piecewise",
+        "distance_m": 32.37888389444668,
+        "heading_degrees": 22.5,
+        "initial_lateral_m": 0.20309301620019005,
+        "initial_height_m": 1.311900639883194,
+        "dwell_s": 2,
+        "post_dwell_s": 5,
+        "segments": [
+          {
+            "duration_s": 15.94,
+            "v0_mps": 0,
+            "v1_mps": 0.85
+          },
+          {
+            "duration_s": 4,
+            "v0_mps": 0.85,
+            "v1_mps": 0.85
+          },
+          {
+            "duration_s": 7.175,
+            "v0_mps": 0.85,
+            "v1_mps": 0.4675
+          },
+          {
+            "duration_s": 5,
+            "v0_mps": 0.4675,
+            "v1_mps": 0.4675
+          },
+          {
+            "duration_s": 4.785,
+            "v0_mps": 0.4675,
+            "v1_mps": 0.7224999999999999
+          },
+          {
+            "duration_s": 10.2399171549435,
+            "v0_mps": 0.7224999999999999,
+            "v1_mps": 0.7224999999999999
+          },
+          {
+            "duration_s": 13.55,
+            "v0_mps": 0.7224999999999999,
+            "v1_mps": 0
+          }
+        ],
+        "duration_s": 60.68991715494349,
+        "yaw": {
+          "degrees": 0.0,
+          "start_s": 5.0,
+          "duration_s": 19.984613174961037
+        },
+        "weak_duration_tier": "none",
+        "weak_duration_target_s": null
+      },
+      "noise": {
+        "acc_sigma": 0.01,
+        "gyro_sigma": 0.00025,
+        "acc_rw": 0.0001,
+        "gyro_rw": 5e-06,
+        "acc_bias": [
+          -0.004372698562970353,
+          0.005523286643591967,
+          -0.007432596042533632
+        ],
+        "gyro_bias": [
+          -0.0001796201541488538,
+          0.0002793431505509078,
+          -0.00019096014478207148
+        ],
+        "profile": "low",
+        "seed": 1617870233,
+        "bias_seed": 831887435
+      },
+      "motion_seed": 351480546,
+      "group_id": "4d5377dab977c17d80075a2eb0c5567fb87088309afebd9936e30ebc7e3c9155",
+      "config_hash": "4783f071ddfb28abbc12a041753d5d2d45718ad73b6fb8124675f70838812a46"
+    }
+  ]
+}

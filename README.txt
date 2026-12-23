@@ -389,3 +389,47 @@ C：准确里程计 + 用准确位姿注册实际15m雷达扫描；不提供完�
 B/C明确使用仿真真值作为诊断输入，不能作为可部署的定位修复或真实导航成功证明。
 C只变换本次扫描已经收到的回波，保留雷达量程、遮挡和时间戳；FAST-LIO本身仍不读取真值。
 输入参数、实际订阅图、二进制哈希、完整飞行CSV、状态bag及对比图均保留在新目录。
+
+11. 定位—规划协同基础（2026-12-17）
+
+新增独立入口，保持历史normal/transition入口；不启用学习补偿，不改EGO算法或参数：
+  ./nav.sh collaboration
+  ./nav.sh collaboration scene_variant:=structured
+  ./nav.sh collaboration auto_start:=true rviz:=false
+  ./nav.sh collaboration imu_profile:=noisy_bias imu_seed:=7
+  ./nav.sh collaboration-experiment --output ~/nav_ws/runs/my_collaboration_pair
+
+最后一条串行运行结构丰富正常对照、40m光滑通道，共用起终点/出口错位立柱。
+输出目录必须是新目录，独立ROS master默认11571/11572，只停止本程序的进程。
+当前实际执行的实验见 runs/collaboration_20261217_001/RESULTS.txt。
+传感器/噪声复用既有模型；首轮配对使用ideal以隔离几何因素，未宣称带噪声鲁棒性。
+当前是真实控制驱动的SO3动力学仿真，未迁移Gazebo；碰撞是几何检测，不含接触力响应。
+
+模块：
+  config/collaboration.yaml：独立场景；墙面/扫描/碰撞复用transition_geometry.py。
+  launch/collaboration.launch：复用normal.launch、现有任务和传感器生成器。
+  msg/LocalizationStatus.msg：统一定位状态和退化信息。
+  scripts/collaboration/status_bridge.py：精确时间戳配对Odometry/update_audit，无真值输入。
+  scripts/collaboration/recorder.py：纯记录节点，真值不反馈给定位/规划/控制。
+  scripts/collaboration/run_experiments.py：自动任务、录包关闭、图表和指标。
+  tests/test_collaboration_interfaces.py：状态/协方差/偏置/场景连通性测试。
+
+/localization/status按扫描时间戳提供：可靠方向矩阵(camera_init)、三方向增益、
+特征值/比值、几何有效性、正常/退化/恢复/无效状态、位置协方差、偏置及重力估计。
+矩阵是可靠方向更新矩阵，不是弱方向矩阵，0表示该方向不可靠，1表示完全更新。
+它预留给后续各向异性安全距离/风险代价；本阶段EGO仍使用原固定膨胀距离。
+
+修正FAST-LIO位置/姿态协方差索引，并将右扰动姿态协方差转换到世界固定轴约定。
+新入口的高频预测用定位器估计偏置/重力；旧normal入口默认保持原预测模式。
+/localization/status的协方差属于原始扫描后验；/lio/odom仍沿用最近扫描协方差，
+未实现完整IMU频率协方差传播。风险接口应使用/localization/status及其原时间戳，
+不得把高频预测消息中的沿用值当作新传播的协方差。
+
+导航输入固定为/lio/odom与/cloud_registered；/sim/ground_truth和/transition/reference/*
+仅供传感器生成/显示/评价，不能成为算法辅助输入。新启动不加载历史准确真值适配器。
+原FAST-LIO二进制及相关源码保存在本轮before.tar.gz，normal.launch原件单独补充备份。
+
+12. 退化恢复局部地图重建对照（2026-12-19）
+独立入口：roslaunch lidar_nav_sim recovery_rebuild.launch rebuild:=true output_dir:=/绝对路径/新目录
+A用rebuild:=false，B用rebuild:=true；两组统一启用顶面硬边界与机体竖直裕量保护。
+模块、参数、串行六次实验和分析命令见 docs/LOCAL_MAP_REBUILD.md。

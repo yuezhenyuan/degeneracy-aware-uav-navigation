@@ -6,11 +6,11 @@ from ..common import read_json, sha256
 from .features import FEATURE_NAMES
 
 
-def load_split(path):
+def load_split(path, names=('train', 'validation', 'test')):
     splits = read_json(path)['splits']
     seen_ids, seen_groups = set(), set()
     reference = None
-    for name in ('train', 'validation', 'test'):
+    for name in names:
         entries = splits[name]
         if not entries:
             raise ValueError('Empty split: ' + name)

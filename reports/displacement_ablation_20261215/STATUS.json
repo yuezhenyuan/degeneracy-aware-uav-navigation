@@ -1,0 +1,7 @@
+{
+  "stage": "complete_results_downloaded",
+  "updated_at": 1797302610.9093435,
+  "remote_run": "/home/yunqi/DARD-Nav/training_runs/displacement_ablation_20261215_001",
+  "report": "/home/butterfly/nav_ws/reports/displacement_ablation_20261215/server_results/comparison/对照结果报告.md",
+  "note": "Local report extraction compatibility fixed; training completed successfully."
+}

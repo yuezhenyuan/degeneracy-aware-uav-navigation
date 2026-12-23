@@ -1,8 +1,36 @@
-# 退化感知无人机导航仿真
+# DARD-Nav：退化感知无人机导航与恢复漂移校正
 
 基于 **ROS Noetic、FAST-LIO、EGO-Planner、SO3 控制器及四旋翼动力学**的激光雷达导航研究工作区。研究重点是几何退化检测、方向选择性测量更新、恢复，以及错误定位对闭环导航的影响。
 
-定位基线为 `localization-baseline-v1`：**源码基线与可复现实验入口，不代表退化导航已经可靠**。`learning-compensation` 分支新增独立学习补偿模块，直接使用条件扩散模型。已用五条历史带噪传感器轨迹完成固定定位算法回放、训练和未见轨迹离线评估；末端误差改善、整段三维 RMSE 回退，尚未接入导航闭环。用法见 [学习补偿说明](learning_compensation/README.md)，首次结果见 [小规模验证报告](docs/LEARNING_DIFFUSION_SMOKE.md)。
+定位基线为 `localization-baseline-v1`：**源码基线与可复现实验入口，不代表退化导航已经可靠**。目前包含扩散速度补偿、恢复阶段物理回溯、MLP／GRU／交叉注意力残差学习和时序速度误差重建，均保留历史实现及结果。学习校正目前只做离线验证，尚未接入定位滤波器或导航闭环。
+
+**最新总结（2026-12-23）**：[阶段报告与下一步建议](reports/decision_20261223/REPORT.md)。新增300条恢复轨迹最终按240训练／60验证使用，原20条测试继续封存。相同60条验证上的恢复RMSE：物理模型1.074米，物理＋GRU五种子均值0.767±0.012米，原交叉注意力0.803米，时序Transformer＋约束1.165米；新Transformer尚未优于GRU。这些是离线验证结果，不能作为避障安全证明。完整逐轨迹结果、不同数据批次和局限见报告，不能混用旧批次数字。
+
+扩散模块见[学习补偿说明](learning_compensation/README.md)；其早期小规模结果保留在[历史报告](docs/LEARNING_DIFFUSION_SMOKE.md)，不代表最新恢复学习结果。
+
+## 当前模块与离线入口
+
+| 目录 | 用途 | 使用说明 |
+|---|---|---|
+| `src/`、`nav.sh` | ROS定位、规划、控制、动力学与场景 | 下文编译／启动；保留第三方源码和许可 |
+| `data_collection/`、`collect.sh` | 固定120条及12条试采、验收与续采 | [采集说明](data_collection/README.md) |
+| `collection_dashboard/` | 采集进度只读页面 | [页面说明](collection_dashboard/README.md) |
+| `learning_compensation/` | 条件扩散速度补偿、位移／推理监督对照 | [模块说明](learning_compensation/README.md) |
+| `recovery_learning/` | 恢复事件提取及原MLP／交叉注意力 | [离线说明](recovery_learning/README.md) |
+| `recovery_overnight/` | 原恢复模型、扩展采集和历史搜索实现 | [历史协议](recovery_overnight/README.md)；legacy搜索已停，不推荐重启 |
+| `recovery_temporal/` | 时序重建、缓存、有限调度及评价 | [实现和数学定义](recovery_temporal/README.md) |
+| `reports/` | 数据审查、训练和失败分析、结果证据 | [当前决策报告](reports/decision_20261223/REPORT.md) |
+
+不启动仿真的计划与测试命令：
+
+```bash
+./collect.sh plan --batch pilot
+./collect.sh plan --batch formal
+PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -m unittest data_collection.tests.test_collection
+PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -m unittest recovery_learning.test_models
+```
+
+原始数据、模型权重、虚拟环境、录包和实验运行目录不上传Git。克隆源码不能直接重放缺少的历史数据；先按对应模块说明准备已有数据或单独采集。ROS侧环境与远程学习环境分离；学习依赖见各模块说明。历史服务器脚本可能含机器专用路径，运行前应检查CLI参数和输出目录，勿直接重启旧后台任务。
 
 ## 环境与依赖
 
@@ -96,7 +124,7 @@ rosdep install --from-paths src --ignore-src -r -y
 - 已确认假平面匹配可经旋转约束及状态相关性引入错误姿态/偏置更新。只冻结陀螺偏置不能普遍解决。
 - 光滑通道闭环仍会漂移。一次正确目标高度试跑在约 88 秒碰撞；当前三组对照中，原链路和只替换里程计均碰撞，准确里程计与准确实时扫描注册配套后约 96.7 秒到达，距目标约 2.3 cm、最小机体余量约 24 cm。
 - 这些是特定理想条件下的诊断证据，不是噪声鲁棒性、安全性或多次重复统计证明。模型尚未覆盖真实扫描畸变、接触动力学、标定误差等全部因素。
-- 学习补偿代码入口为 `./nav.sh learning --help`。首次扩散训练与离线测试已完成，权重与数据保存在本机新建 runs 目录、不上传 Git；尚无学习补偿导航闭环或鲁棒性结论。
+- 扩散学习入口为 `./nav.sh learning --help`，恢复学习独立位于`recovery_learning/`和`recovery_temporal/`。各轮权重与数据保存在原实验目录、不上传Git；离线实验已有多种子复核，尚无学习补偿导航闭环安全性结论。
 
 简明结果与版本边界见 [docs/BASELINE.md](docs/BASELINE.md)。本机历次报告仍保存在被忽略的 `runs/`；这些文件没有删除。
 

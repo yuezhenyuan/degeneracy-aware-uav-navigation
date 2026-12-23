@@ -1,0 +1,973 @@
+{
+  "schema_version": 1,
+  "seed": 20261209,
+  "splits": {
+    "train": [
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_001/windows.npz",
+        "trajectory_id": "smooth_train_001",
+        "group_id": "770e911751aa4e4e18b71eb0e44325bfa4afd1c756730e11e336698b4b65fe91",
+        "sha256": "3331ac176da97de7455ba5a749ce69070604f47e5ea66db9c508ef690b736e62",
+        "x_sha256": "1e1b2e12de8d1747411be932754e32b17029f89aa8fa4e5134002a06ab14ba4d",
+        "manifest_sha256": "9a2197be5b40208f1dcf0503d7f596eb802e9d2613627da395b8290bb1a7612a"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_002/windows.npz",
+        "trajectory_id": "smooth_train_002",
+        "group_id": "035a2763328cd3f293338c04a7284a889d39fb7e33e51dd43250f78b9b5d8a7c",
+        "sha256": "6b5eabdc22442615277deb4aacf8118d13d0c409fbb3e65705d8949cd258615f",
+        "x_sha256": "e2fe7a26c0e899c7543edae6a6284d67e5fbca0f7314db9070dcb725f6b75f5e",
+        "manifest_sha256": "c641f0c21a4dabd39a1079b80547ba158b6dc8cde0c22a1746410c91f1360b90"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_003/windows.npz",
+        "trajectory_id": "smooth_train_003",
+        "group_id": "c56aa6c0b27fff34bbc51b0e74a3914e3baac82a37013277d21bfd17e9072d9b",
+        "sha256": "52019dfaad1e6248ee84a138b3e40b50641cb3fab0a497c8529a5d8271d923de",
+        "x_sha256": "4ec00455a61c29495e9873692d895fa14f9a2976ac76a7d3a79a2fca94972aa9",
+        "manifest_sha256": "6aad8efc1734bdf278528113343cfbcaeed3d9118386b827fcbe7ea99f1ab214"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_004/windows.npz",
+        "trajectory_id": "smooth_train_004",
+        "group_id": "d4c1d339f247f1b01e06945c6d19b59b03d4a8b07cae37d2db4696a3cf9e7e2a",
+        "sha256": "787c457342b588b424c25d6b82e36cc456e111f6a2a621e40cd3106e75ecccde",
+        "x_sha256": "1310c371a2178952ebd2510565775b9a018252401ec4c0afa221bb6b912d8267",
+        "manifest_sha256": "9af58906c68bdf9561064c12504c1e232b8ac3f0ac445c8f41164e4488e2f172"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_005/windows.npz",
+        "trajectory_id": "smooth_train_005",
+        "group_id": "fcdbc3cf1e8aa771ccc9860d79d9f814b6b57a29127bc90634f7e35ef8a43401",
+        "sha256": "f3a22b3a41a53f4de16c122eb028a447ddc6cce9d92c94b4201785fe5ca839e0",
+        "x_sha256": "28eb99bb46e6f643d4ae60518bb73b19554f4aa283c1351296dfe9e443b593bb",
+        "manifest_sha256": "7bb35b11e8c67a7216c7731467cecd89d2664c4b5159380519994c29faf028c7"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_006/windows.npz",
+        "trajectory_id": "smooth_train_006",
+        "group_id": "14683def7f3f7c3cba8108a060ab962c158587ea0487c0fb3150ed7115f58cd6",
+        "sha256": "597ce7fb595e09c8e750a5c95be214c361a5599e8a3f7fe74442ed70e270a0ea",
+        "x_sha256": "3ee8d79a9c73c53fa349fae3dcdf99d9af2791cf1ccc42490cc2aeee0517cdce",
+        "manifest_sha256": "4f4b5f760784c932c85c4d8025551375d4e4ddb672c746335e2fccce58ad3715"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_007/windows.npz",
+        "trajectory_id": "smooth_train_007",
+        "group_id": "ccc89b5529954eedf9270b9b4db8a9651e9ea32467857de24ae0593c7ca34cd7",
+        "sha256": "6bb8e7fba9cdc0fb09bee7297f6748dd6c4a51fb7524468a2b5f5c813731d10b",
+        "x_sha256": "2bde96d7b2afb384fe7154ff2e36c95f0bab1f2b1e54c93727517b7a52a7cdbf",
+        "manifest_sha256": "0f5f49fcd62dd60d123795267cd40186b04ff2a02f4877d018ce7063812bc239"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_008/windows.npz",
+        "trajectory_id": "smooth_train_008",
+        "group_id": "d31c7e09ba27fa8cb6ea7404bbfa87c1158cedf99063dfa3bea2ef4db6c43a3d",
+        "sha256": "9bae14da19d8456ae155311cf0c24bbaabbab7543d64c5e4cbd8767a2642aed8",
+        "x_sha256": "e9a205900c4823808f9f9126e04071b71513dc8bdf1ba01082e16b089a7dcfa0",
+        "manifest_sha256": "51559c7b56e8b80dbe7dbc01e682318a78468f4de43d02ceaa41288e932802b2"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_009/windows.npz",
+        "trajectory_id": "smooth_train_009",
+        "group_id": "93d2066dec9df6bf542c2750b113ad8d466aa9845897e50af0466fe2a7cb3f6b",
+        "sha256": "8249ffc003e575483eac31c663b13bcf194409fd5096e8b7b91d4bdad0e4b84d",
+        "x_sha256": "7cdd229354f40cc9bfdf56aed6e4d0de4083c776d284d4b1312dcc300ad48c90",
+        "manifest_sha256": "d23c2e14684a2c348493ee8ca7d451859eab72dba52a2c33c997bde81e1f136d"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_010/windows.npz",
+        "trajectory_id": "smooth_train_010",
+        "group_id": "ff5fa5fe97e781521a859d360111c5c6a6fd85f8da89c07dd3233f6718732d09",
+        "sha256": "c70d59b52c5888918ea32c2d3bc74f9858fe919023af48d17f4fb9cfd3b8446a",
+        "x_sha256": "6dd7f34561543ef8c16687e13c16379911dcbddb2e7c7cf77f7c7f0872bdef14",
+        "manifest_sha256": "4a354fd8f4f913f4ac23a8aa6fef7dcb03edc37a0f23d6de63e6bddfb0e3121a"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_011/windows.npz",
+        "trajectory_id": "smooth_train_011",
+        "group_id": "9b07a28db7707e55ad345fe21255b63da6007e5249c4f8d9aeef010a12e68278",
+        "sha256": "7a255c2a8c27dddbf8a3f5bbf114cca70eb444a32170e6abee1514ec9690fc0a",
+        "x_sha256": "7df4489c2fa74415082c45fcff1d5d0889519b89f7e7cf1b4497e0fdd3cd9fee",
+        "manifest_sha256": "afa8b8cb792da3ce3a3975b9747ff66681016e3a2727e49b62ac93670a8f7475"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_012/windows.npz",
+        "trajectory_id": "smooth_train_012",
+        "group_id": "e5f15f8819409db1d939ec6e0e0f4e2a5486d8dc487feed26e80f2ec2c4cadb0",
+        "sha256": "069101c852ee7d7c9639af0c3dbbcbb45a87c3b89f82da2b651fbeca8a8b12e3",
+        "x_sha256": "9cbd6dde235c439e43d4ff0f8e68094f9f6157ac50e56723fc1f957cb4fae887",
+        "manifest_sha256": "56358a444dca0835462b884c67b0a7acc515c81aa39122869fc0b67d26ea9b9c"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_013/windows.npz",
+        "trajectory_id": "smooth_train_013",
+        "group_id": "7d9f95727d30ee3724008ede0adf81f3b1419084595ee32343cabbc301d496af",
+        "sha256": "504619c70c9523546415becf9af09779d2a6824efacaabf571a85ce3c99fe6d5",
+        "x_sha256": "4b70f4a569fac7738ea0d17bd380eaa242949fa7c60a4c1747d41515a14e646a",
+        "manifest_sha256": "f9eda52789b94c79b256e21213268ddda1cdda20a0842ba7aa6d9f7e3643de0a"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_014/windows.npz",
+        "trajectory_id": "smooth_train_014",
+        "group_id": "209fba7704430746952becec610a24077dd803cf24ecd16af0e627b62650ee88",
+        "sha256": "d32f80094835faeb5266e4ee9ce23759344f84abb82988f31649e719cf4c240a",
+        "x_sha256": "9b600943cb0056921bc37c9b79a5b5c65601dbdfdb84ec2e27ad1243f83986ed",
+        "manifest_sha256": "192fccd6cc926b2087ba6b6657b9eb106e7c2fd4ffa5289fb5de4b2e1913adc2"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_015/windows.npz",
+        "trajectory_id": "smooth_train_015",
+        "group_id": "a0c5760221067e787ca9a9486912541d24ac0e548396ac1021135739fba49543",
+        "sha256": "200a29dd64936395ec16de4d668f6a8e06fe52078acc2cc3743c53ba97343cd1",
+        "x_sha256": "5a7bcda08f6b8ea632ea89150eca61945db7584d2fbe8c3a4bb679bc49d69c4f",
+        "manifest_sha256": "a5eca6497110336b579cd682ef86c7f67af283ed25628c9cce3398c06581fdb7"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_016/windows.npz",
+        "trajectory_id": "smooth_train_016",
+        "group_id": "80aaced97b5b9fe71e997fe679f3c05f1c31fe208e1a58798916c83aa6c8cc36",
+        "sha256": "776f5a11fedf6cf2a71ec18e8718d300d0e3e57a3763db544c37191c9d8ad01d",
+        "x_sha256": "3476e0bd289dea7ac5401f6f7f7c2f953191ea40933672f6bbde26d75db668d3",
+        "manifest_sha256": "6404e1a33718eadd661b4acd2d4a523254adfa0d7f1028e55481b3a5fd8d6b50"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_017/windows.npz",
+        "trajectory_id": "smooth_train_017",
+        "group_id": "d447bacb225f5e20f999cbfa0f3024b09b3be89c9325af07b0447f375cfcaf18",
+        "sha256": "98cc16fb1b23e0d14fd168d3c09ee7e309f59758ee07c02838895290c72c76a4",
+        "x_sha256": "1d3c2e7f848ecb44886d47c1747b9ece22eb2bc0516cd46ed6497d925e85cd24",
+        "manifest_sha256": "b61748d2bcdb886f0e5116ee92ae6ef6353f88e9007e790d16445649bc36b63f"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_018/windows.npz",
+        "trajectory_id": "smooth_train_018",
+        "group_id": "386c20e4dfa93ea9be23ef0651c46d1ee49a36453123e00cc9f30cc965909a47",
+        "sha256": "160c510322729a47d1d6c428e7d2e27065fe514ea4b1a4c61c574a977c9016e0",
+        "x_sha256": "ab46e47e3aa663dfb6a92a94ca9dffa2d807ef4bfeaea56e58897a7e0b9c5d6f",
+        "manifest_sha256": "1ec3e0a905c01d6dafce7a467b954420f4411857d52a93c54781369b1ab9113c"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_019/windows.npz",
+        "trajectory_id": "smooth_train_019",
+        "group_id": "efb72f4a0462974e3575760503a74ada49215dc9d17fa503d2e2ad17aa5624e1",
+        "sha256": "78ce387b09a95fb5d1cd83ac08176c65d16952a55518795ef2b084b98a2a5c80",
+        "x_sha256": "4dbf2bbc4080e47cf2f881f3b2ade70d679fc5a02ae615a3a1d7f8c4f11aa195",
+        "manifest_sha256": "1d96f62612a720ad071c0e634c3ef057a5a45ab2001d2cc6a63f8674c2b88f65"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_020/windows.npz",
+        "trajectory_id": "smooth_train_020",
+        "group_id": "ef00d85a6f630fc74eeedf293ef5c97c7c832e781ccdfccad77c8a3f26a7fa28",
+        "sha256": "a7817ef13b534c6a2fff541925aa19e33e73b31eea76382c5af1613aa3529e66",
+        "x_sha256": "ac2678e48ab534aaac48f713efea3576ec638954a84fd88cd9c03bb6db8d99a1",
+        "manifest_sha256": "d0db0e2d5b8e60db0e8f14844f6d1691da985d8f890acc6d93eb39806825b14a"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_021/windows.npz",
+        "trajectory_id": "smooth_train_021",
+        "group_id": "507939040e625fd725f9223260091a0f8c6a0d0f95807d23cefcb03df7e95246",
+        "sha256": "0b455858f56fda37a3828cb91aa2e0a61e5141b593728f1212f5d5b84a4fe161",
+        "x_sha256": "1f9dfe81756962a5f2a55d3b896c70d1c6e07ee917ce81dd85e02a49784d9de0",
+        "manifest_sha256": "ff33f8803884c3dd57209baa7210d46aa48aa61dae870bee3b1c9c5da6367717"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_022/windows.npz",
+        "trajectory_id": "smooth_train_022",
+        "group_id": "3634281ecbfacacb5711c790f6d1c4a6ed852cc806ffbfaa9231ab9c86fe6742",
+        "sha256": "6ed14299916f1353744d44a9e65b14264853d41128ea2ad331db12a58fb96a23",
+        "x_sha256": "2f97569887315406292e2dd75ac499c75e8a6f0588cbc2a87d4739ff63053aa7",
+        "manifest_sha256": "4e25d29b4d8502418de04223f8e70ddf82a58326ac1b814452a64dc28441ee7b"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_023/windows.npz",
+        "trajectory_id": "smooth_train_023",
+        "group_id": "cf0ca15fb9323e2e9bd904844b733661a0a65f332fb846589a692066953e097b",
+        "sha256": "5e4426234fadc24e33a4eb8d86f0d943378f149c680d0d805f52d0d1f7f8152a",
+        "x_sha256": "96dc80cebbf74eb30350c189dd33fe35df73a25c99faabfe7e987f6ed2c1ab90",
+        "manifest_sha256": "ff6e42577e4f802de5772d7235b9bba1635b643783c341efaaa484dc94c115b5"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_024/windows.npz",
+        "trajectory_id": "smooth_train_024",
+        "group_id": "25307899eb2891ca0b84d43f5e3854efc93cceb3953bac8e0f7d75c8e250fb98",
+        "sha256": "d09d508e3ff9f4cca1c2df927261f056cd25d9e28c096ccd1b032ad044f9ba7e",
+        "x_sha256": "7a643be5252130a57d720be1abb6c55a4deb4aac0194dbe1e03dcacbd8bac6a6",
+        "manifest_sha256": "702d1a699c7a0e9a7997a6d7a9f3559e1270246e1d2e057a424bf12bb522f970"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_025/windows.npz",
+        "trajectory_id": "smooth_train_025",
+        "group_id": "031d1f1bd9060185dbf2fe8653360314277c10cb6776eeef116bef2636604549",
+        "sha256": "047350f7c0d1ed0f944e49727c997ce7603cdcf9019a9df0703f10c111d63625",
+        "x_sha256": "b2ac0e91bd537171c0655f44d1ee42ab90b39af6556a2ab62eebcecf1f01984a",
+        "manifest_sha256": "ebbc6bc1137216d5f9dcab28fd3be0b0621ab426610e98ae1f57659ba449c881"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_026/windows.npz",
+        "trajectory_id": "smooth_train_026",
+        "group_id": "efcbd29539fd0be162a63b1595a106f7c70cc0f6c0e80c499cf4e2acedcbdb6d",
+        "sha256": "859cbdf9d2bc159d70385c12322eee9c27f4690e28c9a5ba98fc3e3882fe8dd5",
+        "x_sha256": "d13d48afa61aad3435080efd5b0855571ec617c6dc13333d0e8bcd767c51de83",
+        "manifest_sha256": "bafd0478cd53ec99ec0c0809eb0433fbef916d438bec7ae3c135031b7bb2a7f8"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_027/windows.npz",
+        "trajectory_id": "smooth_train_027",
+        "group_id": "d327ea49d63a38d860cfdced1017103b2cc08ad2c3b4fdba13bccd55c71dd1a8",
+        "sha256": "becbe7a64754db525f44f18fad1395924ee18c5958a126b7aa96fe0f5c48157b",
+        "x_sha256": "6e418c25e026946d64e324a64fa77bfc8175cbdb11f93c0e7cc1e26d1a9deb55",
+        "manifest_sha256": "77e736cd3ec9790e1ad8790e79894fa7089c1e72a3da5a43f62fd6c27744eb11"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_028/windows.npz",
+        "trajectory_id": "smooth_train_028",
+        "group_id": "c571d01e70c54ef7a18bbefcdfcbf1ea4e14b97310af3cd47c37338597696e2a",
+        "sha256": "f971f70217123588c2ce52c285ced7d2ac6e400b5510b9c8b526d912e57d9fe9",
+        "x_sha256": "ed2db971b61b59055f8b81bade29f456274e59a8daeb2da1cf9d8131bf501bfe",
+        "manifest_sha256": "8629a25cb608443a22b6f3fc391566f92b8afb01a56bf01dc6b3dfec652471d7"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_029/windows.npz",
+        "trajectory_id": "smooth_train_029",
+        "group_id": "d252724f7bd34cf28c44828c55576afb6f84568a70e3f3103f43ecab5f8ca9b2",
+        "sha256": "6f265c4a926617045e718f903f85e43b71abcbe2dc0d52d6d2b894f9f1982173",
+        "x_sha256": "306d6d534b90e00c63471546160482f973590fdb07254e05ffff1b0249f884de",
+        "manifest_sha256": "f7f69eed84f5bc73277c44335eac2d8b22b3daa85b35b7cac4d327a89e66199d"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_train_030/windows.npz",
+        "trajectory_id": "smooth_train_030",
+        "group_id": "1391dce1c31e3bdec94f54d11034f64c98a72c5d6cbb22a7ea080505d0b8263a",
+        "sha256": "1145763b18da4f29b574f1e3a60afa8166ba09c986ec2bdc46c28abc1fd85eea",
+        "x_sha256": "d0260080247ef1516ea091ce58181b533323f033646080d80dbd7cf6918f79b2",
+        "manifest_sha256": "1e08df77fdb4b16ea976acc1f901b3abd9f96c9021987c4f1ab1f2eb4f13f974"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_001/windows.npz",
+        "trajectory_id": "mixed_train_001",
+        "group_id": "e08c4c6627014065d2d3234bfe147b367c01bac305c594325ea7fb6c5f41bc62",
+        "sha256": "09da9d1f820d8d25032c839d828bf66c17f3b330fa257159ca422e99055cd552",
+        "x_sha256": "49192c783d9aa1bfff975a85bb2848078809b5b8d40af1203bd67f95d93dc81c",
+        "manifest_sha256": "4c45eeb9598dc7fceb4d3818b3aef20ca950d7c9a4920846de96b05e7ef4a8d3"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_002/windows.npz",
+        "trajectory_id": "mixed_train_002",
+        "group_id": "8873af77695e7f7741a6dfeacda0ab9a74bcacf991599c00de79da03c2be34bf",
+        "sha256": "cd6921f3562164a5cb37186d406c7c3b7f1b8239091233c375016236cd5fd2c8",
+        "x_sha256": "02a2f72709164f8efa2256b41d94a2ef3375de2c80e5b4843a4e2473691edfc9",
+        "manifest_sha256": "149f2baf641abf1b1e750cb2f5bb2c2b8c5bb71f1c3cda47068c5c7a6f29af31"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_003/windows.npz",
+        "trajectory_id": "mixed_train_003",
+        "group_id": "ebdfc024d4ee6b74c8879726c9c2260569de141ac8eb8cf7349402bcff5af03a",
+        "sha256": "c3ca51e1a91791976a34e003eba82db0f5cc4a93e061985eb8360308b865a938",
+        "x_sha256": "4d661081620379f61a88f4f8a069a0c94cb1ae0b6eccb0c04b46a8875b7bedba",
+        "manifest_sha256": "7757acd034d534fa93e8211dfb6ed7875126763a3d6ede50fb1d2c2dbf4c3511"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_004/windows.npz",
+        "trajectory_id": "mixed_train_004",
+        "group_id": "a8255ad1de560d47616c7324402c5a654354e5e865204f33b3edfaef2360f3f8",
+        "sha256": "13b9c54eb2a0350bb2767aa2a07d7291f9e0cfc7c4e0566b4eb59e0ba65c9540",
+        "x_sha256": "966ee0a63f6c71d966604bdd743c52e6cf28ab1dc7268f35e27184cdbd21887e",
+        "manifest_sha256": "6d6e0e7522622d24ef6dfd732d7018812c94db83af128f76f34f5baf29763993"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_005/windows.npz",
+        "trajectory_id": "mixed_train_005",
+        "group_id": "6ab89cd4df29af1fe68994fe778a2382435961780ac04d1c2b8cbd91e217d930",
+        "sha256": "43ffce3ebf185ff3ab1cb60f3d1605dada31d74387fcbd9e10b76743b6ec6f36",
+        "x_sha256": "ea90c8c6af8a46e8e484d73d927bf928a27cbfe03a0d34b83879598e3269d601",
+        "manifest_sha256": "7a31fa1ee333b16166a418383cb60c964b3d54eb29a6a7a6115d94c7b7ab52d2"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_006/windows.npz",
+        "trajectory_id": "mixed_train_006",
+        "group_id": "788f67c59c04b89103ebd8403673f42672e2257b4efce93b38b7e793d8de44a6",
+        "sha256": "4b8c4906a23d9b99a98a2a53d69ae3dd84b38e303120b3644ed4d1c0f1970a91",
+        "x_sha256": "95512dbb9fb52daafc654d22f5133558ac32840dc4df8eef81202b3bab39f861",
+        "manifest_sha256": "97b697fec859c2293fb2815cc83777a7d757c519d5612821419d61e44d18c84b"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_007/windows.npz",
+        "trajectory_id": "mixed_train_007",
+        "group_id": "17f626d70b6c80358df36105dc015d542af288ec758c86f7b34f7d805a7573b9",
+        "sha256": "c278d2ef359c0c497ce2be7b6bbcada2e9aba3e86a0648e2f402b70bd1bd9eb1",
+        "x_sha256": "fe190daa0de30edd09b6e45e8be357e4e9cf8f7fe5ac393401fd71db467fe174",
+        "manifest_sha256": "1d04fb801fb2822474951dd0460d94f50cd971daad730e7dced94f7e6b8525ee"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_008/windows.npz",
+        "trajectory_id": "mixed_train_008",
+        "group_id": "2274032ff3160582275a659f61384ae91ba7a0129e38ad3ea9e75d4d3f8ae24b",
+        "sha256": "b001c843bcd334898a60c8baaa6c0ed6a9da5fa014bc6134e3d8c3357af355f4",
+        "x_sha256": "c9b84c8a603196310fbeac46238ec3636ae87df156efe558328a4a0325b1adcd",
+        "manifest_sha256": "83c7d909a75a33e45ee1d3a152d29cc891e509735b9d5365acf7269dca0b9a93"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_009/windows.npz",
+        "trajectory_id": "mixed_train_009",
+        "group_id": "125f55e2530142f4537be56ac55e477e30de54a504674f625023a4bcdd3ff537",
+        "sha256": "77c25b609934feee8a6225c743226cc6f0ba399b27b449b14a11a7f34dea8efc",
+        "x_sha256": "1d9a8f465d6905f6f201fb3bb21f7f305520063c9795587401101dd6a865fdc1",
+        "manifest_sha256": "270ebcb5ba620e84ed99020b4588ba5c9fa6faaa2a20e3194581a14fdcc48740"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_010/windows.npz",
+        "trajectory_id": "mixed_train_010",
+        "group_id": "023a9c65b95e98b253b4e4099b2e20f2178b7a41a7aecdde33283f9d0bec5980",
+        "sha256": "e1465b49128ed77293eb0b1e6c19dd222969a40ffc9088a656fd370f06eff189",
+        "x_sha256": "3553909d47dd7f3864e022e3835108d0d2f4c82922d714c1ff80432f9421d463",
+        "manifest_sha256": "8bd3e00085d69a3e993428adce219defd49d7b3cf77389ff601e2f055af5a3b1"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_011/windows.npz",
+        "trajectory_id": "mixed_train_011",
+        "group_id": "70e5764b2c785ed81f3b71dcd371cd9b785c654acb5d7676cb2853f2d8fcbdec",
+        "sha256": "463e8308be0a465aa2118cd50a037a865c95f247dc92744e9cc4ecd7d2bbc93d",
+        "x_sha256": "8068e62442153c3a6404194f4685ccfef779343945e3c25259240e9e52d72eb4",
+        "manifest_sha256": "caef83dc808e1401a283ab1777c744d7554ce0d16892c1fdec7cfa999a4df6d7"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_012/windows.npz",
+        "trajectory_id": "mixed_train_012",
+        "group_id": "b59b5b837fa29e655ac07c390001b7e471a37c4d42d64c281c37713aa3b7107f",
+        "sha256": "9e33ffae753fd554446cff10378256c85b6de1ecad7ed1dfe0eeb8b0f3a46d0a",
+        "x_sha256": "5ab4950a9581de84a6042e5f35b92ebd95f23e8bdf360cb55ada10028e75170c",
+        "manifest_sha256": "daa6f5bf9e3ad8bb0dd9929a8f792e0eb35b9fe1d208ff133c4276ed2e784fcc"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_013/windows.npz",
+        "trajectory_id": "mixed_train_013",
+        "group_id": "7990e28d81f628a20ee0b7c723e9d859031dd8e2329e379d5e604effb4127c3b",
+        "sha256": "6812fcb760f709598c8add7ab3c91ce2911d03782d6ea14bcbbac3fefc93527a",
+        "x_sha256": "96794d5f6c7371ba6539f8f44c1eb1eb406476466e97a140f04ae6a41c67d6a0",
+        "manifest_sha256": "dcde96f36d902b2ad3031318c9d33b90216a17ee282472e2ddba10a60e42f9af"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_014/windows.npz",
+        "trajectory_id": "mixed_train_014",
+        "group_id": "1120f21be8dcba8364bfcbf817335b00f00d78c55d1e910b0f0f141b32b95c48",
+        "sha256": "bae1fa2859cdeff1fc0da19d05746b6290ace9fa75e5bfb7662d4d1b5237477d",
+        "x_sha256": "1b61a09eee224e4effce697768e77aece56d86ddb342d249bcad8981855c1dc4",
+        "manifest_sha256": "8378fab2a790b197e868a11d26b72507f7df3d84f2a73d1e02c98ca97a2a424f"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_015/windows.npz",
+        "trajectory_id": "mixed_train_015",
+        "group_id": "44415c1ab8da460a061a32e7cebfb4f70a60fef9de1c9fe5d6200aafc8c47171",
+        "sha256": "11af868952af17672f13dfa9ffbe5153dcd1293c6823d15292c558914a75a6e6",
+        "x_sha256": "358f83e13a2b62ff46b8946df61e7ff4a4a62a0398614f17e6d3f27661487c8f",
+        "manifest_sha256": "c9e15112a57c76048ec9795423d4c050096800b6019a56e7669d0e59ba870b19"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_016/windows.npz",
+        "trajectory_id": "mixed_train_016",
+        "group_id": "72cd40415089c8022e325197b015d1dbc41b9d90a13ac986a9335b6f13a2312f",
+        "sha256": "274145cc2b7210b7a68b62e7110dcf3393c09ecf5c066a5888ef612b44679098",
+        "x_sha256": "ddb019633a8f3d6c2862ebdeecdeb9888cd6426f2924e66f81763bd18811d2da",
+        "manifest_sha256": "d6b47b472ddb366257cd0c33681454a6b59eb9d047ff1026fc883ebd919fd761"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_017/windows.npz",
+        "trajectory_id": "mixed_train_017",
+        "group_id": "e29eb1ef5913f1405ffb4573fedc63ca24b3c3ef6be998f8b2901ce3c617ba19",
+        "sha256": "fecb92597aa466fe15970f8406e96e05e323d78bbe1aab71db4a4a4d408eb182",
+        "x_sha256": "2b1f1e0fe9e24398958998e0d9f1deda3e2ae71473e6ca797e367d81dbd27c23",
+        "manifest_sha256": "9c1c7ccf4adaa8c3b43342466cd6bf023b0f822f7fbbf7699072774e38c2cc08"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_018/windows.npz",
+        "trajectory_id": "mixed_train_018",
+        "group_id": "2144b5f16c8946787f7891b9a2a73f7f8421d1bb3ade8a76766c5b500ad1c60a",
+        "sha256": "bf5d8fe6d4937b7329374dbf03be890134bc890f5364772d382387e129dcdc02",
+        "x_sha256": "a3496d9d4707b203f02bc8b6fc2857127c5113c8981978dd9b6291210167c672",
+        "manifest_sha256": "1cfed80f7c445a411f285e1f9ac3270c3b2e4388469e1c13173b70739a1c7503"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_019/windows.npz",
+        "trajectory_id": "mixed_train_019",
+        "group_id": "73667d7a3b32f6664bb58710303e56f5b07a3033d9b15fc02597f229da7051ef",
+        "sha256": "96cd2e5596c10c88ebe94bcc0e5cefc951df78b9295de697b5718e20f741ba46",
+        "x_sha256": "f59cb73645d5fd8e4d399ed8942ac22c2e5d5201f00054f4b6e2aa1423d02622",
+        "manifest_sha256": "3fb4dc97f792cd4e063b1b48415a4b9b5ee83134480640497681a2e32f4637da"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_020/windows.npz",
+        "trajectory_id": "mixed_train_020",
+        "group_id": "be615b4906c6a9d632bae34ecb985d68079168b9faa396b134ae542288494243",
+        "sha256": "7dd618c8ea077a726aa8d7a4af0772d2b069abf59db6dcc558dde9076a7502b2",
+        "x_sha256": "7cd72be6c26c2d6505c96a2a3a7331cece838512ff857e85c115c6b283411dac",
+        "manifest_sha256": "8f10f53e5319f0e8bb0f22460414612e32b6588efe156c19bb936c7e101e0934"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_021/windows.npz",
+        "trajectory_id": "mixed_train_021",
+        "group_id": "1b78db12890f217eb4280aaaa5b8a053ac66d26d1bfc660cd1b06e0d895b8a72",
+        "sha256": "e73c35a032d481cc0ec162faabd1710ff1d9d75a50ea7250825b8151f4778159",
+        "x_sha256": "a3e4b8cc9fe3789fded429671bbb2202c4ebd810fd9f2e6dcb1532c3fd472dae",
+        "manifest_sha256": "cebeee2d21819038e0f0181c4dedef50398926271f927b6b58d2ecc1e4bbe663"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_022/windows.npz",
+        "trajectory_id": "mixed_train_022",
+        "group_id": "068d87beba6b8998760a1c5ff92353d125cd45db41aa58fa5c04cb3b862cabba",
+        "sha256": "af4bc42a79a5aa4f2bf02f80c3311a592054bd1e38bd1e61f289c468f015f390",
+        "x_sha256": "0495bfdb5fdae3b2dc60d87d84fcdcd2e2bea4a390cc5783ac18eba0ce32573f",
+        "manifest_sha256": "59b2316882a46f45cbc632e8469b2a60a7622b896fa227c3aae9818506d38d7c"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_023/windows.npz",
+        "trajectory_id": "mixed_train_023",
+        "group_id": "1bc38e9063ced34b26912a49e357765c979a353c7ed2386500ae11b21452aa48",
+        "sha256": "46a32587e47e12e8436f842c5c3191360819c6119cbc700d7c48338f1e0ee2b8",
+        "x_sha256": "43e3b5921058ddb6fe80da167e5d24ffabf17760a5c0813f2c96210812c2e526",
+        "manifest_sha256": "da7e524f103fb6dc3766aa41a0c3853fe480198b6160f6371a9f064bad10e51d"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_024/windows.npz",
+        "trajectory_id": "mixed_train_024",
+        "group_id": "61f102d668d890ef012fc7e2b095d9c7b6fc4a39e01f1dbc3f66b87314355bae",
+        "sha256": "218d5e153f8de3d003df1912d25cf000cfb8c7cea9820d89e154dd4b50cbdf4f",
+        "x_sha256": "498c305646b56251f11a3b3651995e384907a4bff894c3868ceaefb9dd851ec6",
+        "manifest_sha256": "b1cbb19fdb7d5ff0f3abd43c15c0b8b6f7adb6538e8c2bc0f219103c73a1480b"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_train_025/windows.npz",
+        "trajectory_id": "mixed_train_025",
+        "group_id": "d24ea4a316843667f772bde51322bb0cc5c832890cba5f79738093e9cea56cad",
+        "sha256": "321466fadd74038d63aaaf6f5ad19dea98a89ca1d118a5558b99d0fa444412c8",
+        "x_sha256": "eb9554350c41ea61ea38af63abdd59841a4a00eb07591fcffabe9f74e4bebf4f",
+        "manifest_sha256": "254148a74a342733e9255dc56791af2bee07646d8c33cb0af2c32cc1869d56ba"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_train_001/windows.npz",
+        "trajectory_id": "turn_mixed_train_001",
+        "group_id": "fa857a546c3e52341548ad050cd364151235d06441075ad52c25904f774dcfc2",
+        "sha256": "4fb29a354f8476bd7d9a819b3b5cf17908804edfa07f164bff1f5a1b9519278a",
+        "x_sha256": "2cf7033d28224fc52b2b8e207e7871fd99e46930675bd1ab3f44fdd95ca7f17c",
+        "manifest_sha256": "942bed76140639a337b65dd5862d4f89288b931ea3a5f8db30dfe2b63acac420"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_train_002/windows.npz",
+        "trajectory_id": "turn_mixed_train_002",
+        "group_id": "31e828e31ec715090756bbdcf36e8790475f2dcf0b0a21a68db0f32fcd53565e",
+        "sha256": "fb45a631cb59e0232e0340d4850f6f3e8ec28846237a74f1cb0765a5102b1823",
+        "x_sha256": "9b4daf79044dfa1af2ad480d4791fe1dd71b76e5c387e74d48fe8e0c19c6a7c1",
+        "manifest_sha256": "141f04033b9561f64c65198d0c5a7d278ffdd2c98c9627e21a4e700068e7df6d"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_train_003/windows.npz",
+        "trajectory_id": "turn_mixed_train_003",
+        "group_id": "0d0de3252b2f6e61d6661cc109b85f59bf19116de33059486af91c4ae0468ecf",
+        "sha256": "2517b499cc8834c65ef621181e813258a42ed404dfca4ef97fb76672743eb5ae",
+        "x_sha256": "c25fb1a18e918e9b2ff315366860b2fbc21c45e69733a50ab744b944dcc4b1eb",
+        "manifest_sha256": "66d1669b3f55ebe0583b81da54d5e7561166ddf7832523e382ddc0cb0efd76b7"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_train_004/windows.npz",
+        "trajectory_id": "turn_mixed_train_004",
+        "group_id": "e782789c84591723dea0d7ba65061f3ac0add6f2ce19a7e5a37ccefcb17a5604",
+        "sha256": "2cd2c1c6882f396f19203435c22c27f35c666f18a0c3dc294b4fe89f82049ecd",
+        "x_sha256": "f6ad1b2deb332f0be2f65ceb1add4975b2db5b3c73e14c29c96403654d7d0c44",
+        "manifest_sha256": "03e32d52929f8248238c76ff38e8c663621786d5fa5061e859e73a123ec9f7f9"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_train_005/windows.npz",
+        "trajectory_id": "turn_mixed_train_005",
+        "group_id": "8286c5b758fe8bce804f1db34e0b82d57de70c74dfebf94ee5ebbe74ee86b79d",
+        "sha256": "7817ace225f37eb0eec8bf6ee5289c63e4c175e384df4f05151e359cd2ae47d6",
+        "x_sha256": "02fee4d24970004c10773dc48e3e4a121cb5b19928a28dd848f4cba9109d920d",
+        "manifest_sha256": "ee0b2769500b117a7991e83f4489e8eebfd82c0c1eb47c09663ed5632fca1533"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_train_006/windows.npz",
+        "trajectory_id": "turn_mixed_train_006",
+        "group_id": "409bb61b1489ee5249a3ea028bb8fd74e9c16df57a5b64f2eee620ab9a4d578b",
+        "sha256": "20d91beb8c44dbfcf72468d690c223f170d066705d57381459666b388eeaf155",
+        "x_sha256": "c9fd9b8630fe28ab3c28c0248438cf7815942e515eb0f5da9ec29e9993b9e4c6",
+        "manifest_sha256": "861ad1f930db319898d63d7457b9175f8a694380885476b53ff1eae4ca77dc61"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_train_007/windows.npz",
+        "trajectory_id": "turn_mixed_train_007",
+        "group_id": "6d4bddc2e61abc627402d86a1441854ee9db92a5bc2b8a2882a8d0be8afc2c77",
+        "sha256": "08d04d31c87852ed4bd0a981d22960d5c8cf8a365f75533120c19052bbca2d28",
+        "x_sha256": "bc183c50ffd33dc92c91d2db7282e20198e583cff1427ae553dad27169947183",
+        "manifest_sha256": "07dd08cc0dae833421e4a227d540274828bebbad384f068abdea6d3ee2e89a02"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_train_008/windows.npz",
+        "trajectory_id": "turn_mixed_train_008",
+        "group_id": "788aa36256b6ca95d00798c29c3d5a768494ed2f93a2a51339297a314fc74f5a",
+        "sha256": "5d77b38d15fea15fd13d074362f7dadc5091dfa28e5761ca5360a6c58d82689d",
+        "x_sha256": "bf3fed48e9f9adc5da4b3a59f4cdff45232bf8e810d8cbc73570c9f765638a73",
+        "manifest_sha256": "0dc3a26f93becbf50e545b0e72676fcb745c5fb510542e8d2ca08fd3e786eb16"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_train_009/windows.npz",
+        "trajectory_id": "turn_mixed_train_009",
+        "group_id": "379d1794650552d29b113b97f573e3deb864568af5348b04ead48f355b249bd2",
+        "sha256": "7ded820092fece2fc77e27ef6398edd3ea0f2eeb219a5c623c299eab77bc03c5",
+        "x_sha256": "0fdfd195c65dea631728203f022415618033060c0f6e7edeb818539fef6d9892",
+        "manifest_sha256": "95fcf9a57d4ccb74f98dd38a2f8c3a427566260f0e026367b558b30bd493aa7a"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_train_010/windows.npz",
+        "trajectory_id": "turn_mixed_train_010",
+        "group_id": "a6e83fa69f7479f8a551a7a59aa9fe7959090ca9a3c6d4aba0b8c3de9d3c2b41",
+        "sha256": "57f1def864106058543ca0a5ca822565f1a2188e1866b467b36f19ddc72914d3",
+        "x_sha256": "26c01c82452c508ffbfb1f5713026dfd32492257b645fed847dd93fbd303bc18",
+        "manifest_sha256": "d76ec4bb65e40d57d89c71d6e409f2a3002ca80337b22a87e642e37c52e5b56c"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_train_011/windows.npz",
+        "trajectory_id": "turn_mixed_train_011",
+        "group_id": "d4fa6b0ab96296ff6424f33517238d1c25e295128021006fd092f3ee64c58dc0",
+        "sha256": "1963bddd0275ddcc9421eee0953b39671a8d302d7c96e085abe105c44c81b347",
+        "x_sha256": "adb8d68b052b6ec764e24d3d028afcf26a11fa9d3d60623522b7dc89e60a5aef",
+        "manifest_sha256": "e512a28b20971663a53a28a26995f62c3e17e1c449964e11c12af45544e986db"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_train_012/windows.npz",
+        "trajectory_id": "turn_mixed_train_012",
+        "group_id": "54d870b6170a218e74e31c74861797a9eaba32d17baa01c0454cc849dc4ce05f",
+        "sha256": "c047d2d9199b18ee85283e12733d7ad9b74754cc55d90e121a2054d184c49aab",
+        "x_sha256": "b8a76c4d1aa1fa08b4628e7cce9578e77e294bb3cee50349f02958ab5df38228",
+        "manifest_sha256": "cafb1d72fda17f31b4c08f07f1e23450d8d5d90bc2755a5312c8173d713b87d1"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_train_013/windows.npz",
+        "trajectory_id": "turn_mixed_train_013",
+        "group_id": "77e3fde375cf71290088f17da190d7c584922db6a6b5b2f978fc9bec6cfae0d9",
+        "sha256": "fb75a66f8abae17244f521571c6818f085a412a89f42b4294981f9c78bab85b2",
+        "x_sha256": "276591102068f19e745d8f53c6d55ed04425dc18504a57f4b441a0cfa32f45a1",
+        "manifest_sha256": "cbc5c16602e33ecde497a850541f3dee1f86db483088332846d3a0723298059a"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_train_014/windows.npz",
+        "trajectory_id": "turn_mixed_train_014",
+        "group_id": "ff43a1fa7680c2cf13cf51a5a58ed3aaa7fa4da7de711538c47eb9574ccfda28",
+        "sha256": "7580c1914f60d305bd2b238d412f461f77a4a1e272a248776f8861efa4ed3aaa",
+        "x_sha256": "432dbfd0e525da6795f77574f92808fc41fb9ffb653236543f7a1d1afcf63fa4",
+        "manifest_sha256": "069f14c0089ca8d1a038a4daa6852173148accd9baf415fad600d026b1e3555e"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_train_015/windows.npz",
+        "trajectory_id": "turn_mixed_train_015",
+        "group_id": "73aef2d9fbefd3d28920cf7faa53a02395a05a03d2601028c8567a651a074770",
+        "sha256": "64b0a89135dbafacc921c8df57574d3bff6cb3237fb3f60b7aa8641b484076b2",
+        "x_sha256": "2f424ef1d79f66df74917f11c07942764fb7bf11501bb96556d1b4d3fcbe5c15",
+        "manifest_sha256": "f30eff394a31ce118c22de3dfad9535921c3530c14a68eaa7088866fc924b94d"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/pillars_train_001/windows.npz",
+        "trajectory_id": "pillars_train_001",
+        "group_id": "166b553075c887f4ef90b490ad8fd1e8089d0fc33450b1efbf72ae51dfeace77",
+        "sha256": "a35d5905c8fd6179d6a097ac19317a7ca557e295c180c0cee0bc88e7359af274",
+        "x_sha256": "0984eec72aeb756d9960544ce04f39a62329b8e06d5bc165bb3688cab435253b",
+        "manifest_sha256": "fe50b457f7a6fbb54dea052f2710c088edd32937ba0aea35037740bcc4948e30"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/pillars_train_002/windows.npz",
+        "trajectory_id": "pillars_train_002",
+        "group_id": "417a8ace9c851a961eb258adce92fded9d025032c8cae47989a7dca49385d40f",
+        "sha256": "1624dedd3cf8d3882a7ccf5a5c807389267313c2e30cf2e439a71b4064214fda",
+        "x_sha256": "70fb04ffe442e43d0fae64e2f9afc665429dbd21542b3641f8c60c8cf08a216e",
+        "manifest_sha256": "05699a0cd28dcaa17c9270c8dc006633c5731e5510f8340fddb40b25c71cf346"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/pillars_train_003/windows.npz",
+        "trajectory_id": "pillars_train_003",
+        "group_id": "99e160ec927725e676238c90029a5bead5a1324426c6e3f954a1e855d5d8c687",
+        "sha256": "b49b9efea94c7a72d73c720f8e856c097e449bdf6f6b2284c0586efc61f460ce",
+        "x_sha256": "068d2be8a2189b92e37ac5bd030572198de8cb4b1bcecd086f602ef9e4c922bd",
+        "manifest_sha256": "dc9955b2ddfc478f7e862c68a67f2a70fc44807a4e80d754f0dc96674bef5904"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/pillars_train_004/windows.npz",
+        "trajectory_id": "pillars_train_004",
+        "group_id": "7cbff6294f4dbbd763cec236259f45c5333f35f5087b491301060a70264d110c",
+        "sha256": "cdc96c636a84aa540152504d9733cd730ff552dadc6d240a2d94813d61fc17e3",
+        "x_sha256": "a668659f491da2bd503744303cc1e669ecdf91c4fb96cb59becb060f8ffa626b",
+        "manifest_sha256": "fdfc346193875d49377a24bbca6323268a37ddce4d0bded6346d0ed8f1292530"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/pillars_train_005/windows.npz",
+        "trajectory_id": "pillars_train_005",
+        "group_id": "76813fc1331023d5094ebc8de236d95607e487e2de34c3550605b981e21a5048",
+        "sha256": "2bbf3e5dbe46d54b32ddacebab91e16f2cd8b44997e1754cf64b63f76775f9b0",
+        "x_sha256": "2ac22f9131dfcec8fdd5b7d2f44c3cbd15a3e248ed3672c093af2dce55cecea8",
+        "manifest_sha256": "9fead8c6ae9d675cdc046fdaebba5e65ff7633b6ef6227a13574e423ccf14a05"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/pillars_train_006/windows.npz",
+        "trajectory_id": "pillars_train_006",
+        "group_id": "34a7e2d324d2c7ebf67792b03b3acaf35134777f9cfe2b37cfee73e7d1e8d965",
+        "sha256": "9b55edc5e04e56abfe971fed2741c52a089e1b37d1db6737c65402d90deba823",
+        "x_sha256": "971d573b10e40c0d7acf98414539df1f5dccc43ed1b30890b44ac5a083e99d74",
+        "manifest_sha256": "f5ae88ab8ff262dddf5d40a8c8f40fcdebf8e6037f57b161accb01476f6972b8"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/pillars_train_007/windows.npz",
+        "trajectory_id": "pillars_train_007",
+        "group_id": "713a0619096b234a92008ec723dd303ed93b83a48818a9ebee9c63142e0aa586",
+        "sha256": "89f4f0592643ba66b73efa2975f56d819132cac37597e7c09919280e5aa25a2b",
+        "x_sha256": "eb4d2abdcdbb4f7b68ed12463c0c111644bafbd17ef11ed697c9b4f3516f62e0",
+        "manifest_sha256": "16da995e51438109eab0f6e43d2e8ca677bda4929c2710d1ca8c08bb7755492d"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/pillars_train_008/windows.npz",
+        "trajectory_id": "pillars_train_008",
+        "group_id": "b2d23e3bbaca926bb6e839a4422329d37df61d39fe4d628e19edba920e1ea074",
+        "sha256": "33cee0059acd021a9b5456c51e5f76c5132dc2cfd771f51e6973aa616d026cf1",
+        "x_sha256": "db9e07e360076e7061cb8195b6c7678b709edf566f6037ffdf23c78b8f247324",
+        "manifest_sha256": "7d1026d797cfaf3d673e5ab6869ee79a3537ea38ba72afe183c66308cc37a146"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/pillars_train_009/windows.npz",
+        "trajectory_id": "pillars_train_009",
+        "group_id": "659705f158ecfd6cc9379f6651e26bc34db1d3de854a66fcc2b0fcc3f37fb738",
+        "sha256": "5147697b9a0856cf0827f689b205ed2f36b616235a80c3ddf23c7b0182e35ad5",
+        "x_sha256": "c7ef2adc3c7dc3d7e0a31ba213627764f5f3420297b7086c702e9d2e0d2ae2a1",
+        "manifest_sha256": "38fbeda0405289cb321be5bd973b3efc9d7263c92f098e12121ac41239b5b1eb"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/pillars_train_010/windows.npz",
+        "trajectory_id": "pillars_train_010",
+        "group_id": "dcc0effa51aa897f37bd2ba1f2e07937b7718d55b3a5f15aa8d777e72f872f0e",
+        "sha256": "00864fd1907d5a75a044edc19a4c1168b54c707ce682b3e84b07106299f66437",
+        "x_sha256": "784681238d9d7508c141c4d9862dca129cc4deb369ce53a2ea3fef6955e8cc2a",
+        "manifest_sha256": "2e56f9c82e723611386d6c853198f1bd04f2b1faee17d929955d65c1facb599c"
+      }
+    ],
+    "validation": [
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_validation_001/windows.npz",
+        "trajectory_id": "smooth_validation_001",
+        "group_id": "cf23ceb7cdd77d0ae9308ad379942db98a00588d00bed8df670d789cb74f7e7d",
+        "sha256": "135f54e516d6d89e04c886f94c1c4e68ef7275e70d3cd89ce04f26e50aa14e85",
+        "x_sha256": "8b5219fbcf7763ba929c46ec37ff5d504601fae502317e4b66cba06289ed6f47",
+        "manifest_sha256": "dc331a1fb307ee27618a71520055a3413898cff1b93b5b2d93d73c0f78f29df0"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_validation_002/windows.npz",
+        "trajectory_id": "smooth_validation_002",
+        "group_id": "f00cb3e845604388e6600ba8d4cc64dbaf7cfbe2a3bf89bd0ad8802568d590c9",
+        "sha256": "4579144841da0a5287b2fdc4842838d47a3229e09f8f15df09368cc9466a6966",
+        "x_sha256": "329bfbdd3e269c2c79e73521820cfd893214be7c8d407bbb0719abf4362cf6c7",
+        "manifest_sha256": "fef90d263d54ef0010ddea4728441e43baeaadfb93c0e177f2fb32dfe3307c7b"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_validation_003/windows.npz",
+        "trajectory_id": "smooth_validation_003",
+        "group_id": "7662ccca271e1ea3f826a3b591bbe8a03a35497e9930c382bb9c8914bb9b5e8f",
+        "sha256": "54280763f504f7e70ffaff5d1921ef3fcde0ad2820ce3f2de3136b2ae5a33b5f",
+        "x_sha256": "53b4a3c798dc28fbe927fba5611d588979f789f58b48f3bcee8e1e4573cb169c",
+        "manifest_sha256": "d6ef389488cb6f207f816cfd49c944b8421a84770a9d543ddde9ae6535a6b238"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_validation_004/windows.npz",
+        "trajectory_id": "smooth_validation_004",
+        "group_id": "273f8c36009969154974330ec5fac5cfbd2ef7f23c8a8b94c073a1c2d87b600c",
+        "sha256": "e7e100ebfab00290935d5a30ffb5a025be20ca6d3c751d6459428eaef9d43b6b",
+        "x_sha256": "77840a5c2e4855bae34496340e5e93077809b62fd5de2522402ab8c89247774d",
+        "manifest_sha256": "16bebd4c89bcf274bf1ca0975c8b231ddfd714d0a28d4103211cf671a0b7ea18"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_validation_005/windows.npz",
+        "trajectory_id": "smooth_validation_005",
+        "group_id": "530ca75ef1866ba99487491379fd35ff2271927629a77b3eab30bf3f66527974",
+        "sha256": "9170a0e6fa1e4d34f3ecc5937dd300e6a7f2f2239815be5df18a65de9b304648",
+        "x_sha256": "57084d5c5547a2be1d7243c9eac90d0ac895e5d29578ac736c449392dd0d1365",
+        "manifest_sha256": "f64bbf44df0deb9c49b22a570881230abefe416c851709ccb64380038e96b3f4"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_validation_006/windows.npz",
+        "trajectory_id": "smooth_validation_006",
+        "group_id": "4bc8fd2bc202078d8ffd802af8f547102d0a3233862eb162c1d7a324e3773730",
+        "sha256": "dedaa3ce61ee6a7d277f7614b3ada86d69ae935e58a00e00ec8020d331021932",
+        "x_sha256": "e6f7c92e98e59f8648426c38a2c53d81d5482bd7cd56ce971688c76b540e8737",
+        "manifest_sha256": "2321273ab7b3254130ef06ea0157bd0c1951b93084a2e27ebd8e164ada318fe1"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_validation_007/windows.npz",
+        "trajectory_id": "smooth_validation_007",
+        "group_id": "0a4f0086a7271676b33d0b8a166fd39f6f84498b56ce0035bfb3da9e3bc50b20",
+        "sha256": "7a8d6958dbf2948a9c224c8db39c823e615beddf5b2646a75b09ec95830593d3",
+        "x_sha256": "2f1b39f54877fba6fd06e654719c5bf2f5961cd4a739eb26d40158c56918fd1d",
+        "manifest_sha256": "7496d10ba61c711e2e5dd10383bbca77a880dadbe0225c438032d53b0fe04fe9"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_validation_008/windows.npz",
+        "trajectory_id": "smooth_validation_008",
+        "group_id": "52a5c3314366db6e5dbaeeeb39373a41956e4cac1912ba612f8880e052796eb3",
+        "sha256": "a54095278b926e757963f0d5c7ba52c04a7f0028b917f3369aca106cfe6fa1f9",
+        "x_sha256": "dcda3ed1cb6f9004c4f0d84b804f37a53143d17134a089f0d5adf942c566eea1",
+        "manifest_sha256": "69b74908e3758740b716346842058b6fdfc7b1d2253a1f0a12736f876bcc47de"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_validation_001/windows.npz",
+        "trajectory_id": "mixed_validation_001",
+        "group_id": "d5c6c74ef00d6db78775c5941537eedf5e0d5a30590502c3c060cc924ff467a8",
+        "sha256": "011a355c73518a57d3bae64cb2716d58c2cd63914eaa9152721313a6fec18ed7",
+        "x_sha256": "285d6e58044dae4612554f371c643582e8995b60ec2ef8438baf76331c5466df",
+        "manifest_sha256": "1a331122aa360fcf4df66a64fd4c929010131a1f148eeec85e7ac9cd2b57b92c"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_validation_002/windows.npz",
+        "trajectory_id": "mixed_validation_002",
+        "group_id": "76d4220d691fa555b164757b4b8f108ce83e9434eb66e4de621a59af34986593",
+        "sha256": "a7224404573d366999476ee408cc72afde23fea9926df9b3090a4c95da910922",
+        "x_sha256": "1cb32822ecc89615e5d5b6390512925bd64b1ade75a3acad5935b0972dbfb4fd",
+        "manifest_sha256": "2ea9685d117a0bb25aedd2f029c71c121602c3f8f743e4c32f174823252df88c"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_validation_003/windows.npz",
+        "trajectory_id": "mixed_validation_003",
+        "group_id": "3685666ac8a495499c7fc9b95949b2a95c6878df6584a4768d616d6512fac495",
+        "sha256": "13a6f1e69df2345d7ab3f28d1a76b7c80046e9ce9750ea1430689d01db2f2a00",
+        "x_sha256": "2e34f9eff63fd9046f85e467b070dac8303c35a290c5e20468a85c2ebe541dbf",
+        "manifest_sha256": "8b4163caa9bc55d3de6ca2342ef4ed142c1b1a5cb96a8323cc5ce35dc6226869"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_validation_004/windows.npz",
+        "trajectory_id": "mixed_validation_004",
+        "group_id": "bd9537306bbd77d819928ee7d1f9eaa5045180c45346fcca9e2691f5976066fb",
+        "sha256": "9fbf9dc976cbd51eb2a72fa8545452b321bb871563c732b2c0abc280bc349a9b",
+        "x_sha256": "2cdfbbca0ce1ceea5dddfcd0ec04af63779518b8dfa8763f2167adae6ba0c42f",
+        "manifest_sha256": "feb44773cc4ebd7e2d75313c35b82114f57bd2973b1c61a0884807ef4227cd48"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_validation_005/windows.npz",
+        "trajectory_id": "mixed_validation_005",
+        "group_id": "7050fc15b843c0b3990cb8bb23f39cece06dd879f3f5be933615780c3f0ddc5a",
+        "sha256": "5fe9d9bcc07390cb68c92cd2375f7041825807d754baf7122cdf75176c3dfbeb",
+        "x_sha256": "5502fa7976d07faae9f8d5f165991d6b874e6f4ee1b3f7a4adac85afd0f7c3a2",
+        "manifest_sha256": "ebd89de71c69262a19e1ad2217cb42389cd53fd6e49cc1149a9d3356d8be2ed8"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_validation_006/windows.npz",
+        "trajectory_id": "mixed_validation_006",
+        "group_id": "108fe03d5e6cb4af2df78e29a0db8b6f0f710a3c3f1f94896b4676ea2c762627",
+        "sha256": "fbb80a12af009814e699e4235a388145e80d5b7e8d1f014d85069bc6452c9a80",
+        "x_sha256": "b231443cccc669a32ecb5e88bafe55d6cab66d25f956e4d70e2a21b7fc758194",
+        "manifest_sha256": "cc810e3a824a63779df9f646aed2fb3f80ccfb1e47256e4c5eb613f8e839542f"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_validation_001/windows.npz",
+        "trajectory_id": "turn_mixed_validation_001",
+        "group_id": "eed4740e8839f7bd3997013061fb5adb69f957f8e8b432cc75acede1b0498ef2",
+        "sha256": "0e7a103b38a67ad8732988e5ba9b21574f623ebb080d883efc0aa87af874bdf2",
+        "x_sha256": "cfb5c9cec1883eed9674dacffb21f90458d7056cef16cf9c385105819189db35",
+        "manifest_sha256": "30fe210c47cf63ffa28e3e60326fd3f7c1ce9b01e092d3f9cfa537761714531b"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_validation_002/windows.npz",
+        "trajectory_id": "turn_mixed_validation_002",
+        "group_id": "89d86f5d0271dd89e80b4f0a6e876ff3fed03a35f96ef745b7f844ec81353af1",
+        "sha256": "916a28453e17bf75f27a8bbdec4b7cc0fba95776aed9100f35e7578129bba811",
+        "x_sha256": "bd06e858bde840b91de1094bac0456243287635b354d148be0af8829edadf7b0",
+        "manifest_sha256": "ae831293e4f5b20ce99d189e693fdc78cbebfbe6619933f0191c9fc5c20690d9"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_validation_003/windows.npz",
+        "trajectory_id": "turn_mixed_validation_003",
+        "group_id": "c14f35c088e24cec59372420f78a5cf07f319f62c12c605a94cf5d31a8d463ab",
+        "sha256": "90bcc75f95e7ae800573c90aee443cd0a9f9cb700d992dc1863f1ec47c0faefb",
+        "x_sha256": "39072a107f64762cb1cf29e868fd76bbed880729277875bf54a57c1aee625a10",
+        "manifest_sha256": "b76ab8cb78b399c2c998cf9ed5136ad7300a4f5f7ec7ba6db1fc51d211dd0acc"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_validation_004/windows.npz",
+        "trajectory_id": "turn_mixed_validation_004",
+        "group_id": "5917b4e4b74e69e2149f2f1129c6fd5f574459e75bdd26e219b4dd75fd11cf09",
+        "sha256": "d7d713d755398f2e3909b06dbbb3cd61a9e76c6fe2eaec2ab47f7121faf3e891",
+        "x_sha256": "aeb34a2b0b915f2107e73c3f840523269c1a5a3f3100aac6ea81b3f2e3ab9734",
+        "manifest_sha256": "e71b0df7d84fe2eb0ae2ac38a771ecf264a2023b56f7dd319c4d96331cfded94"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/pillars_validation_001/windows.npz",
+        "trajectory_id": "pillars_validation_001",
+        "group_id": "038fa3f5ee1e6396a7f7da63f72720cf8fa68b151ffd7e9023ab7fe3423c38d7",
+        "sha256": "03bc3ee98e7ccbba9de05c619807f2a0a3618eb213edc4cf67e44f2acb8a1501",
+        "x_sha256": "54cbdd8e7ba366136cfec9bef23f2186cf2a0db887368baf83bf2b865bd59b9a",
+        "manifest_sha256": "3f12cc25be2611cae0f0e6d3a8eccd23fef266f0559eca0b7d0558135b36249c"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/pillars_validation_002/windows.npz",
+        "trajectory_id": "pillars_validation_002",
+        "group_id": "b8eb5917e0663e48f8465d9664c5d15dabf53d4197788f00b96e6b324175ffa8",
+        "sha256": "baa1a927ef8f2b7f3040cea6ab59400d4d920499211e2e8a8a36e4a0bce59ed8",
+        "x_sha256": "701c3e7594a2b2e8b2b02e4e6397fdda355cb5c22c7c9e583232066b1a9d0f8d",
+        "manifest_sha256": "aecdf5f2701800541ef8a8b44e9c38f72ad19a42e2fd25bc71420b6058d43517"
+      }
+    ],
+    "test": [
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_test_001/windows.npz",
+        "trajectory_id": "smooth_test_001",
+        "group_id": "3593799d78a6cfe2c4e216af09589d1011ba067a74ad7c9dfa9962c642aad766",
+        "sha256": "872e40bb2798e904dd3bbe907def228c01dbec2bb78c61c4b948943aee085a0a",
+        "x_sha256": "19983fb9b5c2b03afaa450c8d34eb20d7270d97e106b4b1eae4a0b7051578405",
+        "manifest_sha256": "17447396a2085634e4e2bd8858fbaaa9d42e021481482141d97dc5d0fcbf3615"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_test_002/windows.npz",
+        "trajectory_id": "smooth_test_002",
+        "group_id": "1ac53ceb41a2d280456d071bf3695f1f4bd0d470791d20f2eea25fce1d606b93",
+        "sha256": "8db6696e0ce79a496a2799d041542a5d8b44c285105ea5432ff8324a44ee6a8e",
+        "x_sha256": "80fc659a4ea0999b8a64e22445196036667401660a25c04aabf27bff8a7e9175",
+        "manifest_sha256": "11e1197e7e117cb8d1025a27a01ca3278363904f18f56d7cc090c8a438e4765b"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_test_003/windows.npz",
+        "trajectory_id": "smooth_test_003",
+        "group_id": "a09102474cb796ed3679ce4e9db5671b801acc780b759a75624bf14c6ee2d94d",
+        "sha256": "3661bc50a30d8c86a720e56d81c37ff27203d0c62f7324548fc6ce7e7073b312",
+        "x_sha256": "60a47bb1340658f226ac19d420481000e89edb87d7f904a87bd1710f148fb5e0",
+        "manifest_sha256": "167a9ce40ad87c527bf943b1f35ed9e115b11813a59c11f28d89f077ea225bd2"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_test_004/windows.npz",
+        "trajectory_id": "smooth_test_004",
+        "group_id": "87acd37e3dee87bd3c533df94857377927592b953408527b3c3939ef5997dab0",
+        "sha256": "81d99072970a6f76a3738e255889de34831c772c1f52a10ab9e70acee90aa775",
+        "x_sha256": "a86452cd93cee4c2f8d8a2dd905ec0581e060d49d7523d9015987bc4b08fda91",
+        "manifest_sha256": "c367936f6d55fb28becb94bb008170d5e6206bce87ed31bb70eb10392baa1ed7"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_test_005/windows.npz",
+        "trajectory_id": "smooth_test_005",
+        "group_id": "1b3885573dda5b5dde08bc04545e5becdd097e1941697c762da5b82a18a66f85",
+        "sha256": "eec3c1409bdac270bc093b05673b2e7b535f746720f1e833d995311233340549",
+        "x_sha256": "bb2b2828958d64459bdc078a148cbd13127c9a00ec7a541b8d20b5eb52aa044f",
+        "manifest_sha256": "e37dcae113c4bef3b614a8fede4810b57c59786f546152cfcd4ac163f88f8822"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_test_006/windows.npz",
+        "trajectory_id": "smooth_test_006",
+        "group_id": "9cf69e36297ab1d10f0ff98d4388160b9d5e1f88ee96c9b300a6291c3fbeb208",
+        "sha256": "a1f37d25da519957df809b14a0db0e4b11c5e2ecd8fc1d7a2854d86f99cf7dd0",
+        "x_sha256": "0147c5dbdfe5694cd026de9cacc58ee4c7702db2e47d9e74b3950f2240b9167a",
+        "manifest_sha256": "4836caa2ad4cbabd0a38a6110892df469f810e3793bdb54fdc4c399ffa0bd6eb"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_test_007/windows.npz",
+        "trajectory_id": "smooth_test_007",
+        "group_id": "0b3aa8df0e80ccb5cb423da4f08e473c2bab151b4d531935a293c86f41b88f57",
+        "sha256": "b61a71826fee8c415adb0f82eaa320861563a4db9962ed7340570ca1750d13f9",
+        "x_sha256": "d526bbf688562f18ec6311a03a967fa3a54a20054b2271024891056041084bf0",
+        "manifest_sha256": "f43dba7fcda0cb5dca2518848a30cff979cf28f73b2306d7b458ff299eb09807"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/smooth_test_008/windows.npz",
+        "trajectory_id": "smooth_test_008",
+        "group_id": "618069f6ba8007bf9d3115f045c19304ab380be3f43561aa9942656dc531082b",
+        "sha256": "d2cf7850152e48ec59811aec692a2af36807b0d969c77c6db9bc3085662c6ea1",
+        "x_sha256": "496c1509231d8a2461b7040032dfae51c09f8475a7e94df96d961578071e00d1",
+        "manifest_sha256": "46dbe6719f094e6a7d241de6c4fc4821064633a21f63d628af818ddc2b32ffd6"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_test_001/windows.npz",
+        "trajectory_id": "mixed_test_001",
+        "group_id": "329804b571b3c4ab6d1ff5caa26f076f4f892dd5064f2509d8c5e4d85432fbb9",
+        "sha256": "88d82d4f37a16e5d8161e40ded40a92d31cba1c7ed6ca2b54060a14799d353db",
+        "x_sha256": "10fe64c618a6c926b281ccdd759d967ec5f0fa6dcc29bf499e8fbf52b9b3dc39",
+        "manifest_sha256": "ee7c9caa2f77b04689153f1eacb3e4a8c243bede562d130147635fe928aa0665"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_test_002/windows.npz",
+        "trajectory_id": "mixed_test_002",
+        "group_id": "dbed3aa554aa38e38d287c9a205c1b58569cd7506460fd6a920e39fe6cd631dd",
+        "sha256": "b18d9578e2d83683b586d3a96d24fb9f7c33526ac00f64d3c7b714b0cf0f06c0",
+        "x_sha256": "04fb1d1c7889331b7e18170488f1bc1c8135d0f3bcbb586f43b72624b4d510a2",
+        "manifest_sha256": "a7d9223dc2f33abf40a07e1a66fca788fd5b4cf6e9465f0f22ee50d1c882bae9"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_test_003/windows.npz",
+        "trajectory_id": "mixed_test_003",
+        "group_id": "03b26d162c7587fb8a5d6651f7cfd9d280405740405ffb1de600974a94444b5c",
+        "sha256": "2b1c308c55f84c2d4679b497508f0c392fdec9a63aef9bd50ca57df7daa140f3",
+        "x_sha256": "0892927eda69d02c4ee85bca9d3744635ded51ec061fb566e099c1501aeafa65",
+        "manifest_sha256": "dd479d87e333ec8795be468aeba8a40ffded1ec8fae0b5b0f73723d5fa094f1c"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_test_004/windows.npz",
+        "trajectory_id": "mixed_test_004",
+        "group_id": "e0550e7045e95cfc4e0d96184d15b44f615f80b848cd07dea10dcae72aa5b396",
+        "sha256": "1ccd57aba3785a314e16a6f3edbf003f40d00851602bbf59467b54dfcee754d4",
+        "x_sha256": "ee5fda36663cca5eb7493ae92384e81cd3b77530d49b3dfe0518f05eff00fb84",
+        "manifest_sha256": "af4b3d8d9c68f9ae674e859b7e954d551de172ef6b84c51f65cac7f888a7e512"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_test_005/windows.npz",
+        "trajectory_id": "mixed_test_005",
+        "group_id": "733d7bc8ff5b48fb6ccd930c1c8ac3372f856953d8ef0784523d2ec279244ef6",
+        "sha256": "1c4d897042b07f6f71b8cb0297b948a8170364e1783ddbefac78f992a0f053c4",
+        "x_sha256": "6f789d67ad3ab11ec89d407190f0cf048e1f731214841f11161ae456691cbea8",
+        "manifest_sha256": "c9c3fd7716ff8df0a36299e7384f834b3d58da5b6e502900eb050874b249c0b7"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/mixed_test_006/windows.npz",
+        "trajectory_id": "mixed_test_006",
+        "group_id": "2cf7533ee438ff2c59520df92248cad4e239cd11c874db307429b89946a1d664",
+        "sha256": "ba78863a4918932333dab21cab5d73a4196e96c5cfba129110750154eead9fc0",
+        "x_sha256": "490b423d98e1f70d93d440748d46cd83e1208701d9a63537c513332a803cbdc6",
+        "manifest_sha256": "62bdb01a7b119c1bf68153b8c1a91006403c176393bf2c35bac0bc0871fbb55a"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_test_001/windows.npz",
+        "trajectory_id": "turn_mixed_test_001",
+        "group_id": "30829187d0a3679f5c1dadb9ef78968293bb67fe1a3c4d44b6f0850af6baa72f",
+        "sha256": "875d7e30973ec58404ecfa910ec98395e357e366b49e119c41fe516b3b772058",
+        "x_sha256": "d1c68d65d9a5f7d836ef0f25d82fa89b7a36b63b2bbb6c7eca1e42dfe4770c60",
+        "manifest_sha256": "b19bbab7030966ea2314ba2fe970efa123bd22e5208e0510fff3372c15874cb4"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_test_002/windows.npz",
+        "trajectory_id": "turn_mixed_test_002",
+        "group_id": "58065edc4c48ea1086d87e0a75cf8d1fee363e536d764d3b7e04e9f1e105a39c",
+        "sha256": "0741a9cb6922599bbdacdad2adc88f99b9cba55a6e3bf810dfce01b01e15066e",
+        "x_sha256": "689336daec2b02b3c9612807f1db0e54455b01e65f745c041056b3b1ea118147",
+        "manifest_sha256": "df44e4c09578b83c9f7c3254027ce48b9f608952c5c25629b383aee8f0fdff05"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_test_003/windows.npz",
+        "trajectory_id": "turn_mixed_test_003",
+        "group_id": "104d5de48893f95ef11c5a2d8c9ccbd92b892b3f2a9ea2703a7ae09ce2d590d6",
+        "sha256": "5fe56697e56725339e752ccb63a5ab94d3cf5ae27e47b4e71ecb4ec29b7c5924",
+        "x_sha256": "40a1913a4d09c8e9372a53aa43e5ffe84c4034817dbde97c4dc9c5a2d54e9df3",
+        "manifest_sha256": "9be9fa42283d26270c665126622b12541b7840ba5d30764c89c4a3ada4374b56"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/turn_mixed_test_004/windows.npz",
+        "trajectory_id": "turn_mixed_test_004",
+        "group_id": "198d8ff56996c5ad7bccdcaf5958ddc4983b55ae2a585bdd547703f5fd44071e",
+        "sha256": "d07a9f5bd9b7a16c7052fe2e5e9fd4349c75b790dd2af969bb24e6fdd6c7964b",
+        "x_sha256": "7c05f83ee4869e19c56080064f4cb423c972539bff8bfc831b76aa9e8e8b26d8",
+        "manifest_sha256": "7f38d46aa528fb2306b119a834505b0799bf4cb88418b747bff83d63928d73ca"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/pillars_test_001/windows.npz",
+        "trajectory_id": "pillars_test_001",
+        "group_id": "4d5377dab977c17d80075a2eb0c5567fb87088309afebd9936e30ebc7e3c9155",
+        "sha256": "628d4d7cba4e0aa4e929ebbe23a9d1e8b16fde843c64b2fef2b0cf4f6fe12ab7",
+        "x_sha256": "c92d24da65b00447a4d81e677b1e596214adcb2e510af5432b5e23d224b455b9",
+        "manifest_sha256": "2cee816c52dfd0f9a029a610bf4d8755869f99826ab4d2aca3bd2a0913e9a21c"
+      },
+      {
+        "path": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/prepared/pillars_test_002/windows.npz",
+        "trajectory_id": "pillars_test_002",
+        "group_id": "d8ee9d8628865b882380f81351e44d9606173387508ad2d0ee043bef7af52578",
+        "sha256": "03e31aaa46f67330bb1d9a4ce0b251e284892ca81f01c8aaae16214368442e79",
+        "x_sha256": "a179be1280fb8e397f3af574992da96e50bdd5bf7baa2ddb4fd5d8250e466a07",
+        "manifest_sha256": "17393f40082c56fc505cc97868ebf151e8d4b75da4ae10f079f2d68752c79efc"
+      }
+    ]
+  },
+  "fixed_manifest_hash": "17e85bc3cf90ba2c2d018f01161a0cf2d470acfc84e82bab428f1919ba95b204"
+}

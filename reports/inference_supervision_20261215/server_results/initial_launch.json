@@ -1,0 +1,22 @@
+{
+  "B_seed7": {
+    "pid": 1589,
+    "gpu": [
+      "0",
+      "GPU-7e4de448-a030-d072-5f81-3228967a4f3f",
+      "0",
+      "0"
+    ],
+    "output": "/home/yunqi/DARD-Nav/training_runs/inference_supervision_20261215_001/B_seed7"
+  },
+  "A_seed7_equivalence": {
+    "pid": 1590,
+    "gpu": [
+      "1",
+      "GPU-73f2c5dc-2e6d-7255-4954-bc639d2caef6",
+      "0",
+      "0"
+    ],
+    "output": "/home/yunqi/DARD-Nav/training_runs/inference_supervision_20261215_001/A_seed7_equivalence"
+  }
+}

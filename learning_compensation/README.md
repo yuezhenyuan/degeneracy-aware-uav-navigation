@@ -143,6 +143,30 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 \
 
 首次跑通结果见 [验证报告](../docs/LEARNING_DIFFUSION_SMOKE.md)：已完成30轮扩散训练；末端误差改善，但整段三维位置和速度 RMSE 回退，尚不能认定补偿有效。当前尚未连接导航闭环。
 
+## 第一阶段：输出方向限制（不重训）
+
+原始模型虽然输入了几何方向信息，输出并没有硬性方向限制。新增 [runtime/direction.py](runtime/direction.py) 在速度残差反归一化后，使用扫描端点的在线几何矩阵限制输出：
+
+`delta_v_world = R_est @ (I - P_body) @ delta_v_body`。
+
+`P_body = R_est.T @ P_world @ R_est` 是 FAST-LIO 的可靠更新矩阵，不能直接把 P 当成弱方向矩阵。方向增益为0时保留补偿，为1时去掉补偿；恢复时沿用已有的滞回与0.2步长增益，补偿权重随之逐步降到0。无效几何直接停止补偿。此逻辑只读取当前估计与几何特征，不读取真值或场景位置。
+
+原始推理与训练代码、权重均保留，原 `evaluate` 命令不变。新对比入口：
+
+```bash
+./nav.sh learning direction-audit \
+  --split runs/learning_diffusion_smoke_001/split.json \
+  --checkpoint runs/learning_diffusion_smoke_001/diffusion_002/best.pt \
+  --baseline-evaluation runs/learning_diffusion_smoke_001/evaluation_002 \
+  --output runs/learning_direction_NEW --device cuda --include-diagnostics
+```
+
+测试集分别比较无补偿、原始扩散、方向限制扩散；`--include-diagnostics` 额外报告训练/验证轨迹，明确标为诊断，不作独立测试。弱方向位置 RMSE 使用在线几何检测的弱子空间，不使用已知走廊轴向，并只在有效弱帧计分；不以恢复中的软增益缩小误差指标。
+
+ROS 独立输出可用 `online ... --compensation-mode weak` 启用相同的限制函数；默认 `raw` 保持原始行为。当前只验证离线计算和相关单元测试，尚未执行该 ROS 模式，也未接入滤波器或导航。补偿速度归零后，已经积分的位移修正保留，不重置位置、不跳回原轨迹。
+
+第一阶段结果与改善/回退时段见 [报告](../docs/LEARNING_DIRECTION_STAGE1.md)。当前暂停在第一阶段，没有增加位移损失、重训或扩充数据。
+
 ## 代码检查命令
 
 ```bash

@@ -1,0 +1,8 @@
+{
+  "weight": 1.0,
+  "variance_m2ps2": 0.0031811154913157225,
+  "equation": "mean(||(I-P_body)(DDIM(x)*y_std+y_mean-label_body)||^2)/3/variance",
+  "sampler": "same shuffled training batch as reconstruction, all training endpoints once per epoch",
+  "initial_latent": "original model.predict fixed pure Gaussian seed 17; no labels",
+  "ddim_steps": 10
+}

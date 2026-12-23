@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "loss": 0.0006279491353780031,
+  "parameters": 29699,
+  "contract": {
+    "training_trajectories": 80,
+    "continuous_sequence_candidates": 64943,
+    "endpoints": 21,
+    "sequence_batch_size": 4,
+    "config": {
+      "weight": 1.0,
+      "endpoints": 21,
+      "sequence_batch_size": 4,
+      "max_gap_s": 0.3,
+      "min_duration_s": 1.8,
+      "max_duration_s": 2.2
+    },
+    "normalization_variance_m2ps2": 0.0031811154913157225,
+    "target": "integral R_est @ (I-P_body) @ (predicted_body - label_body), trapezoid with actual dt",
+    "differentiation": "original deterministic DDIM 10-step prediction; no detach",
+    "seed_sampling": "stateless NumPy seed + optimizer step; independent of shuffled loader",
+    "no_test_files": true
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "completed_epochs": 100,
+  "primary_mode": "weak",
+  "best": {
+    "velocity": {
+      "epoch": 1,
+      "metrics": {
+        "baseline": {
+          "samples": 16502,
+          "trajectories": 20,
+          "position_rmse_3d_m": 2.404954653687701,
+          "velocity_rmse_3d_mps": 0.07469616587460402,
+          "position_rmse_weak_m": 2.363870537349564,
+          "weak_samples": 10852,
+          "endpoint_error_mean_m": 3.520623245767056,
+          "endpoint_error_rmse_m": 4.592668536598341,
+          "trajectory_position_rmse_mean_m": 1.96473382503261
+        },
+        "raw": {
+          "samples": 16502,
+          "trajectories": 20,
+          "position_rmse_3d_m": 2.2391449330293356,
+          "velocity_rmse_3d_mps": 0.07205316582278044,
+          "position_rmse_weak_m": 1.9374361036295353,
+          "weak_samples": 10852,
+          "endpoint_error_mean_m": 3.1993004480015697,
+          "endpoint_error_rmse_m": 4.091463837548181,
+          "trajectory_position_rmse_mean_m": 1.9088245761415963
+        },
+        "weak": {
+          "samples": 16502,
+          "trajectories": 20,
+          "position_rmse_3d_m": 1.9435330528833161,
+          "velocity_rmse_3d_mps": 0.0637464781249261,
+          "position_rmse_weak_m": 1.9374803239420035,
+          "weak_samples": 10852,
+          "endpoint_error_mean_m": 2.2194154083556787,
+          "endpoint_error_rmse_m": 3.5075570153212356,
+          "trajectory_position_rmse_mean_m": 1.4543606302154906
+        }
+      },
+      "artifacts": "/home/yunqi/DARD-Nav/training_runs/inference_supervision_20261215_001/B_seed7/validation_best_velocity"
+    },
+    "position": {
+      "epoch": 1,
+      "metrics": {
+        "baseline": {
+          "samples": 16502,
+          "trajectories": 20,
+          "position_rmse_3d_m": 2.404954653687701,
+          "velocity_rmse_3d_mps": 0.07469616587460402,
+          "position_rmse_weak_m": 2.363870537349564,
+          "weak_samples": 10852,
+          "endpoint_error_mean_m": 3.520623245767056,
+          "endpoint_error_rmse_m": 4.592668536598341,
+          "trajectory_position_rmse_mean_m": 1.96473382503261
+        },
+        "raw": {
+          "samples": 16502,
+          "trajectories": 20,
+          "position_rmse_3d_m": 2.2391449330293356,
+          "velocity_rmse_3d_mps": 0.07205316582278044,
+          "position_rmse_weak_m": 1.9374361036295353,
+          "weak_samples": 10852,
+          "endpoint_error_mean_m": 3.1993004480015697,
+          "endpoint_error_rmse_m": 4.091463837548181,
+          "trajectory_position_rmse_mean_m": 1.9088245761415963
+        },
+        "weak": {
+          "samples": 16502,
+          "trajectories": 20,
+          "position_rmse_3d_m": 1.9435330528833161,
+          "velocity_rmse_3d_mps": 0.0637464781249261,
+          "position_rmse_weak_m": 1.9374803239420035,
+          "weak_samples": 10852,
+          "endpoint_error_mean_m": 2.2194154083556787,
+          "endpoint_error_rmse_m": 3.5075570153212356,
+          "trajectory_position_rmse_mean_m": 1.4543606302154906
+        }
+      },
+      "artifacts": "/home/yunqi/DARD-Nav/training_runs/inference_supervision_20261215_001/B_seed7/validation_best_position"
+    }
+  },
+  "test_evaluated": false,
+  "normalization_source": "training split only",
+  "limitations": "Offline velocity overlay and independent trajectory integration; no filter fusion or navigation claim."
+}

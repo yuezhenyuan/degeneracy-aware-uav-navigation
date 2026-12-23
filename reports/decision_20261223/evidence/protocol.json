@@ -1,0 +1,18 @@
+{
+  "deadline_beijing": "2026-12-22T05:01:49.060128+08:00",
+  "budget_hours": 12,
+  "test_sealed": true,
+  "old_legacy_search_stopped": true,
+  "validation_policy": "Only internal development drives search. New validation reviewed with fixed selected epochs; never feeds hyperparameter search.",
+  "max_configs_per_branch": 20,
+  "max_total_tasks": 270,
+  "max_attempts": 2,
+  "resource_reserve_gib": 50,
+  "seed_list": [
+    7,
+    17,
+    42,
+    100,
+    2026
+  ]
+}

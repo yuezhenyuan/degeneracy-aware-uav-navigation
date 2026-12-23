@@ -1,0 +1,17 @@
+{
+  "seed": 7,
+  "inference_seed": 17,
+  "device": "cuda",
+  "precision": "fp32",
+  "epochs": 100,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "gradient_clip": 1.0,
+  "cpu_threads": 4,
+  "progress_interval_batches": 10,
+  "max_integration_gap_s": 0.3,
+  "model": {"kind": "diffusion", "hidden_dim": 64, "diffusion_steps": 100, "sampling_steps": 10},
+  "expected_trajectory_counts": {"train": 80, "validation": 20, "test": 20},
+  "expected_window_counts": {"train": 66543, "validation": 16502, "test": 17073}
+}

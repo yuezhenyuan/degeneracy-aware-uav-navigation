@@ -1,0 +1,8 @@
+{
+  "total_samples": 332,
+  "active_samples": 16,
+  "mean_gpu0_all_samples": 7.445783132530121,
+  "mean_gpu0_active_samples": 28.125,
+  "sampling_seconds": 60,
+  "notes": "Sparse snapshot means, not continuous utilization; active includes initialization and evaluation."
+}

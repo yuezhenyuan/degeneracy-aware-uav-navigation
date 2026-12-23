@@ -8,6 +8,7 @@
 #include <sensor_msgs/Imu.h>
 #include <ros/ros.h>
 #include <std_msgs/Empty.h>
+#include <std_srvs/SetBool.h>
 #include <vector>
 #include <visualization_msgs/Marker.h>
 
@@ -59,6 +60,9 @@ namespace ego_planner
     double emergency_time_;
 
     /* planning data */
+    bool rebuild_paused_{false};
+    ros::ServiceServer rebuild_pause_service_;
+    bool rebuildPause(std_srvs::SetBool::Request&,std_srvs::SetBool::Response&);
     bool trigger_, have_target_, have_odom_, have_new_target_;
     FSM_EXEC_STATE exec_state_;
     int continously_called_times_{0};

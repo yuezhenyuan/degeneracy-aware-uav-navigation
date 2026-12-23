@@ -65,4 +65,5 @@
     <!-- Other tools can request additional information be placed here -->
 
   </export>
+  <depend>std_srvs</depend>
 </package>

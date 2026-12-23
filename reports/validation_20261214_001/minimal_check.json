@@ -1,0 +1,124 @@
+{
+  "torch_version": "2.4.1+cu121",
+  "device": "cpu",
+  "cuda_available": true,
+  "configuration": {
+    "seed": 7,
+    "inference_seed": 17,
+    "device": "cpu",
+    "epochs": 30,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "gradient_clip": 1.0,
+    "model": {
+      "kind": "diffusion",
+      "hidden_dim": 64,
+      "diffusion_steps": 100,
+      "sampling_steps": 10
+    }
+  },
+  "fixture": {
+    "run_id": "smooth_train_001",
+    "split": "train",
+    "samples": 8,
+    "coordinate_roundtrip_error_mps": 5.551115123125783e-17,
+    "source": "/media/butterfly/软件/第二篇小论文相关数据/采集数据/runs/smooth_train_001/attempt_001/sensors.bag",
+    "window": {
+      "samples": 200,
+      "rate_hz": 100.0,
+      "stride_scans": 1,
+      "max_imu_age_s": 0.02,
+      "max_state_age_s": 0.15,
+      "max_truth_gap_s": 0.03
+    }
+  },
+  "normalization_source": "Historical smoke training split only (3 trajectories); test fixture, NOT formal 80-run statistics",
+  "legacy_split_windows": {
+    "train": 905,
+    "validation": 450,
+    "test": 227
+  },
+  "legacy_batch_shapes": [
+    [
+      8,
+      200,
+      38
+    ],
+    [
+      8,
+      3
+    ]
+  ],
+  "real_batch_shapes": {
+    "input": [
+      8,
+      200,
+      38
+    ],
+    "target": [
+      8,
+      3
+    ],
+    "context": [
+      8,
+      64
+    ],
+    "time_embedding": [
+      8,
+      16
+    ],
+    "noisy_variable": [
+      8,
+      3
+    ],
+    "denoiser_concat": [
+      8,
+      83
+    ],
+    "prediction": [
+      8,
+      3
+    ],
+    "DDIM": [
+      8,
+      3
+    ]
+  },
+  "total_parameters": 29699,
+  "trainable_parameters": 29699,
+  "encoder_parameters": 19968,
+  "denoiser_parameters": 9731,
+  "raw_fp32_parameter_bytes": 118796,
+  "buffer_bytes": 432,
+  "existing_checkpoint_bytes": 127637,
+  "existing_checkpoint_sha256": "21b2d51a68f1b03db92ac476e78d0f730ae018cc293dc967a7e71bb0f31e297b",
+  "existing_checkpoint_unchanged": true,
+  "explicit_forward_loss": 3.228980302810669,
+  "production_loss": 3.20406436920166,
+  "gradient_norm_before_clip": 1.991004228591919,
+  "gradient_norm_returned_by_clip": 1.991004228591919,
+  "all_gradients_finite": true,
+  "alpha_bar_first": 0.9993687272071838,
+  "alpha_bar_last": 2.428572258850181e-07,
+  "sampling_indices": [
+    99,
+    88,
+    77,
+    66,
+    55,
+    44,
+    33,
+    22,
+    11,
+    0
+  ],
+  "same_seed_repeat_max_difference": 0.0,
+  "batch_partition_max_difference": 7.450580596923828e-09,
+  "denormalization_roundtrip_error": 5.551115123125783e-17,
+  "fresh_model_physical_output_max_mps": 0.02194761075591403,
+  "existing_checkpoint_physical_output_max_mps": 0.005328027065843344,
+  "finite_physical_output": true,
+  "optimizer_steps": 0,
+  "weights_saved": false,
+  "seconds_predict_checks": 0.16052740899976925
+}

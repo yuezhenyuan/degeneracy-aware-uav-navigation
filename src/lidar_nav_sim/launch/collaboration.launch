@@ -1,0 +1,46 @@
+<launch>
+  <arg name="scene_variant" default="smooth"/>
+  <arg name="auto_start" default="false"/>
+  <arg name="rviz" default="true"/>
+  <arg name="imu_profile" default="ideal"/>
+  <arg name="imu_seed" default="7"/>
+  <arg name="lidar_range" default="15.0"/>
+  <arg name="mission_timeout" default="180.0"/>
+  <arg name="output_dir" default="$(env HOME)/nav_ws/runs/$(anon collaboration)"/>
+  <node pkg="lidar_nav_sim" type="transition.py" name="collaboration_scene" output="screen" required="true">
+    <param name="config" value="$(find lidar_nav_sim)/config/collaboration.yaml"/>
+    <param name="scene_variant" value="$(arg scene_variant)"/>
+    <param name="auto_start" value="$(arg auto_start)"/>
+    <param name="require_viewer" value="$(arg rviz)"/>
+    <param name="open_images" value="false"/>
+    <param name="output_dir" value="$(arg output_dir)"/>
+    <param name="navigation_odom" value="/lio/odom"/>
+    <param name="lidar_range" value="$(arg lidar_range)"/>
+    <param name="imu_profile" value="$(arg imu_profile)"/>
+    <param name="imu_seed" value="$(arg imu_seed)"/>
+    <param name="mission_timeout" value="$(arg mission_timeout)"/>
+  </node>
+  <node pkg="lidar_nav_sim" type="status_bridge.py" name="localization_status" required="true"/>
+  <node pkg="lidar_nav_sim" type="recorder.py" name="collaboration_recorder" required="true">
+    <param name="output_dir" value="$(arg output_dir)"/>
+  </node>
+  <include file="$(find lidar_nav_sim)/launch/normal.launch">
+    <arg name="scene" value="collaboration"/>
+    <arg name="use_navigation_status" value="true"/>
+    <arg name="command_frame" value="camera_init"/>
+    <arg name="adaptive_gate" value="true"/>
+    <arg name="imu_init_seconds" value="2.0"/>
+    <arg name="renderer" value="analytic"/>
+    <arg name="imu_topic" value="/sim/imu_raw"/>
+    <arg name="lidar_range" value="$(arg lidar_range)"/>
+    <arg name="rviz" value="$(arg rviz)"/>
+    <arg name="rviz_config" value="$(find lidar_nav_sim)/config/transition_oblique.rviz"/>
+    <arg name="initial_x" value="2.0"/><arg name="initial_y" value="0.0"/><arg name="initial_z" value="1.2"/>
+    <arg name="map_size_x" value="140.0"/>
+    <arg name="ground_height" value="-1.25"/>
+    <arg name="virtual_ceil_height" value="1.8"/>
+    <arg name="use_waypoint_height" value="true"/>
+    <arg name="waypoint_goal_topic" value="/collaboration/unused_goal"/>
+    <arg name="debug_log_dir" value="$(arg output_dir)/lio"/>
+  </include>
+</launch>

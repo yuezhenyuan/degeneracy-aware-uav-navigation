@@ -6,6 +6,11 @@
 void GridMap::initMap(ros::NodeHandle &nh)
 {
   node_ = nh;
+  node_.param("grid_map/hard_ceiling",hard_ceiling_,false);
+  node_.param("grid_map/ceiling_body_margin",ceiling_margin_,0.33);
+  node_.param("grid_map/vertical_inflation",vertical_inflation_,0.1);
+  rebuild_service_=node_.advertiseService("/planning/rebuild_map",&GridMap::resetRecovery,this);
+  readiness_service_=node_.advertiseService("/planning/map_readiness",&GridMap::recoveryReadiness,this);
 
   /* get parameter */
   double x_size, y_size, z_size;
@@ -754,7 +759,7 @@ void GridMap::cloudCallback(const sensor_msgs::PointCloud2ConstPtr &img)
   Eigen::Vector3d p3d, p3d_inf;
 
   int inf_step = ceil(mp_.obstacles_inflation_ / mp_.resolution_);
-  int inf_step_z = 1;
+  int inf_step_z = ceil(vertical_inflation_ / mp_.resolution_);
 
   double max_x, max_y, max_z, min_x, min_y, min_z;
 
@@ -824,6 +829,7 @@ void GridMap::cloudCallback(const sensor_msgs::PointCloud2ConstPtr &img)
 
   boundIndex(md_.local_bound_min_);
   boundIndex(md_.local_bound_max_);
+  observeRecovery(latest_cloud,img->header.stamp);
 }
 
 void GridMap::publishMap()

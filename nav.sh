@@ -13,12 +13,14 @@ Usage: ~/nav_ws/nav.sh COMMAND [arguments]
   build                     Build the catkin workspace
   test                      Run C++ algorithm invariants and Python sensor tests
   transition [ROS arguments] Entrance -> smooth/structured channel -> exit; preview first
+  collaboration [ROS args]  Independent localization/planning validation, learning OFF
+  collaboration-experiment --output DIR  Run normal/smooth closed-loop pair
   normal [ROS arguments]    Normal closed-loop navigation
   corridor [ROS arguments]  General corridor experiment (baseline by default)
   demo [ROS arguments]      Automatic 45-degree smooth-to-column demonstration
   experiment COMMAND ...    auto | axial | geometry | imu-audit | inertial
   diagnostics COMMAND ...   audit | collect --output DIR | analyze DIR
-  learning COMMAND ...      freeze | record | replay | export | prepare | split | train | evaluate | online | smoke
+  learning COMMAND ...      freeze | record | replay | export | prepare | split | train | evaluate | direction-audit | online | smoke
 Guide: ~/nav_ws/README.txt
 HELP
   exit 0
@@ -39,6 +41,12 @@ if [[ "$NAV_COMMAND" == build ]]; then
 fi
 export OMP_NUM_THREADS=4
 case "$NAV_COMMAND" in
+  collaboration-experiment)
+    exec /usr/bin/python3 "$NAV_WORKSPACE/src/lidar_nav_sim/scripts/collaboration/run_experiments.py" "$@" ;;
+  collaboration)
+    COLLAB_RUN_DIR="$NAV_WORKSPACE/runs/collaboration_$(date +%Y%m%d_%H%M%S_%N)"
+    mkdir -p "$COLLAB_RUN_DIR/lio"
+    exec roslaunch lidar_nav_sim collaboration.launch output_dir:="$COLLAB_RUN_DIR" "$@" ;;
   transition)
     TRANSITION_RUN_DIR="$NAV_WORKSPACE/runs/transition_$(date +%Y%m%d_%H%M%S_%N)"
     mkdir -p "$TRANSITION_RUN_DIR/lio"

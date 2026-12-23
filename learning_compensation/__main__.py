@@ -24,6 +24,7 @@ def main():
         else:
             p.add_argument('--checkpoint', required=True)
             p.add_argument('--device', default='cpu')
+            p.add_argument('--compensation-mode', choices=('raw', 'weak'), default='raw')
     p = commands.add_parser('export')
     p.add_argument('--recording', required=True); p.add_argument('--output', required=True)
     p = commands.add_parser('prepare')
@@ -40,6 +41,13 @@ def main():
     p.add_argument('--output', required=True); p.add_argument('--device', default='cpu')
     p.add_argument('--batch-size', type=int, default=128)
     p.add_argument('--max-gap', type=float, default=.3)
+    p = commands.add_parser('direction-audit')
+    p.add_argument('--split', required=True)
+    p.add_argument('--checkpoint', required=True)
+    p.add_argument('--baseline-evaluation', required=True)
+    p.add_argument('--output', required=True)
+    p.add_argument('--device', default='cpu')
+    p.add_argument('--include-diagnostics', action='store_true')
     p = commands.add_parser('smoke')
     p.add_argument('--workspace', default='.')
     p.add_argument('--sensor-root', required=True)
@@ -76,7 +84,10 @@ def main():
         evaluate(args['split'], args['checkpoint'], args['output'], args['batch_size'], args['device'], args['max_gap'])
     elif command == 'online':
         from .runtime.ros_node import run
-        run(args['checkpoint'], args['config'], args['workspace'], args['device'])
+        run(args['checkpoint'], args['config'], args['workspace'], args['device'], args['compensation_mode'])
+    elif command == 'direction-audit':
+        from .evaluation.direction_audit import run
+        run(args['split'], args['checkpoint'], args['baseline_evaluation'], args['output'], args['device'], args['include_diagnostics'])
     elif command == 'smoke':
         from .smoke import run
         run(args['workspace'], args['sensor_root'], args['output'], args['epochs'], args['device'], args['port'], args['resume'])

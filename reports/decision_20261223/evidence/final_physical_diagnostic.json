@@ -1,0 +1,320 @@
+{
+  "methods": {
+    "A0": {
+      "recovery_rmse": 2.726562360827111,
+      "trigger_rmse": 2.723962152418536,
+      "full_rmse": 2.070660285236287,
+      "endpoint": 2.7167279651950587,
+      "waiting_rmse": 2.784841070485316,
+      "waiting_mse_contribution": 0.6394866084254691,
+      "post_mse_contribution": 13.878482100993649,
+      "count": 300,
+      "worse_count": 226,
+      "overcorrection_ratio": 0.0,
+      "worst_trajectory": 12.492447208746377,
+      "worst_position_error": 12.600784076019178,
+      "improvement_over_physics_percent": -78.12847634095993,
+      "scenes": {
+        "mixed": {
+          "recovery_rmse": 2.0719563413578204,
+          "trigger_rmse": 2.069293226850483,
+          "full_rmse": 1.593390083105625,
+          "endpoint": 2.0621366440713906,
+          "waiting_rmse": 2.13152930209821,
+          "waiting_mse_contribution": 0.3294335984173543,
+          "post_mse_contribution": 7.469192490423164
+        },
+        "turn_mixed": {
+          "recovery_rmse": 3.3811683802964017,
+          "trigger_rmse": 3.3786310779865896,
+          "full_rmse": 2.54793048736695,
+          "endpoint": 3.3713192863187262,
+          "waiting_rmse": 3.4381528388724214,
+          "waiting_mse_contribution": 0.9495396184335838,
+          "post_mse_contribution": 20.28777171156413
+        }
+      }
+    },
+    "A5": {
+      "recovery_rmse": 1.4588744215366973,
+      "trigger_rmse": 1.3636097625320136,
+      "full_rmse": 1.3869574827214668,
+      "endpoint": 1.366727078351021,
+      "waiting_rmse": 2.2962172137699066,
+      "waiting_mse_contribution": 0.4194629396175472,
+      "post_mse_contribution": 4.469524879294718,
+      "count": 300,
+      "worse_count": 74,
+      "overcorrection_ratio": 0.7466666666666667,
+      "worst_trajectory": 13.045474488295092,
+      "worst_position_error": 13.19170516133678,
+      "improvement_over_physics_percent": 4.690579751750203,
+      "scenes": {
+        "mixed": {
+          "recovery_rmse": 0.7426822085410872,
+          "trigger_rmse": 0.6277331579236871,
+          "full_rmse": 0.8893081104599921,
+          "endpoint": 0.6324642808736788,
+          "waiting_rmse": 1.62274778909311,
+          "waiting_mse_contribution": 0.17509163246094162,
+          "post_mse_contribution": 0.7031681961108498
+        },
+        "turn_mixed": {
+          "recovery_rmse": 2.1750666345323073,
+          "trigger_rmse": 2.0994863671403405,
+          "full_rmse": 1.884606854982941,
+          "endpoint": 2.1009898758283625,
+          "waiting_rmse": 2.9696866384467033,
+          "waiting_mse_contribution": 0.6638342467741529,
+          "post_mse_contribution": 8.235881562478585
+        }
+      }
+    },
+    "A6": {
+      "recovery_rmse": 1.496119818443934,
+      "trigger_rmse": 1.3636097625320136,
+      "full_rmse": 1.3991140830312734,
+      "endpoint": 1.366727078351021,
+      "waiting_rmse": 2.5677238276019048,
+      "waiting_mse_contribution": 0.5286612937574623,
+      "post_mse_contribution": 4.469524879294718,
+      "count": 300,
+      "worse_count": 70,
+      "overcorrection_ratio": 0.7466666666666667,
+      "worst_trajectory": 13.06645326866868,
+      "worst_position_error": 13.19170516133678,
+      "improvement_over_physics_percent": 2.257308502532278,
+      "scenes": {
+        "mixed": {
+          "recovery_rmse": 0.7844803364092633,
+          "trigger_rmse": 0.6277331579236871,
+          "full_rmse": 0.9014678405343693,
+          "endpoint": 0.6324642808736788,
+          "waiting_rmse": 1.8977681026814806,
+          "waiting_mse_contribution": 0.2516284559958837,
+          "post_mse_contribution": 0.7031681961108498
+        },
+        "turn_mixed": {
+          "recovery_rmse": 2.207759300478605,
+          "trigger_rmse": 2.0994863671403405,
+          "full_rmse": 1.896760325528177,
+          "endpoint": 2.1009898758283625,
+          "waiting_rmse": 3.237679552522329,
+          "waiting_mse_contribution": 0.8056941315190409,
+          "post_mse_contribution": 8.235881562478585
+        }
+      }
+    },
+    "A3": {
+      "recovery_rmse": 1.5190353966484207,
+      "trigger_rmse": 1.3929854141435172,
+      "full_rmse": 1.4077760975016744,
+      "endpoint": 1.3970569127490444,
+      "waiting_rmse": 2.5677238276019048,
+      "waiting_mse_contribution": 0.5286612937574623,
+      "post_mse_contribution": 4.607515785404233,
+      "count": 300,
+      "worse_count": 128,
+      "overcorrection_ratio": 0.7566666666666667,
+      "worst_trajectory": 12.787465690106417,
+      "worst_position_error": 12.904137778379019,
+      "improvement_over_physics_percent": 0.7602156471907726,
+      "scenes": {
+        "mixed": {
+          "recovery_rmse": 0.8016680388220112,
+          "trigger_rmse": 0.6530305626322634,
+          "full_rmse": 0.9048213435974279,
+          "endpoint": 0.6581089702266968,
+          "waiting_rmse": 1.8977681026814806,
+          "waiting_mse_contribution": 0.2516284559958837,
+          "post_mse_contribution": 0.7150620786147557
+        },
+        "turn_mixed": {
+          "recovery_rmse": 2.2364027544748306,
+          "trigger_rmse": 2.1329402656547707,
+          "full_rmse": 1.9107308514059211,
+          "endpoint": 2.136004855271392,
+          "waiting_rmse": 3.237679552522329,
+          "waiting_mse_contribution": 0.8056941315190409,
+          "post_mse_contribution": 8.49996949219371
+        }
+      }
+    },
+    "A4": {
+      "recovery_rmse": 1.530671803203511,
+      "trigger_rmse": 1.3636097625320136,
+      "full_rmse": 1.411460974489153,
+      "endpoint": 1.366727078351021,
+      "waiting_rmse": 2.784841070485316,
+      "waiting_mse_contribution": 0.6394866084254691,
+      "post_mse_contribution": 4.469524879294718,
+      "count": 300,
+      "worse_count": 0,
+      "overcorrection_ratio": 0.7466666666666667,
+      "worst_trajectory": 13.070867621317566,
+      "worst_position_error": 13.19170516133678,
+      "improvement_over_physics_percent": 0.0,
+      "scenes": {
+        "mixed": {
+          "recovery_rmse": 0.8226956241605207,
+          "trigger_rmse": 0.6277331579236871,
+          "full_rmse": 0.9139251945425184,
+          "endpoint": 0.6324642808736788,
+          "waiting_rmse": 2.13152930209821,
+          "waiting_mse_contribution": 0.3294335984173543,
+          "post_mse_contribution": 0.7031681961108498
+        },
+        "turn_mixed": {
+          "recovery_rmse": 2.2386479822465013,
+          "trigger_rmse": 2.0994863671403405,
+          "full_rmse": 1.908996754435787,
+          "endpoint": 2.1009898758283625,
+          "waiting_rmse": 3.4381528388724214,
+          "waiting_mse_contribution": 0.9495396184335838,
+          "post_mse_contribution": 8.235881562478585
+        }
+      }
+    },
+    "A2": {
+      "recovery_rmse": 1.529652002549561,
+      "trigger_rmse": 1.4471428919392284,
+      "full_rmse": 1.4192449514948355,
+      "endpoint": 1.4518961633082828,
+      "waiting_rmse": 2.3033523759321923,
+      "waiting_mse_contribution": 0.4218460031540461,
+      "post_mse_contribution": 4.76168082652726,
+      "count": 300,
+      "worse_count": 134,
+      "overcorrection_ratio": 0.73,
+      "worst_trajectory": 10.673612147379698,
+      "worst_position_error": 12.600784076019178,
+      "improvement_over_physics_percent": 0.0666243836082686,
+      "scenes": {
+        "mixed": {
+          "recovery_rmse": 0.8208399217350497,
+          "trigger_rmse": 0.7256554883649882,
+          "full_rmse": 0.9230538858390696,
+          "endpoint": 0.7302530480682538,
+          "waiting_rmse": 1.63350772402385,
+          "waiting_mse_contribution": 0.1768298441505627,
+          "post_mse_contribution": 0.8692071666938677
+        },
+        "turn_mixed": {
+          "recovery_rmse": 2.238464083364072,
+          "trigger_rmse": 2.1686302955134686,
+          "full_rmse": 1.9154360171506015,
+          "endpoint": 2.1735392785483114,
+          "waiting_rmse": 2.9731970278405346,
+          "waiting_mse_contribution": 0.6668621621575295,
+          "post_mse_contribution": 8.654154486360651
+        }
+      }
+    },
+    "ORACLE20_WEAK": {
+      "recovery_rmse": 0.5751255195303704,
+      "trigger_rmse": 0.018328319125454313,
+      "full_rmse": 0.9038710618073587,
+      "endpoint": 0.014632607481542053,
+      "waiting_rmse": 2.784841070485316,
+      "waiting_mse_contribution": 0.6394866084254691,
+      "post_mse_contribution": 0.0013999500693956315,
+      "count": 300,
+      "worse_count": 0,
+      "overcorrection_ratio": 0.2,
+      "worst_trajectory": 2.968026055316924,
+      "worst_position_error": 12.600784076019178,
+      "improvement_over_physics_percent": 62.42659475880445,
+      "scenes": {
+        "mixed": {
+          "recovery_rmse": 0.43464761954308423,
+          "trigger_rmse": 0.017996333682779208,
+          "full_rmse": 0.7258401900622528,
+          "endpoint": 0.014120691072279883,
+          "waiting_rmse": 2.13152930209821,
+          "waiting_mse_contribution": 0.3294335984173543,
+          "post_mse_contribution": 0.0011729530665693139
+        },
+        "turn_mixed": {
+          "recovery_rmse": 0.7156034195176564,
+          "trigger_rmse": 0.018660304568129414,
+          "full_rmse": 1.0819019335524644,
+          "endpoint": 0.015144523890804227,
+          "waiting_rmse": 3.4381528388724214,
+          "waiting_mse_contribution": 0.9495396184335838,
+          "post_mse_contribution": 0.0016269470722219495
+        }
+      }
+    },
+    "A1": {
+      "recovery_rmse": 1.530671803203511,
+      "trigger_rmse": 1.3636097625320136,
+      "full_rmse": 1.411460974489153,
+      "endpoint": 1.366727078351021,
+      "waiting_rmse": 2.784841070485316,
+      "waiting_mse_contribution": 0.6394866084254691,
+      "post_mse_contribution": 4.469524879294718,
+      "count": 300,
+      "worse_count": 0,
+      "overcorrection_ratio": 0.7466666666666667,
+      "worst_trajectory": 13.070867621317566,
+      "worst_position_error": 13.19170516133678,
+      "improvement_over_physics_percent": 0.0,
+      "scenes": {
+        "mixed": {
+          "recovery_rmse": 0.8226956241605207,
+          "trigger_rmse": 0.6277331579236871,
+          "full_rmse": 0.9139251945425184,
+          "endpoint": 0.6324642808736788,
+          "waiting_rmse": 2.13152930209821,
+          "waiting_mse_contribution": 0.3294335984173543,
+          "post_mse_contribution": 0.7031681961108498
+        },
+        "turn_mixed": {
+          "recovery_rmse": 2.2386479822465013,
+          "trigger_rmse": 2.0994863671403405,
+          "full_rmse": 1.908996754435787,
+          "endpoint": 2.1009898758283625,
+          "waiting_rmse": 3.4381528388724214,
+          "waiting_mse_contribution": 0.9495396184335838,
+          "post_mse_contribution": 8.235881562478585
+        }
+      }
+    },
+    "ORACLE20_3D": {
+      "recovery_rmse": 0.5748626094866125,
+      "trigger_rmse": 0.013806824359801411,
+      "full_rmse": 0.9038027501608193,
+      "endpoint": 0.008057889745318776,
+      "waiting_rmse": 2.784841070485316,
+      "waiting_mse_contribution": 0.6394866084254691,
+      "post_mse_contribution": 0.0012845563950689683,
+      "count": 300,
+      "worse_count": 0,
+      "overcorrection_ratio": 0.2,
+      "worst_trajectory": 2.9680047993272924,
+      "worst_position_error": 12.600784076019178,
+      "improvement_over_physics_percent": 62.443770879982594,
+      "scenes": {
+        "mixed": {
+          "recovery_rmse": 0.4343785372233651,
+          "trigger_rmse": 0.013764979114683659,
+          "full_rmse": 0.7257613462890817,
+          "endpoint": 0.00799260519171376,
+          "waiting_rmse": 2.13152930209821,
+          "waiting_mse_contribution": 0.3294335984173543,
+          "post_mse_contribution": 0.001068198708771595
+        },
+        "turn_mixed": {
+          "recovery_rmse": 0.7153466817498597,
+          "trigger_rmse": 0.013848669604919156,
+          "full_rmse": 1.081844154032557,
+          "endpoint": 0.008123174298923794,
+          "waiting_rmse": 3.4381528388724214,
+          "waiting_mse_contribution": 0.9495396184335838,
+          "post_mse_contribution": 0.001500914081366342
+        }
+      }
+    }
+  },
+  "notes": "A1 equals A4: previous baseline already uses fixed20. Oracle uses truth ONLY as offline lower bound; weak-axis and unrestricted3D bounds distinguished. Waiting errors cannot be undone by a later constant shift."
+}

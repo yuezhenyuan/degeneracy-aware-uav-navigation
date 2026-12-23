@@ -1,0 +1,19 @@
+{
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "torch": "2.14.1+cu130",
+  "cuda_build": "13.0",
+  "cudnn": 92400,
+  "numpy": "2.5.5",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "precision": "FP32",
+  "deterministic": true,
+  "tf32": false,
+  "gpu": {
+    "index": 0,
+    "uuid": "GPU-7e4de448-a030-d072-5f81-3228967a4f3f",
+    "name": "NVIDIA RTX 6000D",
+    "utilization_percent": 0.0,
+    "used_mib": 3.0,
+    "total_mib": 85651.0
+  }
+}

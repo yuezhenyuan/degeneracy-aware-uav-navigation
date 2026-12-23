@@ -63,6 +63,7 @@
 #include <livox_ros_driver/CustomMsg.h>
 #include "preprocess.h"
 #include "degeneracy/geometry.hpp"
+#include "navigation_covariance.hpp"
 #include <ikd-Tree/ikd_Tree.h>
 
 #define INIT_TIME           (0.1)
@@ -665,16 +666,9 @@ void publish_odometry(const ros::Publisher & pubOdomAftMapped)
     odomAftMapped.twist.twist.linear.y = state_point.vel(1);
     odomAftMapped.twist.twist.linear.z = state_point.vel(2);
     auto P = kf.get_P();
-    for (int i = 0; i < 6; i ++)
-    {
-        int k = i < 3 ? i + 3 : i - 3;
-        odomAftMapped.pose.covariance[i*6 + 0] = P(k, 3);
-        odomAftMapped.pose.covariance[i*6 + 1] = P(k, 4);
-        odomAftMapped.pose.covariance[i*6 + 2] = P(k, 5);
-        odomAftMapped.pose.covariance[i*6 + 3] = P(k, 0);
-        odomAftMapped.pose.covariance[i*6 + 4] = P(k, 1);
-        odomAftMapped.pose.covariance[i*6 + 5] = P(k, 2);
-    }
+    const auto pose_cov=navigation_pose_covariance(P,state_point.rot.toRotationMatrix());
+    for(int i=0;i<6;++i)for(int j=0;j<6;++j)odomAftMapped.pose.covariance[i*6+j]=pose_cov(i,j);
+    for(int i=0;i<3;++i)for(int j=0;j<3;++j)odomAftMapped.twist.covariance[i*6+j]=P(12+i,12+j);
 
     pubOdomAftMapped.publish(odomAftMapped);
     static tf::TransformBroadcaster br;
@@ -1221,6 +1215,8 @@ int main(int argc, char** argv)
                     string suffix=std::to_string(axis);
                     add_audit("scan_eigenvalue_"+suffix,scan_gate.values(axis));
                     add_audit("scan_gain_"+suffix,scan_gate.gains(axis));
+                    add_audit("scan_weak_"+suffix,scan_gate.weak[axis]?1.:0.);
+                    add_audit("scan_healthy_frames_"+suffix,scan_gate.healthy[axis]);
                     add_audit("scan_weak_sensor_"+suffix,scan_gate.basis(axis,0));
                     add_audit("scan_weak_world_"+suffix,weak_world(axis));
                     for(int col=0;col<3;++col) {

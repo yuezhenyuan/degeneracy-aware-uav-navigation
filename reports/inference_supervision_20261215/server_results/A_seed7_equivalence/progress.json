@@ -1,0 +1,48 @@
+{
+  "stage": "stopped_after_epoch",
+  "pid": 1590,
+  "total_epochs": 100,
+  "epoch": 1,
+  "batch": 260,
+  "completed_epochs": 1,
+  "gpu": {
+    "index": 1,
+    "uuid": "GPU-73f2c5dc-2e6d-7255-4954-bc639d2caef6",
+    "name": "NVIDIA RTX 6000D",
+    "utilization_percent": 0.0,
+    "used_mib": 0.0,
+    "total_mib": 85651.0
+  },
+  "total_batches": 260,
+  "global_step": 260,
+  "total_steps": 26000,
+  "overall_fraction": 0.01,
+  "training_loss_running": 0.8527025002937207,
+  "elapsed_seconds": 7.409123231998819,
+  "eta_seconds": 667.8182971349088,
+  "best": {
+    "velocity": {
+      "value": 0.06506260646250571,
+      "epoch": 1
+    },
+    "position": {
+      "value": 1.9492835387835294,
+      "epoch": 1
+    }
+  },
+  "gpu_allocated_mib": 71.47412109375,
+  "validation_trajectory": 20,
+  "validation_trajectories": 20,
+  "validation_current": "pillars_validation_002",
+  "latest_validation": {
+    "samples": 16502,
+    "trajectories": 20,
+    "position_rmse_3d_m": 1.9492835387835294,
+    "velocity_rmse_3d_mps": 0.06506260646250571,
+    "position_rmse_weak_m": 2.0148799060312275,
+    "weak_samples": 10852,
+    "endpoint_error_mean_m": 2.584351105433133,
+    "endpoint_error_rmse_m": 3.7145140326675574,
+    "trajectory_position_rmse_mean_m": 1.565053854787242
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "training_pid": 4028,
+  "start_ticks": 427500,
+  "gpu": {
+    "index": 0,
+    "uuid": "GPU-7e4de448-a030-d072-5f81-3228967a4f3f",
+    "name": "NVIDIA RTX 6000D"
+  },
+  "run_directory": "/home/yunqi/DARD-Nav/training_runs/formal_001_20261214",
+  "code_directory": "/home/yunqi/DARD-Nav/formal_training_v1_20261214/source",
+  "python": "/home/yunqi/DARD-Nav/data_preparation_20261214_001/.venv/bin/python",
+  "ssh_disconnect_safe": true,
+  "launcher": "detached session, SIGHUP ignored, stdin closed, logs redirected",
+  "resume": false,
+  "dashboard_port": 8765,
+  "dashboard_pid": 4032
+}
